@@ -1,0 +1,634 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+
+{% style %}
+  {% render 'core_input_test_css', section: section %}
+{% endstyle %}
+
+<div class="wwai-isolated-section">
+<section class="section-{{ section.id }}">
+{%- render 'main_text_input',
+   type: section.settings.input_type,
+   name: section.settings.input_name,
+   class: 'input_section_class',
+   layout_span: section.settings.input_layout_span,
+   rows: section.settings.input_num_rows,
+   placeholder: section.settings.input_placeholder,
+   required: section.settings.input_is_required,
+   minlength: section.settings.input_minlength,
+   aria_label: section.settings.input_aria_label,
+   element_id: 'input',
+   block_type: 'wwai_base_settings',
+   block_index: -1
+-%}
+
+{%- for block in section.blocks -%}
+  {%- case block.type -%}
+    {%- when 'input' -%}
+      <div class="input-{{ block.id }}" {{ block.shopify_attributes }}>
+        {%- render 'main_text_input',
+           type: block.settings.input_block_type,
+           name: block.settings.input_block_name,
+           class: 'input_block_input_block_class',
+           layout_span: block.settings.input_block_layout_span,
+           rows: block.settings.input_block_num_rows,
+           placeholder: block.settings.input_block_placeholder,
+           required: block.settings.input_block_is_required,
+           minlength: block.settings.input_block_minlength,
+           aria_label: block.settings.input_block_aria_label,
+           element_id: 'input_block',
+           block_type: 'input',
+           block_index: forloop.index0
+        -%}
+      </div>
+  {%- endcase -%}
+{%- endfor -%}
+</section>
+</div>
+{% schema %}
+{
+    "name": "core_input_test",
+    "settings": [
+        {
+            "type": "header",
+            "content": "Input"
+        },
+        {
+            "type": "header",
+            "content": "Input Content (Input)"
+        },
+        {
+            "id": "input_name",
+            "type": "text",
+            "label": "Name",
+            "default": "name"
+        },
+        {
+            "id": "input_placeholder",
+            "type": "text",
+            "label": "Placeholder",
+            "default": "Enter value"
+        },
+        {
+            "id": "input_aria_label",
+            "type": "text",
+            "label": "Aria Label",
+            "default": "Enter value"
+        },
+        {
+            "id": "input_is_required",
+            "type": "checkbox",
+            "label": "Is Required",
+            "default": true
+        },
+        {
+            "id": "input_type",
+            "type": "select",
+            "label": "Type",
+            "default": "text",
+            "options": [
+                {
+                    "value": "text",
+                    "label": "Text"
+                },
+                {
+                    "value": "tel",
+                    "label": "Tel"
+                },
+                {
+                    "value": "email",
+                    "label": "Email"
+                },
+                {
+                    "value": "number",
+                    "label": "Number"
+                },
+                {
+                    "value": "password",
+                    "label": "Password"
+                },
+                {
+                    "value": "search",
+                    "label": "Search"
+                },
+                {
+                    "value": "url",
+                    "label": "Url"
+                }
+            ]
+        },
+        {
+            "id": "input_minlength",
+            "type": "range",
+            "label": "Minlength",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "input_num_rows",
+            "type": "range",
+            "label": "Num Rows",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 20.0,
+            "step": 1.0
+        },
+        {
+            "type": "header",
+            "content": "Input Layout (Input)"
+        },
+        {
+            "id": "input_layout_span",
+            "type": "select",
+            "label": "Layout Span",
+            "default": "half",
+            "options": [
+                {
+                    "value": "half",
+                    "label": "Half"
+                },
+                {
+                    "value": "full",
+                    "label": "Full"
+                }
+            ]
+        },
+        {
+            "type": "header",
+            "content": "Input Text Styles (Input)"
+        },
+        {
+            "id": "input_placeholder_color",
+            "type": "color",
+            "label": "Placeholder Color",
+            "default": "transparent"
+        },
+        {
+            "id": "input_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#111111"
+        },
+        {
+            "id": "input_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+        },
+        {
+            "id": "input_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+        },
+        {
+            "id": "input_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "Arial|400",
+            "options": [
+                {
+                    "value": "Roboto|400",
+                    "label": "Roboto 400"
+                },
+                {
+                    "value": "Roboto|700",
+                    "label": "Roboto 700"
+                },
+                {
+                    "value": "Arial|400",
+                    "label": "Arial 400"
+                },
+                {
+                    "value": "Georgia|400",
+                    "label": "Georgia 400"
+                },
+                {
+                    "value": "Georgia|700",
+                    "label": "Georgia 700"
+                }
+            ]
+        },
+        {
+            "type": "header",
+            "content": "Input Container Styles (Input)"
+        },
+        {
+            "id": "input_background_color",
+            "type": "color",
+            "label": "Background Color",
+            "default": "#ffffff"
+        },
+        {
+            "id": "input_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "#d0d0d0"
+        },
+        {
+            "id": "input_border_color_focus",
+            "type": "color",
+            "label": "Border Color:Focus",
+            "default": "transparent"
+        },
+        {
+            "id": "input_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": 1.0,
+            "min": -1.0,
+            "max": 20.0,
+            "step": 1.0
+        },
+        {
+            "id": "input_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": 8.0,
+            "min": -1.0,
+            "max": 99.0,
+            "step": 1.0
+        },
+        {
+            "type": "header",
+            "content": "Input Spacing (Input)"
+        },
+        {
+            "id": "input_padding_top_mobile",
+            "type": "range",
+            "label": "Padding Top (Mobile)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "input_padding_top_desktop",
+            "type": "range",
+            "label": "Padding Top (Desktop)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "input_padding_right_mobile",
+            "type": "range",
+            "label": "Padding Right (Mobile)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "input_padding_right_desktop",
+            "type": "range",
+            "label": "Padding Right (Desktop)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "input_padding_bottom_mobile",
+            "type": "range",
+            "label": "Padding Bottom (Mobile)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "input_padding_bottom_desktop",
+            "type": "range",
+            "label": "Padding Bottom (Desktop)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "input_padding_left_mobile",
+            "type": "range",
+            "label": "Padding Left (Mobile)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "input_padding_left_desktop",
+            "type": "range",
+            "label": "Padding Left (Desktop)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        }
+    ],
+    "blocks": [
+        {
+            "type": "input",
+            "name": "Input",
+            "settings": [
+                {
+                    "type": "header",
+                    "content": "Input Block"
+                },
+                {
+                    "type": "header",
+                    "content": "Input Content (Input Block)"
+                },
+                {
+                    "id": "input_block_name",
+                    "type": "text",
+                    "label": "Name",
+                    "default": "name"
+                },
+                {
+                    "id": "input_block_placeholder",
+                    "type": "text",
+                    "label": "Placeholder",
+                    "default": "Enter value"
+                },
+                {
+                    "id": "input_block_aria_label",
+                    "type": "text",
+                    "label": "Aria Label",
+                    "default": "Enter value"
+                },
+                {
+                    "id": "input_block_is_required",
+                    "type": "checkbox",
+                    "label": "Is Required",
+                    "default": true
+                },
+                {
+                    "id": "input_block_type",
+                    "type": "select",
+                    "label": "Type",
+                    "default": "text",
+                    "options": [
+                        {
+                            "value": "text",
+                            "label": "Text"
+                        },
+                        {
+                            "value": "tel",
+                            "label": "Tel"
+                        },
+                        {
+                            "value": "email",
+                            "label": "Email"
+                        },
+                        {
+                            "value": "number",
+                            "label": "Number"
+                        },
+                        {
+                            "value": "password",
+                            "label": "Password"
+                        },
+                        {
+                            "value": "search",
+                            "label": "Search"
+                        },
+                        {
+                            "value": "url",
+                            "label": "Url"
+                        }
+                    ]
+                },
+                {
+                    "id": "input_block_minlength",
+                    "type": "range",
+                    "label": "Minlength",
+                    "default": 0.0,
+                    "min": 0.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "input_block_num_rows",
+                    "type": "range",
+                    "label": "Num Rows",
+                    "default": 0.0,
+                    "min": 0.0,
+                    "max": 20.0,
+                    "step": 1.0
+                },
+                {
+                    "type": "header",
+                    "content": "Input Layout (Input Block)"
+                },
+                {
+                    "id": "input_block_layout_span",
+                    "type": "select",
+                    "label": "Layout Span",
+                    "default": "half",
+                    "options": [
+                        {
+                            "value": "half",
+                            "label": "Half"
+                        },
+                        {
+                            "value": "full",
+                            "label": "Full"
+                        }
+                    ]
+                },
+                {
+                    "type": "header",
+                    "content": "Input Text Styles (Input Block)"
+                },
+                {
+                    "id": "input_block_placeholder_color",
+                    "type": "color",
+                    "label": "Placeholder Color",
+                    "default": "transparent"
+                },
+                {
+                    "id": "input_block_color",
+                    "type": "color",
+                    "label": "Color",
+                    "default": "#111111"
+                },
+                {
+                    "id": "input_block_font_size_mobile",
+                    "type": "range",
+                    "label": "Font Size (Mobile)",
+                    "default": 16.0,
+                    "min": 8.0,
+                    "max": 80.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "input_block_font_size_desktop",
+                    "type": "range",
+                    "label": "Font Size (Desktop)",
+                    "default": 16.0,
+                    "min": 8.0,
+                    "max": 80.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "input_block_font_family_font_weight",
+                    "type": "select",
+                    "label": "Font Family|Font Weight",
+                    "default": "Arial|400",
+                    "options": [
+                        {
+                            "value": "Roboto|400",
+                            "label": "Roboto 400"
+                        },
+                        {
+                            "value": "Roboto|700",
+                            "label": "Roboto 700"
+                        },
+                        {
+                            "value": "Arial|400",
+                            "label": "Arial 400"
+                        },
+                        {
+                            "value": "Georgia|400",
+                            "label": "Georgia 400"
+                        },
+                        {
+                            "value": "Georgia|700",
+                            "label": "Georgia 700"
+                        }
+                    ]
+                },
+                {
+                    "type": "header",
+                    "content": "Input Container Styles (Input Block)"
+                },
+                {
+                    "id": "input_block_background_color",
+                    "type": "color",
+                    "label": "Background Color",
+                    "default": "#ffffff"
+                },
+                {
+                    "id": "input_block_border_color",
+                    "type": "color",
+                    "label": "Border Color",
+                    "default": "#d0d0d0"
+                },
+                {
+                    "id": "input_block_border_color_focus",
+                    "type": "color",
+                    "label": "Border Color:Focus",
+                    "default": "transparent"
+                },
+                {
+                    "id": "input_block_border_width",
+                    "type": "range",
+                    "label": "Border Width",
+                    "default": 1.0,
+                    "min": -1.0,
+                    "max": 20.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "input_block_border_radius",
+                    "type": "range",
+                    "label": "Border Radius",
+                    "default": 8.0,
+                    "min": -1.0,
+                    "max": 99.0,
+                    "step": 1.0
+                },
+                {
+                    "type": "header",
+                    "content": "Input Spacing (Input Block)"
+                },
+                {
+                    "id": "input_block_padding_top_mobile",
+                    "type": "range",
+                    "label": "Padding Top (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "input_block_padding_top_desktop",
+                    "type": "range",
+                    "label": "Padding Top (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "input_block_padding_right_mobile",
+                    "type": "range",
+                    "label": "Padding Right (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "input_block_padding_right_desktop",
+                    "type": "range",
+                    "label": "Padding Right (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "input_block_padding_bottom_mobile",
+                    "type": "range",
+                    "label": "Padding Bottom (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "input_block_padding_bottom_desktop",
+                    "type": "range",
+                    "label": "Padding Bottom (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "input_block_padding_left_mobile",
+                    "type": "range",
+                    "label": "Padding Left (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "input_block_padding_left_desktop",
+                    "type": "range",
+                    "label": "Padding Left (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "core_input_test"
+        }
+    ]
+}
+{% endschema %}

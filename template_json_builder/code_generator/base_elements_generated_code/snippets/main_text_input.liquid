@@ -1,0 +1,89 @@
+{%- comment -%}
+  Snippet: main_text_input
+
+  Compatible with render call:
+
+  {%- render 'main_text_input',
+    type: block.settings.input_type,
+    name: block.settings.input_name,
+    id: block.settings.input_id,
+    class: 'input_section_class',
+    layout_span: block.settings.input_layout_span,
+    rows: block.settings.input_num_rows,
+    placeholder: block.settings.input_placeholder,
+    required: block.settings.input_is_required,
+    minlength: block.settings.input_minlength,
+    pattern: block.settings.input_pattern,
+    aria_label: block.settings.input_aria_label,
+    aria_describedby: 'error-message-id',
+    wwai_field: block.settings.wwai_field,
+    autocomplete: 'email',
+    element_id: 'input',
+    block_type: 'wwai_base_settings',
+    block_index: -1
+  -%}
+
+  Params:
+    - type                   input type attribute (ignored for textarea)
+    - name                   input/textarea name attribute
+    - id                     input/textarea id attribute
+    - class                  CSS class(es) for input/textarea
+    - layout_span            'half' (default) | 'full'
+    - rows                   0 or omitted => <input>, > 0 => <textarea rows=N>
+    - placeholder            placeholder text
+    - required               (boolean) marks field as required
+    - minlength              minimum character length
+    - pattern                regex pattern (input only)
+    - aria_label             accessible label
+    - aria_describedby       id of describing element
+    - wwai_field             data-wwai-field attribute value
+    - autocomplete           autocomplete attribute (input only, default: 'off')
+    - element_id             data-wwai-element-id attribute value
+    - block_type             data-wwai-block-type attribute value
+    - block_index            data-wwai-block-index attribute value
+{%- endcomment -%}
+
+
+{%- assign _layout_span = layout_span | default: 'half' -%}
+{%- assign _width_class = 'wwai-col-half' -%}
+{%- if _layout_span == 'full' -%}
+  {%- assign _width_class = 'wwai-col-full' -%}
+{%- endif -%}
+
+<div class="wwai-form-field {{ _width_class }}">
+  {% if rows > 1 %}
+    <textarea
+      name="{{ name }}"
+      id="{{ id }}"
+      class="{{ class }}"
+      rows="{{ rows }}"
+      aria-label="{{ aria_label }}"
+      {% if placeholder %}placeholder="{{ placeholder }}"{% endif %}
+      {% if required %}required aria-required="true"{% endif %}
+      {% if minlength %}minlength="{{ minlength }}"{% endif %}
+      {% if wwai_field %}data-wwai-field="{{ wwai_field }}"{% endif %}
+      {% if aria_describedby %}aria-describedby="{{ aria_describedby }}"{% endif %}
+      {% if element_id != '' %}data-wwai-element-id="{{ element_id }}"{% endif %}
+      {% if block_type != '' %}data-wwai-block-type="{{ block_type }}"{% endif %}
+      {% if block_index != blank %}data-wwai-block-index="{{ block_index }}"{% endif %}
+    ></textarea>
+  {% else %}
+    <input
+      type="{{ type }}"
+      name="{{ name }}"
+      id="{{ id }}"
+      class="{{ class }}"
+      aria-label="{{ aria_label }}"
+      {% if placeholder %}placeholder="{{ placeholder }}"{% endif %}
+      {% if required %}required aria-required="true"{% endif %}
+      {% if minlength %}minlength="{{ minlength }}"{% endif %}
+      {% if pattern != blank %}pattern="{{ pattern }}"{% endif %}
+      {% if wwai_field %}data-wwai-field="{{ wwai_field }}"{% endif %}
+      {% if aria_describedby %}aria-describedby="{{ aria_describedby }}"{% endif %}
+      {% if element_id != '' %}data-wwai-element-id="{{ element_id }}"{% endif %}
+      {% if block_type != '' %}data-wwai-block-type="{{ block_type }}"{% endif %}
+      {% if block_index != blank %}data-wwai-block-index="{{ block_index }}"{% endif %}
+      autocomplete="{{ autocomplete | default: 'off' }}"
+    >
+  {% endif %}
+</div>

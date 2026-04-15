@@ -1,0 +1,524 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+
+{% style %}
+  {% render 'core_link_test_css', section: section %}
+{% endstyle %}
+
+<div class="wwai-isolated-section">
+<section class="section-{{ section.id }}">
+{%- render 'main_link',
+   text: section.settings.link_text_content,
+   url: section.settings.link_href,
+   underline: section.settings.link_underline,
+   link_class: 'link_section_class',
+   aria_label: section.settings.link_aria_label,
+   element_id: 'link',
+   block_type: 'wwai_base_settings',
+   block_index: -1
+-%}
+
+{%- for block in section.blocks -%}
+  {%- case block.type -%}
+    {%- when 'link' -%}
+      <div class="link-{{ block.id }}" {{ block.shopify_attributes }}>
+        {%- render 'main_link',
+           text: block.settings.link_block_text_content,
+           url: block.settings.link_block_href,
+           underline: block.settings.link_block_underline,
+           link_class: 'link_block_link_block_class',
+           aria_label: block.settings.link_block_aria_label,
+           element_id: 'link_block',
+           block_type: 'link',
+           block_index: forloop.index0
+        -%}
+      </div>
+  {%- endcase -%}
+{%- endfor -%}
+</section>
+</div>
+{% schema %}
+{
+    "name": "core_link_test",
+    "settings": [
+        {
+            "type": "header",
+            "content": "Link"
+        },
+        {
+            "type": "header",
+            "content": "Link Content (Link)"
+        },
+        {
+            "id": "link_href",
+            "type": "url",
+            "label": "Href"
+        },
+        {
+            "id": "link_text_content",
+            "type": "richtext",
+            "label": "Text Content",
+            "default": "<p>Click Here</p>"
+        },
+        {
+            "type": "header",
+            "content": "Link Styles (Link)"
+        },
+        {
+            "id": "link_text_transform",
+            "type": "select",
+            "label": "Text Transform",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "uppercase",
+                    "label": "Uppercase"
+                },
+                {
+                    "value": "lowercase",
+                    "label": "Lowercase"
+                },
+                {
+                    "value": "capitalize",
+                    "label": "Capitalize"
+                }
+            ]
+        },
+        {
+            "id": "link_text_align_mobile",
+            "type": "select",
+            "label": "Text Align (Mobile)",
+            "default": "left",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "right",
+                    "label": "Right"
+                },
+                {
+                    "value": "justify",
+                    "label": "Justify"
+                }
+            ]
+        },
+        {
+            "id": "link_text_align_desktop",
+            "type": "select",
+            "label": "Text Align (Desktop)",
+            "default": "left",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "right",
+                    "label": "Right"
+                },
+                {
+                    "value": "justify",
+                    "label": "Justify"
+                }
+            ]
+        },
+        {
+            "id": "link_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "normal"
+        },
+        {
+            "id": "link_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#000000"
+        },
+        {
+            "id": "link_font_style",
+            "type": "select",
+            "label": "Font Style",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "normal",
+                    "label": "Normal"
+                },
+                {
+                    "value": "italic",
+                    "label": "Italic"
+                },
+                {
+                    "value": "oblique",
+                    "label": "Oblique"
+                }
+            ]
+        },
+        {
+            "id": "link_underline",
+            "type": "select",
+            "label": "Underline",
+            "default": "hover",
+            "options": [
+                {
+                    "value": "false",
+                    "label": "False"
+                },
+                {
+                    "value": "true",
+                    "label": "True"
+                },
+                {
+                    "value": "hover",
+                    "label": "Hover"
+                }
+            ]
+        },
+        {
+            "id": "link_underline_color",
+            "type": "color",
+            "label": "Underline Color",
+            "default": "#000000"
+        },
+        {
+            "id": "link_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "none"
+        },
+        {
+            "type": "header",
+            "content": "Link Content Styles (Link)"
+        },
+        {
+            "id": "link_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+        },
+        {
+            "id": "link_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+        },
+        {
+            "id": "link_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "Arial|400",
+            "options": [
+                {
+                    "value": "Roboto|400",
+                    "label": "Roboto 400"
+                },
+                {
+                    "value": "Roboto|700",
+                    "label": "Roboto 700"
+                },
+                {
+                    "value": "Arial|400",
+                    "label": "Arial 400"
+                },
+                {
+                    "value": "Georgia|400",
+                    "label": "Georgia 400"
+                },
+                {
+                    "value": "Georgia|700",
+                    "label": "Georgia 700"
+                }
+            ]
+        },
+        {
+            "type": "header",
+            "content": "Link Styles Hover (Link)"
+        },
+        {
+            "id": "link_color_hover",
+            "type": "color",
+            "label": "Color:Hover",
+            "default": "transparent"
+        },
+        {
+            "type": "header",
+            "content": "Ada (Link)"
+        },
+        {
+            "id": "link_aria_label",
+            "type": "text",
+            "label": "Aria Label",
+            "default": "link"
+        }
+    ],
+    "blocks": [
+        {
+            "type": "link",
+            "name": "Link",
+            "settings": [
+                {
+                    "type": "header",
+                    "content": "Link Block"
+                },
+                {
+                    "type": "header",
+                    "content": "Link Content (Link Block)"
+                },
+                {
+                    "id": "link_block_href",
+                    "type": "url",
+                    "label": "Href"
+                },
+                {
+                    "id": "link_block_text_content",
+                    "type": "richtext",
+                    "label": "Text Content",
+                    "default": "<p>Click Here</p>"
+                },
+                {
+                    "type": "header",
+                    "content": "Link Styles (Link Block)"
+                },
+                {
+                    "id": "link_block_text_transform",
+                    "type": "select",
+                    "label": "Text Transform",
+                    "default": "none",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "uppercase",
+                            "label": "Uppercase"
+                        },
+                        {
+                            "value": "lowercase",
+                            "label": "Lowercase"
+                        },
+                        {
+                            "value": "capitalize",
+                            "label": "Capitalize"
+                        }
+                    ]
+                },
+                {
+                    "id": "link_block_text_align_mobile",
+                    "type": "select",
+                    "label": "Text Align (Mobile)",
+                    "default": "left",
+                    "options": [
+                        {
+                            "value": "left",
+                            "label": "Left"
+                        },
+                        {
+                            "value": "center",
+                            "label": "Center"
+                        },
+                        {
+                            "value": "right",
+                            "label": "Right"
+                        },
+                        {
+                            "value": "justify",
+                            "label": "Justify"
+                        }
+                    ]
+                },
+                {
+                    "id": "link_block_text_align_desktop",
+                    "type": "select",
+                    "label": "Text Align (Desktop)",
+                    "default": "left",
+                    "options": [
+                        {
+                            "value": "left",
+                            "label": "Left"
+                        },
+                        {
+                            "value": "center",
+                            "label": "Center"
+                        },
+                        {
+                            "value": "right",
+                            "label": "Right"
+                        },
+                        {
+                            "value": "justify",
+                            "label": "Justify"
+                        }
+                    ]
+                },
+                {
+                    "id": "link_block_line_height",
+                    "type": "text",
+                    "label": "Line Height",
+                    "default": "normal"
+                },
+                {
+                    "id": "link_block_color",
+                    "type": "color",
+                    "label": "Color",
+                    "default": "#000000"
+                },
+                {
+                    "id": "link_block_font_style",
+                    "type": "select",
+                    "label": "Font Style",
+                    "default": "none",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "normal",
+                            "label": "Normal"
+                        },
+                        {
+                            "value": "italic",
+                            "label": "Italic"
+                        },
+                        {
+                            "value": "oblique",
+                            "label": "Oblique"
+                        }
+                    ]
+                },
+                {
+                    "id": "link_block_underline",
+                    "type": "select",
+                    "label": "Underline",
+                    "default": "hover",
+                    "options": [
+                        {
+                            "value": "false",
+                            "label": "False"
+                        },
+                        {
+                            "value": "true",
+                            "label": "True"
+                        },
+                        {
+                            "value": "hover",
+                            "label": "Hover"
+                        }
+                    ]
+                },
+                {
+                    "id": "link_block_underline_color",
+                    "type": "color",
+                    "label": "Underline Color",
+                    "default": "#000000"
+                },
+                {
+                    "id": "link_block_letter_spacing",
+                    "type": "text",
+                    "label": "Letter Spacing",
+                    "default": "none"
+                },
+                {
+                    "type": "header",
+                    "content": "Link Content Styles (Link Block)"
+                },
+                {
+                    "id": "link_block_font_size_mobile",
+                    "type": "range",
+                    "label": "Font Size (Mobile)",
+                    "default": 16.0,
+                    "min": 8.0,
+                    "max": 80.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "link_block_font_size_desktop",
+                    "type": "range",
+                    "label": "Font Size (Desktop)",
+                    "default": 16.0,
+                    "min": 8.0,
+                    "max": 80.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "link_block_font_family_font_weight",
+                    "type": "select",
+                    "label": "Font Family|Font Weight",
+                    "default": "Arial|400",
+                    "options": [
+                        {
+                            "value": "Roboto|400",
+                            "label": "Roboto 400"
+                        },
+                        {
+                            "value": "Roboto|700",
+                            "label": "Roboto 700"
+                        },
+                        {
+                            "value": "Arial|400",
+                            "label": "Arial 400"
+                        },
+                        {
+                            "value": "Georgia|400",
+                            "label": "Georgia 400"
+                        },
+                        {
+                            "value": "Georgia|700",
+                            "label": "Georgia 700"
+                        }
+                    ]
+                },
+                {
+                    "type": "header",
+                    "content": "Link Styles Hover (Link Block)"
+                },
+                {
+                    "id": "link_block_color_hover",
+                    "type": "color",
+                    "label": "Color:Hover",
+                    "default": "transparent"
+                },
+                {
+                    "type": "header",
+                    "content": "Ada (Link Block)"
+                },
+                {
+                    "id": "link_block_aria_label",
+                    "type": "text",
+                    "label": "Aria Label",
+                    "default": "link"
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "core_link_test"
+        }
+    ]
+}
+{% endschema %}

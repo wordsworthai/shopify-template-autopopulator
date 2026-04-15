@@ -1,0 +1,14 @@
+.section-{{ section.id }} .outer_container_section_class {
+  background: {{ section.settings.outer_container_background_color }};
+  
+  {% if section.settings.outer_container_max_width_mobile != "NA" %}
+    max-width: {{ section.settings.outer_container_max_width_mobile }};
+  {% endif %}
+}
+@media (min-width: 769px) {
+  .section-{{ section.id }} .outer_container_section_class {
+    {% if section.settings.outer_container_max_width_desktop != "NA" %}
+      max-width: {{ section.settings.outer_container_max_width_desktop }};
+    {% endif %}
+  }
+}

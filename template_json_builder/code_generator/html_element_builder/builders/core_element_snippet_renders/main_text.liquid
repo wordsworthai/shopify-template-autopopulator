@@ -1,0 +1,69 @@
+{% doc %}
+  Main Text Component
+
+  A versatile text rendering component that supports accessibility features and semantic HTML.
+  @param {string} text - The text content to be displayed (required)
+  @param {string} text_class - CSS classes to apply to the text element
+  @param {string} heading_level - HTML tag to use (h1, h2, h3, h4, h5, h6, p, span, div, etc.) Default: 'div'
+  @param {string} id - Unique identifier for the element Important for ARIA relationships and JavaScript targeting
+  @param {string} aria_attributes - Any ARIA attributes to add to the element Example: 'aria-label="Description" aria-hidden="false"'
+  @param {string} element_id - Unique ID for tracking this specific element (used in data attributes)
+  @param {string} block_type - Type of block (or use 'wwai_base_settings' for section settings)
+  @param {string or number} block_index - Index of block (use -1 for section settings)
+
+
+  @example
+  Basic usage:
+  {% render 'main_text',
+    text: section.settings.description,
+    text_class: 'product-description'
+  %}
+
+  @example
+  As a heading:
+  {% render 'main_text',
+    text: section.settings.title,
+    text_class: 'section-heading',
+    heading_level: 'h2',
+    id: 'section-heading'
+  %}
+
+  @example
+  With ARIA attributes:
+  {% render 'main_text',
+    text: 'Required field',
+    text_class: 'form-label',
+    aria_attributes: 'aria-required="true"'
+  %}
+{% enddoc %}
+
+{%- if text != blank -%}
+  {%- assign tag_name = heading_level | default: 'div' -%}
+  <{{ tag_name }}
+    class="{{ text_class }}"
+    {% if id != blank %}
+      id="{{ id }}"
+    {% endif %}
+    {% if aria_attributes != blank %}
+      {{- aria_attributes -}}
+    {% endif %}
+    {% if element_id != blank %}
+      data-wwai-element-id="{{ element_id }}"
+    {% endif %}
+    {% if block_type != blank %}
+      data-wwai-block-type="{{ block_type }}"
+    {% endif %}
+    {% if block_index != blank %}
+      data-wwai-block-index="{{ block_index }}"
+    {% endif %}
+  >
+    {{- text | replace: '<p>', '' 
+      | replace: '</p>', '<br>' 
+      | replace: '<h1>', '' | replace: '</h1>', '' 
+      | replace: '<h2>', '' | replace: '</h2>', '' 
+      | replace: '<h3>', '' | replace: '</h3>', '' 
+      | replace: '<h4>', '' | replace: '</h4>', '' 
+      | replace: '<h5>', '' | replace: '</h5>', '' 
+      | replace: '<h6>', '' | replace: '</h6>', '' -}}
+  </{{ tag_name }}>
+{%- endif -%}

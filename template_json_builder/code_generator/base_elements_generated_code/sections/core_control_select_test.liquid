@@ -1,0 +1,908 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+
+{% style %}
+  {% render 'core_control_select_test_css', section: section %}
+{% endstyle %}
+
+{{ 'wwai-video-player.css' | asset_url | stylesheet_tag }}
+
+<div class="wwai-isolated-section">
+<section class="section-{{ section.id }}">
+{% case section.settings.show_image_or_video %}
+  {% when 'image' %}
+    {%- render 'main_image',
+       desktop_src: section.settings.show_image_src_desktop,
+       mobile_src: section.settings.show_image_src_mobile,
+       class: 'show_image_section_class',
+       alt: section.settings.show_image_alt,
+       loading: section.settings.show_image_lazy_loading,
+       fetchpriority: section.settings.show_image_fetch_priority,
+       desktopSize: '50vw',
+       mobileSize: '50vw',
+       decoding: 'async',
+       element_id: 'show_image',
+       block_type: 'wwai_base_settings',
+       block_index: -1
+    -%}
+  {% when 'video' %}
+    {% assign id_var = 'show_video' | append: '-' | append: section.id %}
+    {%- render 'main_video',
+       video: section.settings.show_video_src_desktop,
+       mobile_video: section.settings.show_video_src_mobile,
+       poster: section.settings.show_video_poster_desktop,
+       mobile_poster: section.settings.show_video_poster_mobile,
+       click: section.settings.show_video_default_click,
+       autoplay: section.settings.show_video_autoplay,
+       loop: section.settings.show_video_default_loop,
+       mute: section.settings.show_video_default_mute,
+       controls: section.settings.show_video_show_controls,
+       vid_class: 'show_video_section_class',
+       aria_label: section.settings.show_video_aria_label,
+       preload: 'metadata',
+       id: id_var,
+       element_id: 'show_video',
+       block_type: 'wwai_base_settings',
+       block_index: -1
+    -%}
+{% endcase %}
+
+{%- for block in section.blocks -%}
+  {%- case block.type -%}
+    {%- when 'control' -%}
+      <div class="control-{{ block.id }}" {{ block.shopify_attributes }}>
+        {% case block.settings.show_image_or_video_block %}
+          {% when 'image' %}
+            {%- render 'main_image',
+               desktop_src: block.settings.show_image_block_src_desktop,
+               mobile_src: block.settings.show_image_block_src_mobile,
+               class: 'show_image_block_control_block_class',
+               alt: block.settings.show_image_block_alt,
+               loading: block.settings.show_image_block_lazy_loading,
+               fetchpriority: block.settings.show_image_block_fetch_priority,
+               desktopSize: '50vw',
+               mobileSize: '50vw',
+               decoding: 'async',
+               element_id: 'show_image_block',
+               block_type: 'control',
+               block_index: forloop.index0
+            -%}
+          {% when 'video' %}
+            {% assign id_var = 'show_video_block' | append: '-' | append: block.id %}
+            {%- render 'main_video',
+               video: block.settings.show_video_block_src_desktop,
+               mobile_video: block.settings.show_video_block_src_mobile,
+               poster: block.settings.show_video_block_poster_desktop,
+               mobile_poster: block.settings.show_video_block_poster_mobile,
+               click: block.settings.show_video_block_default_click,
+               autoplay: block.settings.show_video_block_autoplay,
+               loop: block.settings.show_video_block_default_loop,
+               mute: block.settings.show_video_block_default_mute,
+               controls: block.settings.show_video_block_show_controls,
+               vid_class: 'show_video_block_control_block_class',
+               aria_label: block.settings.show_video_block_aria_label,
+               preload: 'metadata',
+               id: id_var,
+               element_id: 'show_video_block',
+               block_type: 'control',
+               block_index: forloop.index0
+            -%}
+        {% endcase %}
+      </div>
+  {%- endcase -%}
+{%- endfor -%}
+</section>
+</div>
+
+<script src="{{ 'wwai-video-player.js' | asset_url }}" defer></script>
+{% schema %}
+{
+    "name": "core_control_select_test",
+    "settings": [
+        {
+            "type": "header",
+            "content": "Show Image Or Video"
+        },
+        {
+            "type": "select",
+            "id": "show_image_or_video",
+            "label": "switch_between_elements",
+            "options": [
+                {
+                    "value": "image",
+                    "label": "Image"
+                },
+                {
+                    "value": "video",
+                    "label": "Video"
+                }
+            ],
+            "default": "image"
+        },
+        {
+            "type": "header",
+            "content": "Show Image"
+        },
+        {
+            "type": "header",
+            "content": "Image Content (Show Image)"
+        },
+        {
+            "id": "show_image_src_mobile",
+            "type": "image_picker",
+            "label": "Src (Mobile)"
+        },
+        {
+            "id": "show_image_src_desktop",
+            "type": "image_picker",
+            "label": "Src (Desktop)"
+        },
+        {
+            "id": "show_image_lazy_loading",
+            "type": "select",
+            "label": "Lazy Loading",
+            "default": "lazy",
+            "options": [
+                {
+                    "value": "lazy",
+                    "label": "Lazy"
+                },
+                {
+                    "value": "eager",
+                    "label": "Eager"
+                }
+            ]
+        },
+        {
+            "id": "show_image_fetch_priority",
+            "type": "select",
+            "label": "Fetch Priority",
+            "default": "auto",
+            "options": [
+                {
+                    "value": "auto",
+                    "label": "Auto"
+                },
+                {
+                    "value": "high",
+                    "label": "High"
+                },
+                {
+                    "value": "low",
+                    "label": "Low"
+                }
+            ]
+        },
+        {
+            "type": "header",
+            "content": "Image Size (Show Image)"
+        },
+        {
+            "id": "show_image_aspect_ratio_mobile",
+            "type": "text",
+            "label": "Aspect Ratio (Mobile)",
+            "default": "auto"
+        },
+        {
+            "id": "show_image_aspect_ratio_desktop",
+            "type": "text",
+            "label": "Aspect Ratio (Desktop)",
+            "default": "auto"
+        },
+        {
+            "id": "show_image_object_fit_mobile",
+            "type": "select",
+            "label": "Object Fit (Mobile)",
+            "default": "NA",
+            "options": [
+                {
+                    "value": "cover",
+                    "label": "Cover"
+                },
+                {
+                    "value": "contain",
+                    "label": "Contain"
+                },
+                {
+                    "value": "NA",
+                    "label": "Na"
+                }
+            ]
+        },
+        {
+            "id": "show_image_object_fit_desktop",
+            "type": "select",
+            "label": "Object Fit (Desktop)",
+            "default": "NA",
+            "options": [
+                {
+                    "value": "cover",
+                    "label": "Cover"
+                },
+                {
+                    "value": "contain",
+                    "label": "Contain"
+                },
+                {
+                    "value": "NA",
+                    "label": "Na"
+                }
+            ]
+        },
+        {
+            "type": "header",
+            "content": "Image Styles (Show Image)"
+        },
+        {
+            "id": "show_image_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "transparent"
+        },
+        {
+            "id": "show_image_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": 0.0,
+            "min": -1.0,
+            "max": 99.0,
+            "step": 1.0
+        },
+        {
+            "id": "show_image_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 10.0,
+            "step": 1.0
+        },
+        {
+            "id": "show_image_border_style",
+            "type": "select",
+            "label": "Border Style",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "solid",
+                    "label": "Solid"
+                }
+            ]
+        },
+        {
+            "type": "header",
+            "content": "Padding And Margin (Show Image)"
+        },
+        {
+            "id": "show_image_margin_top",
+            "type": "range",
+            "label": "Margin Top",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "show_image_margin_bottom",
+            "type": "range",
+            "label": "Margin Bottom",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "show_image_margin_left",
+            "type": "range",
+            "label": "Margin Left",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "show_image_margin_right",
+            "type": "range",
+            "label": "Margin Right",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "type": "header",
+            "content": "Ada (Show Image)"
+        },
+        {
+            "id": "show_image_alt",
+            "type": "text",
+            "label": "Alt",
+            "default": "brand image"
+        },
+        {
+            "type": "header",
+            "content": "Show Video"
+        },
+        {
+            "type": "header",
+            "content": "Video Content (Show Video)"
+        },
+        {
+            "id": "show_video_src_desktop",
+            "type": "video",
+            "label": "Src Desktop"
+        },
+        {
+            "id": "show_video_src_mobile",
+            "type": "video",
+            "label": "Src Mobile"
+        },
+        {
+            "id": "show_video_poster_desktop",
+            "type": "image_picker",
+            "label": "Poster Desktop"
+        },
+        {
+            "id": "show_video_poster_mobile",
+            "type": "image_picker",
+            "label": "Poster Mobile"
+        },
+        {
+            "type": "header",
+            "content": "Video Size (Show Video)"
+        },
+        {
+            "id": "show_video_aspect_ratio_mobile",
+            "type": "text",
+            "label": "Aspect Ratio (Mobile)",
+            "default": "auto"
+        },
+        {
+            "id": "show_video_aspect_ratio_desktop",
+            "type": "text",
+            "label": "Aspect Ratio (Desktop)",
+            "default": "auto"
+        },
+        {
+            "type": "header",
+            "content": "Video Controls (Show Video)"
+        },
+        {
+            "id": "show_video_autoplay",
+            "type": "checkbox",
+            "label": "Autoplay",
+            "default": true
+        },
+        {
+            "id": "show_video_show_controls",
+            "type": "checkbox",
+            "label": "Show Controls",
+            "default": true
+        },
+        {
+            "id": "show_video_default_mute",
+            "type": "checkbox",
+            "label": "Default Mute",
+            "default": true
+        },
+        {
+            "id": "show_video_default_loop",
+            "type": "checkbox",
+            "label": "Default Loop",
+            "default": true
+        },
+        {
+            "id": "show_video_default_click",
+            "type": "checkbox",
+            "label": "Default Click",
+            "default": true
+        },
+        {
+            "type": "header",
+            "content": "Video Styles (Show Video)"
+        },
+        {
+            "id": "show_video_border_style",
+            "type": "select",
+            "label": "Border Style",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "solid",
+                    "label": "Solid"
+                }
+            ]
+        },
+        {
+            "id": "show_video_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "transparent"
+        },
+        {
+            "id": "show_video_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": 0.0,
+            "min": -1.0,
+            "max": 99.0,
+            "step": 1.0
+        },
+        {
+            "id": "show_video_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 10.0,
+            "step": 1.0
+        },
+        {
+            "type": "header",
+            "content": "Padding And Margin (Show Video)"
+        },
+        {
+            "id": "show_video_margin_top",
+            "type": "range",
+            "label": "Margin Top",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "show_video_margin_bottom",
+            "type": "range",
+            "label": "Margin Bottom",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "show_video_margin_left",
+            "type": "range",
+            "label": "Margin Left",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "show_video_margin_right",
+            "type": "range",
+            "label": "Margin Right",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "type": "header",
+            "content": "Ada (Show Video)"
+        },
+        {
+            "id": "show_video_aria_label",
+            "type": "text",
+            "label": "Aria Label",
+            "default": "video"
+        }
+    ],
+    "blocks": [
+        {
+            "type": "control",
+            "name": "Control",
+            "settings": [
+                {
+                    "type": "header",
+                    "content": "Show Image Or Video Block"
+                },
+                {
+                    "type": "select",
+                    "id": "show_image_or_video_block",
+                    "label": "switch_between_elements",
+                    "options": [
+                        {
+                            "value": "image",
+                            "label": "Image"
+                        },
+                        {
+                            "value": "video",
+                            "label": "Video"
+                        }
+                    ],
+                    "default": "image"
+                },
+                {
+                    "type": "header",
+                    "content": "Show Image Block"
+                },
+                {
+                    "type": "header",
+                    "content": "Image Content (Show Image Block)"
+                },
+                {
+                    "id": "show_image_block_src_mobile",
+                    "type": "image_picker",
+                    "label": "Src (Mobile)"
+                },
+                {
+                    "id": "show_image_block_src_desktop",
+                    "type": "image_picker",
+                    "label": "Src (Desktop)"
+                },
+                {
+                    "id": "show_image_block_lazy_loading",
+                    "type": "select",
+                    "label": "Lazy Loading",
+                    "default": "lazy",
+                    "options": [
+                        {
+                            "value": "lazy",
+                            "label": "Lazy"
+                        },
+                        {
+                            "value": "eager",
+                            "label": "Eager"
+                        }
+                    ]
+                },
+                {
+                    "id": "show_image_block_fetch_priority",
+                    "type": "select",
+                    "label": "Fetch Priority",
+                    "default": "auto",
+                    "options": [
+                        {
+                            "value": "auto",
+                            "label": "Auto"
+                        },
+                        {
+                            "value": "high",
+                            "label": "High"
+                        },
+                        {
+                            "value": "low",
+                            "label": "Low"
+                        }
+                    ]
+                },
+                {
+                    "type": "header",
+                    "content": "Image Size (Show Image Block)"
+                },
+                {
+                    "id": "show_image_block_aspect_ratio_mobile",
+                    "type": "text",
+                    "label": "Aspect Ratio (Mobile)",
+                    "default": "auto"
+                },
+                {
+                    "id": "show_image_block_aspect_ratio_desktop",
+                    "type": "text",
+                    "label": "Aspect Ratio (Desktop)",
+                    "default": "auto"
+                },
+                {
+                    "id": "show_image_block_object_fit_mobile",
+                    "type": "select",
+                    "label": "Object Fit (Mobile)",
+                    "default": "NA",
+                    "options": [
+                        {
+                            "value": "cover",
+                            "label": "Cover"
+                        },
+                        {
+                            "value": "contain",
+                            "label": "Contain"
+                        },
+                        {
+                            "value": "NA",
+                            "label": "Na"
+                        }
+                    ]
+                },
+                {
+                    "id": "show_image_block_object_fit_desktop",
+                    "type": "select",
+                    "label": "Object Fit (Desktop)",
+                    "default": "NA",
+                    "options": [
+                        {
+                            "value": "cover",
+                            "label": "Cover"
+                        },
+                        {
+                            "value": "contain",
+                            "label": "Contain"
+                        },
+                        {
+                            "value": "NA",
+                            "label": "Na"
+                        }
+                    ]
+                },
+                {
+                    "type": "header",
+                    "content": "Image Styles (Show Image Block)"
+                },
+                {
+                    "id": "show_image_block_border_color",
+                    "type": "color",
+                    "label": "Border Color",
+                    "default": "transparent"
+                },
+                {
+                    "id": "show_image_block_border_radius",
+                    "type": "range",
+                    "label": "Border Radius",
+                    "default": 0.0,
+                    "min": -1.0,
+                    "max": 99.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "show_image_block_border_width",
+                    "type": "range",
+                    "label": "Border Width",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 10.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "show_image_block_border_style",
+                    "type": "select",
+                    "label": "Border Style",
+                    "default": "none",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "solid",
+                            "label": "Solid"
+                        }
+                    ]
+                },
+                {
+                    "type": "header",
+                    "content": "Padding And Margin (Show Image Block)"
+                },
+                {
+                    "id": "show_image_block_margin_top",
+                    "type": "range",
+                    "label": "Margin Top",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "show_image_block_margin_bottom",
+                    "type": "range",
+                    "label": "Margin Bottom",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "show_image_block_margin_left",
+                    "type": "range",
+                    "label": "Margin Left",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "show_image_block_margin_right",
+                    "type": "range",
+                    "label": "Margin Right",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "type": "header",
+                    "content": "Ada (Show Image Block)"
+                },
+                {
+                    "id": "show_image_block_alt",
+                    "type": "text",
+                    "label": "Alt",
+                    "default": "brand image"
+                },
+                {
+                    "type": "header",
+                    "content": "Show Video Block"
+                },
+                {
+                    "type": "header",
+                    "content": "Video Content (Show Video Block)"
+                },
+                {
+                    "id": "show_video_block_src_desktop",
+                    "type": "video",
+                    "label": "Src Desktop"
+                },
+                {
+                    "id": "show_video_block_src_mobile",
+                    "type": "video",
+                    "label": "Src Mobile"
+                },
+                {
+                    "id": "show_video_block_poster_desktop",
+                    "type": "image_picker",
+                    "label": "Poster Desktop"
+                },
+                {
+                    "id": "show_video_block_poster_mobile",
+                    "type": "image_picker",
+                    "label": "Poster Mobile"
+                },
+                {
+                    "type": "header",
+                    "content": "Video Size (Show Video Block)"
+                },
+                {
+                    "id": "show_video_block_aspect_ratio_mobile",
+                    "type": "text",
+                    "label": "Aspect Ratio (Mobile)",
+                    "default": "auto"
+                },
+                {
+                    "id": "show_video_block_aspect_ratio_desktop",
+                    "type": "text",
+                    "label": "Aspect Ratio (Desktop)",
+                    "default": "auto"
+                },
+                {
+                    "type": "header",
+                    "content": "Video Controls (Show Video Block)"
+                },
+                {
+                    "id": "show_video_block_autoplay",
+                    "type": "checkbox",
+                    "label": "Autoplay",
+                    "default": true
+                },
+                {
+                    "id": "show_video_block_show_controls",
+                    "type": "checkbox",
+                    "label": "Show Controls",
+                    "default": true
+                },
+                {
+                    "id": "show_video_block_default_mute",
+                    "type": "checkbox",
+                    "label": "Default Mute",
+                    "default": true
+                },
+                {
+                    "id": "show_video_block_default_loop",
+                    "type": "checkbox",
+                    "label": "Default Loop",
+                    "default": true
+                },
+                {
+                    "id": "show_video_block_default_click",
+                    "type": "checkbox",
+                    "label": "Default Click",
+                    "default": true
+                },
+                {
+                    "type": "header",
+                    "content": "Video Styles (Show Video Block)"
+                },
+                {
+                    "id": "show_video_block_border_style",
+                    "type": "select",
+                    "label": "Border Style",
+                    "default": "none",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "solid",
+                            "label": "Solid"
+                        }
+                    ]
+                },
+                {
+                    "id": "show_video_block_border_color",
+                    "type": "color",
+                    "label": "Border Color",
+                    "default": "transparent"
+                },
+                {
+                    "id": "show_video_block_border_radius",
+                    "type": "range",
+                    "label": "Border Radius",
+                    "default": 0.0,
+                    "min": -1.0,
+                    "max": 99.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "show_video_block_border_width",
+                    "type": "range",
+                    "label": "Border Width",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 10.0,
+                    "step": 1.0
+                },
+                {
+                    "type": "header",
+                    "content": "Padding And Margin (Show Video Block)"
+                },
+                {
+                    "id": "show_video_block_margin_top",
+                    "type": "range",
+                    "label": "Margin Top",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "show_video_block_margin_bottom",
+                    "type": "range",
+                    "label": "Margin Bottom",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "show_video_block_margin_left",
+                    "type": "range",
+                    "label": "Margin Left",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "show_video_block_margin_right",
+                    "type": "range",
+                    "label": "Margin Right",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "type": "header",
+                    "content": "Ada (Show Video Block)"
+                },
+                {
+                    "id": "show_video_block_aria_label",
+                    "type": "text",
+                    "label": "Aria Label",
+                    "default": "video"
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "core_control_select_test"
+        }
+    ]
+}
+{% endschema %}

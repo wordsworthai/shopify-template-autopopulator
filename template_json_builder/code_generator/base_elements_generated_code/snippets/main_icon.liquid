@@ -1,0 +1,96 @@
+{% doc %}
+  Custom Icon Component - Single Icon with Multiple Input Types
+    File: snippets/custom-icon.liquid
+
+    Renders a single icon with flexible input options: SVG text, asset files, or image URLs.
+    Supports customizable styling and accessibility features.
+
+    Parameters:
+
+  @param {string} icon_svg_text - Raw inline SVG string (highest priority)
+  @param {string} icon_url - Image URL for fallback (lowest priority)
+  @param {string} [icon_width] - Icon width (deprecated, use icon_width_mobile/desktop)
+  @param {string} [icon_height] - Icon height (deprecated, use icon_height_mobile/desktop)
+  @param {string} [icon_width_mobile] - Icon width for mobile (default: '24px')
+  @param {string} [icon_height_mobile] - Icon height for mobile (default: '24px')
+  @param {string} [icon_class] - Extra CSS classes for the icon (optional)
+  @param {string} [aria_label] - Accessibility label (optional)
+  @param {string} [loading] - Loading attribute for image (optional)
+  @param {string} [element_id] - Unique ID for tracking this specific element (used in data attributes)
+  @param {string} [block_type] - Type of block (or use 'wwai_base_settings' for section settings)
+  @param {string} [block_index] - Index of block (use -1 for section settings)
+
+  Basic SVG text usage:
+
+  @example
+  Image icon with fallback:
+    {% render 'main_icon',
+    icon_url: 'custom-heart.png',
+    icon_width_mobile: '28',
+    icon_height_mobile: '28',
+    icon_class: 'favorite-icon',
+    loading: 'lazy',
+    aria_label: 'Add to favorites' %}
+  @example
+  Advanced styling:
+    {% render 'main_icon',
+    icon_svg_text: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>',
+    icon_fill: 'none',
+    icon_stroke: '#e74c3c',
+    stroke_width: 3,
+    icon_width_mobile: '40',
+    icon_height_mobile: '40',
+    icon_class: 'status-indicator',
+    aria_label: 'Error status' %}
+{% enddoc %}
+
+{% assign default_size = '24' %}
+{% assign icon_width = icon_width_mobile | default: default_size %}
+{% assign icon_height = icon_height_mobile | default: default_size %}
+
+<span
+  class="ww-custom-icon-wrapper {% if icon_class != blank %}{{ icon_class }}{% endif %}"
+  {% if aria_label != blank %}
+    aria-label="{{ aria_label }}"
+  {% endif %}
+  {% if element_id != blank %}
+    data-wwai-element-id="{{ element_id }}"
+  {% endif %}
+  {% if block_type != blank %}
+    data-wwai-block-type="{{ block_type }}"
+  {% endif %}
+  {% if block_index != blank %}
+    data-wwai-block-index="{{ block_index }}"
+  {% endif %}
+  role="{% if icon_svg_text != blank %}presentation{% else %}img{% endif %}"
+>
+  {% comment %} Priority 1: Raw SVG text input {% endcomment %}
+  {% if icon_svg_text != blank %}
+    {{- icon_svg_text -}}
+
+    {% comment %} Priority 2: Image URL fallback {% endcomment %}
+  {% elsif icon_url != blank %}
+    <img
+      src="{{ icon_url | file_url }}"
+      alt="{% if aria_label %}{{ aria_label }}{% else %}Icon{% endif %}"
+      width="{{ icon_width }}"
+      height="{{ icon_height }}"
+      loading="{% if loading != blank %}{{ loading }}{% else %}lazy{% endif %}"
+      decoding="async"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+    >
+
+    <svg
+      style="display: none;"
+      width="{{ icon_width }}"
+      height="{{ icon_height }}"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2" fill="none"/>
+      <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/>
+      <polyline points="21,15 16,10 5,21" stroke="currentColor" stroke-width="2" fill="none"/>
+    </svg>
+  {% endif %}
+</span>

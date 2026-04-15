@@ -1,0 +1,1268 @@
+{
+  "sections": {
+    "main": {
+      "type": "core_button_test",
+      "settings": {
+        "button_text_content": "<p>Shop now and experience quality like never before.</p>",
+        "button_href": "https://www.linkedin.com/company/example/",
+        "button_text_decoration": "underline",
+        "button_color": "#FF6B6B",
+        "button_font_family_font_weight": "Arial|400",
+        "button_text_transform": "uppercase",
+        "button_font_size_mobile": 22.0,
+        "button_font_size_desktop": 47.0,
+        "button_font_style": "oblique",
+        "button_line_height": "Best prices.",
+        "button_letter_spacing": "Limited offer.",
+        "button_background_color": "#FF5733",
+        "button_border_radius": 94.0,
+        "button_border_color": "#4ECDC4",
+        "button_border_style": "solid",
+        "button_border_width": 5.0,
+        "button_min_width_mobile": "Limited offer.",
+        "button_min_width_desktop": "Best prices.",
+        "button_padding_top_mobile": 57.0,
+        "button_padding_top_desktop": 54.0,
+        "button_padding_bottom_mobile": 66.0,
+        "button_padding_bottom_desktop": 61.0,
+        "button_padding_right_mobile": 35.0,
+        "button_padding_right_desktop": 82.0,
+        "button_padding_left_mobile": 32.0,
+        "button_padding_left_desktop": 41.0,
+        "button_margin_top_mobile": 74.0,
+        "button_margin_top_desktop": 89.0,
+        "button_margin_bottom_mobile": 70.0,
+        "button_margin_bottom_desktop": 42.0,
+        "button_background_color_hover": "#4ECDC4",
+        "button_color_hover": "#2d2d2d",
+        "button_border_color_hover": "#33FF57",
+        "button_aria_label": "Sale now on!"
+      },
+      "blocks": {
+        "button": {
+          "type": "button",
+          "settings": {
+            "button_block_text_content": "<p>Join our community and share your experiences with us.</p>",
+            "button_block_href": "https://www.example.com/",
+            "button_block_text_decoration": "line-through",
+            "button_block_color": "#FF5733",
+            "button_block_font_family_font_weight": "Arial|400",
+            "button_block_text_transform": "uppercase",
+            "button_block_font_size_mobile": 49.0,
+            "button_block_font_size_desktop": 39.0,
+            "button_block_font_style": "oblique",
+            "button_block_line_height": "Sale now on!",
+            "button_block_letter_spacing": "Shop today!",
+            "button_block_background_color": "#ffffff",
+            "button_block_border_radius": 86.0,
+            "button_block_border_color": "#5733FF",
+            "button_block_border_style": "dotted",
+            "button_block_border_width": 0.0,
+            "button_block_min_width_mobile": "Top quality.",
+            "button_block_min_width_desktop": "Top quality.",
+            "button_block_padding_top_mobile": 28.0,
+            "button_block_padding_top_desktop": 52.0,
+            "button_block_padding_bottom_mobile": 19.0,
+            "button_block_padding_bottom_desktop": 51.0,
+            "button_block_padding_right_mobile": 84.0,
+            "button_block_padding_right_desktop": -1.0,
+            "button_block_padding_left_mobile": 49.0,
+            "button_block_padding_left_desktop": 88.0,
+            "button_block_margin_top_mobile": 10.0,
+            "button_block_margin_top_desktop": 85.0,
+            "button_block_margin_bottom_mobile": 40.0,
+            "button_block_margin_bottom_desktop": 58.0,
+            "button_block_background_color_hover": "#5733FF",
+            "button_block_color_hover": "#5733FF",
+            "button_block_border_color_hover": "#33FF57",
+            "button_block_aria_label": "Best prices."
+          }
+        }
+      },
+      "block_order": [
+        "button"
+      ]
+    },
+    "main-1": {
+      "type": "core_container_test",
+      "settings": {
+        "container_background_color": "#181818",
+        "container_border_width": 18.0,
+        "container_border_style": "dotted",
+        "container_border_color": "#F1C40F",
+        "container_border_radius": 89.0
+      },
+      "blocks": {
+        "container": {
+          "type": "container",
+          "settings": {
+            "container_block_background_color": "#1ABC9C",
+            "container_block_border_width": 6.0,
+            "container_block_border_style": "dotted",
+            "container_block_border_color": "#33FF57",
+            "container_block_border_radius": 1.0
+          }
+        }
+      },
+      "block_order": [
+        "container"
+      ]
+    },
+    "main-2": {
+      "type": "core_icon_test",
+      "settings": {
+        "icon_svg_text": "",
+        "icon_url": "Shop today!",
+        "icon_fill": "#4ECDC4",
+        "icon_stroke": "#6C5CE7",
+        "icon_stroke_width": 7.5,
+        "icon_width_mobile": 63.0,
+        "icon_width_desktop": 75.0,
+        "icon_height_mobile": 63.0,
+        "icon_height_desktop": 66.0,
+        "icon_alt": "Best prices."
+      },
+      "blocks": {
+        "icon": {
+          "type": "icon",
+          "settings": {
+            "icon_block_svg_text": "",
+            "icon_block_url": "Shop today!",
+            "icon_block_fill": "#F1C40F",
+            "icon_block_stroke": "#FF6B6B",
+            "icon_block_stroke_width": 6.5,
+            "icon_block_width_mobile": 22.0,
+            "icon_block_width_desktop": 67.0,
+            "icon_block_height_mobile": 78.0,
+            "icon_block_height_desktop": 70.0,
+            "icon_block_alt": "Limited offer."
+          }
+        }
+      },
+      "block_order": [
+        "icon"
+      ]
+    },
+    "main-3": {
+      "type": "core_link_test",
+      "settings": {
+        "link_href": "https://www.linkedin.com/company/example/",
+        "link_text_content": "<p>Our products are crafted with care and precision.</p>",
+        "link_text_transform": "capitalize",
+        "link_text_align_mobile": "left",
+        "link_text_align_desktop": "left",
+        "link_line_height": "Limited offer.",
+        "link_color": "#ffffff",
+        "link_font_style": "oblique",
+        "link_underline": "hover",
+        "link_underline_color": "#FDCB6E",
+        "link_letter_spacing": "Limited offer.",
+        "link_font_size_mobile": 18.0,
+        "link_font_size_desktop": 29.0,
+        "link_font_family_font_weight": "Arial|400",
+        "link_color_hover": "#FF6B6B",
+        "link_aria_label": "Limited offer."
+      },
+      "blocks": {
+        "link": {
+          "type": "link",
+          "settings": {
+            "link_block_href": "https://www.example.com/",
+            "link_block_text_content": "<p>Discover our latest collection of products.</p>",
+            "link_block_text_transform": "uppercase",
+            "link_block_text_align_mobile": "justify",
+            "link_block_text_align_desktop": "left",
+            "link_block_line_height": "Limited offer.",
+            "link_block_color": "#F1C40F",
+            "link_block_font_style": "oblique",
+            "link_block_underline": "true",
+            "link_block_underline_color": "#FF5733",
+            "link_block_letter_spacing": "Limited offer.",
+            "link_block_font_size_mobile": 25.0,
+            "link_block_font_size_desktop": 21.0,
+            "link_block_font_family_font_weight": "Georgia|400",
+            "link_block_color_hover": "#181818",
+            "link_block_aria_label": "Sale now on!"
+          }
+        }
+      },
+      "block_order": [
+        "link"
+      ]
+    },
+    "main-4": {
+      "type": "core_image_test",
+      "settings": {
+        "image_src_mobile": {
+          "id": "gid://shopify/ImageSource/46143124832573",
+          "width": 147,
+          "height": 147,
+          "src": "https://cdn.shopify.com/s/files/1/0000/0000/0000/files/Mask_group_1_89d3664a-245d-4226-b92c-d85d1c46736b.png?v=1756465849"
+        },
+        "image_src_desktop": {
+          "id": "gid://shopify/ImageSource/44772252025149",
+          "width": 385,
+          "height": 616,
+          "src": "https://cdn.shopify.com/s/files/1/0000/0000/0000/files/Rectangle_665.png?v=1748924515"
+        },
+        "image_lazy_loading": "eager",
+        "image_fetch_priority": "auto",
+        "image_aspect_ratio_mobile": "Shop today!",
+        "image_aspect_ratio_desktop": "Best prices.",
+        "image_object_fit_mobile": "contain",
+        "image_object_fit_desktop": "cover",
+        "image_border_color": "#1ABC9C",
+        "image_border_radius": 76.0,
+        "image_border_width": 9.0,
+        "image_border_style": "solid",
+        "image_margin_top": 43.0,
+        "image_margin_bottom": 85.0,
+        "image_margin_left": 34.0,
+        "image_margin_right": 75.0,
+        "image_alt": "Top quality."
+      },
+      "blocks": {
+        "image": {
+          "type": "image",
+          "settings": {
+            "image_src_mobile": {
+              "id": "gid://shopify/ImageSource/46143120703805",
+              "width": 147,
+              "height": 147,
+              "src": "https://cdn.shopify.com/s/files/1/0000/0000/0000/files/rob_image_copy.png?v=1756465821"
+            },
+            "image_src_desktop": {
+              "id": "gid://shopify/ImageSource/44772252025149",
+              "width": 385,
+              "height": 616,
+              "src": "https://cdn.shopify.com/s/files/1/0000/0000/0000/files/Rectangle_665.png?v=1748924515"
+            },
+            "image_lazy_loading": "lazy",
+            "image_fetch_priority": "high",
+            "image_aspect_ratio_mobile": "Top quality.",
+            "image_aspect_ratio_desktop": "Limited offer.",
+            "image_object_fit_mobile": "NA",
+            "image_object_fit_desktop": "cover",
+            "image_border_color": "#181818",
+            "image_border_radius": 6.0,
+            "image_border_width": 9.0,
+            "image_border_style": "solid",
+            "image_margin_top": 83.0,
+            "image_margin_bottom": 49.0,
+            "image_margin_left": 29.0,
+            "image_margin_right": 38.0,
+            "image_alt": "Top quality."
+          }
+        }
+      },
+      "block_order": [
+        "image"
+      ]
+    },
+    "main-5": {
+      "type": "core_control_check_test",
+      "settings": {
+        "show_element_check": true,
+        "show_element_container_background_color": "#FD79A8",
+        "show_element_container_border_color": "#F1C40F",
+        "show_element_container_border_radius": 1.0,
+        "show_element_container_border_width": -1.0,
+        "show_element_container_border_style": "solid",
+        "show_element_text_text_content": "<p>Shop now and experience quality like never before.</p>",
+        "show_element_text_font_family_font_weight": "Georgia|700",
+        "show_element_text_font_size_mobile": 45.0,
+        "show_element_text_font_size_desktop": 27.0,
+        "show_element_text_text_transform": "capitalize",
+        "show_element_text_color": "#4ECDC4",
+        "show_element_text_font_style": "oblique",
+        "show_element_text_letter_spacing": "Sale now on!",
+        "show_element_text_line_height": "Shop today!",
+        "show_element_text_text_align_mobile": "right",
+        "show_element_text_text_align_desktop": "left",
+        "show_element_text_heading_level": "h4"
+      },
+      "blocks": {
+        "control": {
+          "type": "control",
+          "settings": {
+            "show_element_check_block": false,
+            "show_element_container_block_background_color": "#45B7D1",
+            "show_element_container_block_border_color": "#181818",
+            "show_element_container_block_border_radius": 66.0,
+            "show_element_container_block_border_width": 8.0,
+            "show_element_container_block_border_style": "solid",
+            "show_element_text_block_text_content": "<p>Our products are crafted with care and precision.</p>",
+            "show_element_text_block_font_family_font_weight": "Georgia|400",
+            "show_element_text_block_font_size_mobile": 10.0,
+            "show_element_text_block_font_size_desktop": 8.0,
+            "show_element_text_block_text_transform": "uppercase",
+            "show_element_text_block_color": "#FFA07A",
+            "show_element_text_block_font_style": "italic",
+            "show_element_text_block_letter_spacing": "Best prices.",
+            "show_element_text_block_line_height": "Top quality.",
+            "show_element_text_block_text_align_mobile": "right",
+            "show_element_text_block_text_align_desktop": "justify",
+            "show_element_text_block_heading_level": "p"
+          }
+        }
+      },
+      "block_order": [
+        "control"
+      ]
+    },
+    "main-6": {
+      "type": "core_control_select_test",
+      "settings": {
+        "show_image_or_video": "video",
+        "show_image_src_mobile": {
+          "id": "gid://shopify/ImageSource/46143124832573",
+          "width": 147,
+          "height": 147,
+          "src": "https://cdn.shopify.com/s/files/1/0000/0000/0000/files/Mask_group_1_89d3664a-245d-4226-b92c-d85d1c46736b.png?v=1756465849"
+        },
+        "show_image_src_desktop": {
+          "id": "gid://shopify/ImageSource/46143131812157",
+          "width": 1080,
+          "height": 1080,
+          "src": "https://cdn.shopify.com/s/files/1/0000/0000/0000/files/a4f2054dc0ec13caa5e801ee9ad4d210_deb4ad28-643b-4523-8368-59a535a6e145.jpg?v=1756465909"
+        },
+        "show_image_lazy_loading": "eager",
+        "show_image_fetch_priority": "auto",
+        "show_image_aspect_ratio_mobile": "Limited offer.",
+        "show_image_aspect_ratio_desktop": "Limited offer.",
+        "show_image_object_fit_mobile": "contain",
+        "show_image_object_fit_desktop": "cover",
+        "show_image_border_color": "#F1C40F",
+        "show_image_border_radius": 35.0,
+        "show_image_border_width": 1.0,
+        "show_image_border_style": "solid",
+        "show_image_margin_top": 9.0,
+        "show_image_margin_bottom": 4.0,
+        "show_image_margin_left": 85.0,
+        "show_image_margin_right": 63.0,
+        "show_image_alt": "Best prices.",
+        "show_video_src_desktop": {
+          "filename": "2d4e71f6ea2e1aa3af106335340a5bbd7e39509c.mp4",
+          "alt": "",
+          "aspect_ratio": 0.5625,
+          "id": "gid://shopify/Video/42847152767293",
+          "preview_image": {
+            "id": "gid://shopify/ImageSource/42873399083325",
+            "width": 720,
+            "height": 1280,
+            "url": "https://cdn.shopify.com/s/files/1/0000/0000/0000/files/preview_images/5364d642e17f47769e4fe604f1cc6569.thumbnail.0000000000.jpg?v=1738227786"
+          },
+          "sources": [
+            {
+              "url": "https://cdn.shopify.com/videos/c/vp/5364d642e17f47769e4fe604f1cc6569/5364d642e17f47769e4fe604f1cc6569.HD-1080p-2.5Mbps-41802848.mp4",
+              "width": 606,
+              "height": 1080,
+              "format": "mp4",
+              "mimeType": "video/mp4"
+            },
+            {
+              "url": "https://cdn.shopify.com/videos/c/vp/5364d642e17f47769e4fe604f1cc6569/5364d642e17f47769e4fe604f1cc6569.m3u8",
+              "width": 606,
+              "height": 1080,
+              "format": "m3u8",
+              "mimeType": "application/x-mpegURL"
+            },
+            {
+              "url": "https://cdn.shopify.com/videos/c/vp/5364d642e17f47769e4fe604f1cc6569/5364d642e17f47769e4fe604f1cc6569.HD-720p-1.6Mbps-41802848.mp4",
+              "width": 404,
+              "height": 720,
+              "format": "mp4",
+              "mimeType": "video/mp4"
+            },
+            {
+              "url": "https://cdn.shopify.com/videos/c/vp/5364d642e17f47769e4fe604f1cc6569/5364d642e17f47769e4fe604f1cc6569.SD-480p-0.9Mbps-41802848.mp4",
+              "width": 270,
+              "height": 480,
+              "format": "mp4",
+              "mimeType": "video/mp4"
+            }
+          ]
+        },
+        "show_video_src_mobile": {
+          "filename": "2d4e71f6ea2e1aa3af106335340a5bbd7e39509c.mp4",
+          "alt": "",
+          "aspect_ratio": 0.5625,
+          "id": "gid://shopify/Video/42847152767293",
+          "preview_image": {
+            "id": "gid://shopify/ImageSource/42873399083325",
+            "width": 720,
+            "height": 1280,
+            "url": "https://cdn.shopify.com/s/files/1/0000/0000/0000/files/preview_images/5364d642e17f47769e4fe604f1cc6569.thumbnail.0000000000.jpg?v=1738227786"
+          },
+          "sources": [
+            {
+              "url": "https://cdn.shopify.com/videos/c/vp/5364d642e17f47769e4fe604f1cc6569/5364d642e17f47769e4fe604f1cc6569.HD-1080p-2.5Mbps-41802848.mp4",
+              "width": 606,
+              "height": 1080,
+              "format": "mp4",
+              "mimeType": "video/mp4"
+            },
+            {
+              "url": "https://cdn.shopify.com/videos/c/vp/5364d642e17f47769e4fe604f1cc6569/5364d642e17f47769e4fe604f1cc6569.m3u8",
+              "width": 606,
+              "height": 1080,
+              "format": "m3u8",
+              "mimeType": "application/x-mpegURL"
+            },
+            {
+              "url": "https://cdn.shopify.com/videos/c/vp/5364d642e17f47769e4fe604f1cc6569/5364d642e17f47769e4fe604f1cc6569.HD-720p-1.6Mbps-41802848.mp4",
+              "width": 404,
+              "height": 720,
+              "format": "mp4",
+              "mimeType": "video/mp4"
+            },
+            {
+              "url": "https://cdn.shopify.com/videos/c/vp/5364d642e17f47769e4fe604f1cc6569/5364d642e17f47769e4fe604f1cc6569.SD-480p-0.9Mbps-41802848.mp4",
+              "width": 270,
+              "height": 480,
+              "format": "mp4",
+              "mimeType": "video/mp4"
+            }
+          ]
+        },
+        "show_video_poster_desktop": {
+          "id": "gid://shopify/ImageSource/46143131812157",
+          "width": 1080,
+          "height": 1080,
+          "src": "https://cdn.shopify.com/s/files/1/0000/0000/0000/files/a4f2054dc0ec13caa5e801ee9ad4d210_deb4ad28-643b-4523-8368-59a535a6e145.jpg?v=1756465909"
+        },
+        "show_video_poster_mobile": {
+          "id": "gid://shopify/ImageSource/46143124832573",
+          "width": 147,
+          "height": 147,
+          "src": "https://cdn.shopify.com/s/files/1/0000/0000/0000/files/Mask_group_1_89d3664a-245d-4226-b92c-d85d1c46736b.png?v=1756465849"
+        },
+        "show_video_aspect_ratio_mobile": "Shop today!",
+        "show_video_aspect_ratio_desktop": "Limited offer.",
+        "show_video_autoplay": true,
+        "show_video_show_controls": true,
+        "show_video_default_mute": false,
+        "show_video_default_loop": false,
+        "show_video_default_click": false,
+        "show_video_border_style": "solid",
+        "show_video_border_color": "#1ABC9C",
+        "show_video_border_radius": 66.0,
+        "show_video_border_width": 1.0,
+        "show_video_margin_top": 1.0,
+        "show_video_margin_bottom": 46.0,
+        "show_video_margin_left": 90.0,
+        "show_video_margin_right": 49.0,
+        "show_video_aria_label": "Shop today!"
+      },
+      "blocks": {
+        "control": {
+          "type": "control",
+          "settings": {
+            "show_image_or_video_block": "image",
+            "show_image_block_src_mobile": {
+              "id": "gid://shopify/ImageSource/46143120703805",
+              "width": 147,
+              "height": 147,
+              "src": "https://cdn.shopify.com/s/files/1/0000/0000/0000/files/rob_image_copy.png?v=1756465821"
+            },
+            "show_image_block_src_desktop": {
+              "id": "gid://shopify/ImageSource/44772252025149",
+              "width": 385,
+              "height": 616,
+              "src": "https://cdn.shopify.com/s/files/1/0000/0000/0000/files/Rectangle_665.png?v=1748924515"
+            },
+            "show_image_block_lazy_loading": "lazy",
+            "show_image_block_fetch_priority": "auto",
+            "show_image_block_aspect_ratio_mobile": "Limited offer.",
+            "show_image_block_aspect_ratio_desktop": "Shop today!",
+            "show_image_block_object_fit_mobile": "cover",
+            "show_image_block_object_fit_desktop": "contain",
+            "show_image_block_border_color": "#2d2d2d",
+            "show_image_block_border_radius": 73.0,
+            "show_image_block_border_width": 0.0,
+            "show_image_block_border_style": "solid",
+            "show_image_block_margin_top": 85.0,
+            "show_image_block_margin_bottom": 15.0,
+            "show_image_block_margin_left": -1.0,
+            "show_image_block_margin_right": 78.0,
+            "show_image_block_alt": "Limited offer.",
+            "show_video_block_src_desktop": {
+              "filename": "860412f56fb5e78398db0170bacf7882d68aec57.mp4",
+              "alt": "",
+              "aspect_ratio": 0.5625,
+              "id": "gid://shopify/Video/46088826257725",
+              "preview_image": {
+                "id": "gid://shopify/ImageSource/46143135809853",
+                "width": 540,
+                "height": 960,
+                "url": "https://cdn.shopify.com/s/files/1/0000/0000/0000/files/preview_images/15918c6ec2124476a705821bc3a52ab2.thumbnail.0000000000.jpg?v=1756465975"
+              },
+              "sources": [
+                {
+                  "url": "https://cdn.shopify.com/videos/c/vp/15918c6ec2124476a705821bc3a52ab2/15918c6ec2124476a705821bc3a52ab2.HD-720p-1.6Mbps-56428454.mp4",
+                  "width": 404,
+                  "height": 720,
+                  "format": "mp4",
+                  "mimeType": "video/mp4"
+                },
+                {
+                  "url": "https://cdn.shopify.com/videos/c/vp/15918c6ec2124476a705821bc3a52ab2/15918c6ec2124476a705821bc3a52ab2.m3u8",
+                  "width": 404,
+                  "height": 720,
+                  "format": "m3u8",
+                  "mimeType": "application/x-mpegURL"
+                },
+                {
+                  "url": "https://cdn.shopify.com/videos/c/vp/15918c6ec2124476a705821bc3a52ab2/15918c6ec2124476a705821bc3a52ab2.SD-480p-0.9Mbps-56428454.mp4",
+                  "width": 270,
+                  "height": 480,
+                  "format": "mp4",
+                  "mimeType": "video/mp4"
+                }
+              ]
+            },
+            "show_video_block_src_mobile": {
+              "filename": "2d4e71f6ea2e1aa3af106335340a5bbd7e39509c.mp4",
+              "alt": "",
+              "aspect_ratio": 0.5625,
+              "id": "gid://shopify/Video/42847152767293",
+              "preview_image": {
+                "id": "gid://shopify/ImageSource/42873399083325",
+                "width": 720,
+                "height": 1280,
+                "url": "https://cdn.shopify.com/s/files/1/0000/0000/0000/files/preview_images/5364d642e17f47769e4fe604f1cc6569.thumbnail.0000000000.jpg?v=1738227786"
+              },
+              "sources": [
+                {
+                  "url": "https://cdn.shopify.com/videos/c/vp/5364d642e17f47769e4fe604f1cc6569/5364d642e17f47769e4fe604f1cc6569.HD-1080p-2.5Mbps-41802848.mp4",
+                  "width": 606,
+                  "height": 1080,
+                  "format": "mp4",
+                  "mimeType": "video/mp4"
+                },
+                {
+                  "url": "https://cdn.shopify.com/videos/c/vp/5364d642e17f47769e4fe604f1cc6569/5364d642e17f47769e4fe604f1cc6569.m3u8",
+                  "width": 606,
+                  "height": 1080,
+                  "format": "m3u8",
+                  "mimeType": "application/x-mpegURL"
+                },
+                {
+                  "url": "https://cdn.shopify.com/videos/c/vp/5364d642e17f47769e4fe604f1cc6569/5364d642e17f47769e4fe604f1cc6569.HD-720p-1.6Mbps-41802848.mp4",
+                  "width": 404,
+                  "height": 720,
+                  "format": "mp4",
+                  "mimeType": "video/mp4"
+                },
+                {
+                  "url": "https://cdn.shopify.com/videos/c/vp/5364d642e17f47769e4fe604f1cc6569/5364d642e17f47769e4fe604f1cc6569.SD-480p-0.9Mbps-41802848.mp4",
+                  "width": 270,
+                  "height": 480,
+                  "format": "mp4",
+                  "mimeType": "video/mp4"
+                }
+              ]
+            },
+            "show_video_block_poster_desktop": {
+              "id": "gid://shopify/ImageSource/44772252025149",
+              "width": 385,
+              "height": 616,
+              "src": "https://cdn.shopify.com/s/files/1/0000/0000/0000/files/Rectangle_665.png?v=1748924515"
+            },
+            "show_video_block_poster_mobile": {
+              "id": "gid://shopify/ImageSource/44772252025149",
+              "width": 385,
+              "height": 616,
+              "src": "https://cdn.shopify.com/s/files/1/0000/0000/0000/files/Rectangle_665.png?v=1748924515"
+            },
+            "show_video_block_aspect_ratio_mobile": "Top quality.",
+            "show_video_block_aspect_ratio_desktop": "Shop today!",
+            "show_video_block_autoplay": false,
+            "show_video_block_show_controls": false,
+            "show_video_block_default_mute": false,
+            "show_video_block_default_loop": true,
+            "show_video_block_default_click": true,
+            "show_video_block_border_style": "solid",
+            "show_video_block_border_color": "#FF5733",
+            "show_video_block_border_radius": 65.0,
+            "show_video_block_border_width": 1.0,
+            "show_video_block_margin_top": 70.0,
+            "show_video_block_margin_bottom": 26.0,
+            "show_video_block_margin_left": 77.0,
+            "show_video_block_margin_right": 65.0,
+            "show_video_block_aria_label": "Sale now on!"
+          }
+        }
+      },
+      "block_order": [
+        "control"
+      ]
+    },
+    "main-7": {
+      "type": "core_outer_container_test",
+      "settings": {
+        "outer_container_background_color": "#98D8C8",
+        "outer_container_max_width_mobile": "Limited offer.",
+        "outer_container_max_width_desktop": "Limited offer.",
+        "outer_container_full_width_layout": false
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "main-8": {
+      "type": "core_star_test",
+      "settings": {
+        "star_custom_svg": "",
+        "star_custom_svg_url": "Top quality.",
+        "star_custom_half_svg": "",
+        "star_custom_half_svg_url": "Sale now on!",
+        "star_custom_empty_svg": "",
+        "star_custom_empty_svg_url": "Shop today!",
+        "star_rating": 5.0,
+        "star_fill": "#33FF57",
+        "star_stroke": "#6C5CE7",
+        "star_width_mobile": 21.0,
+        "star_width_desktop": 42.0,
+        "star_height_mobile": 47.0,
+        "star_height_desktop": 14.0,
+        "star_stop_fill": "#FFA07A"
+      },
+      "blocks": {
+        "star": {
+          "type": "star",
+          "settings": {
+            "star_block_custom_svg": "",
+            "star_block_custom_svg_url": "Top quality.",
+            "star_block_custom_half_svg": "",
+            "star_block_custom_half_svg_url": "Limited offer.",
+            "star_block_custom_empty_svg": "",
+            "star_block_custom_empty_svg_url": "Shop today!",
+            "star_block_rating": 4.9,
+            "star_block_fill": "#E74C3C",
+            "star_block_stroke": "#181818",
+            "star_block_width_mobile": 5.0,
+            "star_block_width_desktop": 27.0,
+            "star_block_height_mobile": 24.0,
+            "star_block_height_desktop": 37.0,
+            "star_block_stop_fill": "#FDCB6E"
+          }
+        }
+      },
+      "block_order": [
+        "star"
+      ]
+    },
+    "main-9": {
+      "type": "core_tag_container_test",
+      "settings": {
+        "tag_container_background_color": "#1ABC9C",
+        "tag_container_border_color": "#5733FF",
+        "tag_container_border_radius": 36.0,
+        "tag_container_border_width": 0.0,
+        "tag_container_border_style": "solid"
+      },
+      "blocks": {
+        "tag_container": {
+          "type": "tag_container",
+          "settings": {
+            "tag_container_background_color": "#33FF57",
+            "tag_container_border_color": "#181818",
+            "tag_container_border_radius": 12.0,
+            "tag_container_border_width": 2.0,
+            "tag_container_border_style": "solid"
+          }
+        }
+      },
+      "block_order": [
+        "tag_container"
+      ]
+    },
+    "main-10": {
+      "type": "core_text_test",
+      "settings": {
+        "text_text_content": "<p>Explore our new arrivals and find your favorites.</p>",
+        "text_font_family_font_weight": "Roboto|700",
+        "text_font_size_mobile": 79.0,
+        "text_font_size_desktop": 8.0,
+        "text_text_transform": "uppercase",
+        "text_color": "#FD79A8",
+        "text_font_style": "italic",
+        "text_letter_spacing": "Best prices.",
+        "text_line_height": "Best prices.",
+        "text_text_align_mobile": "center",
+        "text_text_align_desktop": "justify",
+        "text_heading_level": "h3"
+      },
+      "blocks": {
+        "text": {
+          "type": "text",
+          "settings": {
+            "text_text_content": "<p>Enjoy exclusive discounts this season.</p>",
+            "text_font_family_font_weight": "Roboto|400",
+            "text_font_size_mobile": 22.0,
+            "text_font_size_desktop": 46.0,
+            "text_text_transform": "lowercase",
+            "text_color": "#4ECDC4",
+            "text_font_style": "normal",
+            "text_letter_spacing": "Shop today!",
+            "text_line_height": "Top quality.",
+            "text_text_align_mobile": "center",
+            "text_text_align_desktop": "justify",
+            "text_heading_level": "div"
+          }
+        }
+      },
+      "block_order": [
+        "text"
+      ]
+    },
+    "main-11": {
+      "type": "core_video_test",
+      "settings": {
+        "video_src_desktop": {
+          "filename": "8843ae24f658a82ed263e48ef701608ff1b7bd6d.mp4",
+          "alt": "",
+          "aspect_ratio": 0.5625,
+          "id": "gid://shopify/Video/46088832745789",
+          "preview_image": {
+            "id": "gid://shopify/ImageSource/46143142297917",
+            "width": 720,
+            "height": 1280,
+            "url": "https://cdn.shopify.com/s/files/1/0000/0000/0000/files/preview_images/f1479def6e19481da800236e05d9695f.thumbnail.0000000000.jpg?v=1756466019"
+          },
+          "sources": [
+            {
+              "url": "https://cdn.shopify.com/videos/c/vp/f1479def6e19481da800236e05d9695f/f1479def6e19481da800236e05d9695f.HD-1080p-2.5Mbps-56428488.mp4",
+              "width": 606,
+              "height": 1080,
+              "format": "mp4",
+              "mimeType": "video/mp4"
+            },
+            {
+              "url": "https://cdn.shopify.com/videos/c/vp/f1479def6e19481da800236e05d9695f/f1479def6e19481da800236e05d9695f.m3u8",
+              "width": 606,
+              "height": 1080,
+              "format": "m3u8",
+              "mimeType": "application/x-mpegURL"
+            },
+            {
+              "url": "https://cdn.shopify.com/videos/c/vp/f1479def6e19481da800236e05d9695f/f1479def6e19481da800236e05d9695f.HD-720p-1.6Mbps-56428488.mp4",
+              "width": 404,
+              "height": 720,
+              "format": "mp4",
+              "mimeType": "video/mp4"
+            },
+            {
+              "url": "https://cdn.shopify.com/videos/c/vp/f1479def6e19481da800236e05d9695f/f1479def6e19481da800236e05d9695f.SD-480p-0.9Mbps-56428488.mp4",
+              "width": 270,
+              "height": 480,
+              "format": "mp4",
+              "mimeType": "video/mp4"
+            }
+          ]
+        },
+        "video_src_mobile": {
+          "filename": "860412f56fb5e78398db0170bacf7882d68aec57.mp4",
+          "alt": "",
+          "aspect_ratio": 0.5625,
+          "id": "gid://shopify/Video/46088826257725",
+          "preview_image": {
+            "id": "gid://shopify/ImageSource/46143135809853",
+            "width": 540,
+            "height": 960,
+            "url": "https://cdn.shopify.com/s/files/1/0000/0000/0000/files/preview_images/15918c6ec2124476a705821bc3a52ab2.thumbnail.0000000000.jpg?v=1756465975"
+          },
+          "sources": [
+            {
+              "url": "https://cdn.shopify.com/videos/c/vp/15918c6ec2124476a705821bc3a52ab2/15918c6ec2124476a705821bc3a52ab2.HD-720p-1.6Mbps-56428454.mp4",
+              "width": 404,
+              "height": 720,
+              "format": "mp4",
+              "mimeType": "video/mp4"
+            },
+            {
+              "url": "https://cdn.shopify.com/videos/c/vp/15918c6ec2124476a705821bc3a52ab2/15918c6ec2124476a705821bc3a52ab2.m3u8",
+              "width": 404,
+              "height": 720,
+              "format": "m3u8",
+              "mimeType": "application/x-mpegURL"
+            },
+            {
+              "url": "https://cdn.shopify.com/videos/c/vp/15918c6ec2124476a705821bc3a52ab2/15918c6ec2124476a705821bc3a52ab2.SD-480p-0.9Mbps-56428454.mp4",
+              "width": 270,
+              "height": 480,
+              "format": "mp4",
+              "mimeType": "video/mp4"
+            }
+          ]
+        },
+        "video_poster_desktop": {
+          "id": "gid://shopify/ImageSource/46143131812157",
+          "width": 1080,
+          "height": 1080,
+          "src": "https://cdn.shopify.com/s/files/1/0000/0000/0000/files/a4f2054dc0ec13caa5e801ee9ad4d210_deb4ad28-643b-4523-8368-59a535a6e145.jpg?v=1756465909"
+        },
+        "video_poster_mobile": {
+          "id": "gid://shopify/ImageSource/46143113888061",
+          "width": 499,
+          "height": 289,
+          "src": "https://cdn.shopify.com/s/files/1/0000/0000/0000/files/Rectangle_665_cb55481e-53a8-4647-8754-ce9e5e38b98b.png?v=1756465769"
+        },
+        "video_aspect_ratio_mobile": "Top quality.",
+        "video_aspect_ratio_desktop": "Top quality.",
+        "video_autoplay": false,
+        "video_show_controls": true,
+        "video_default_mute": false,
+        "video_default_loop": false,
+        "video_default_click": false,
+        "video_border_style": "solid",
+        "video_border_color": "#FFA07A",
+        "video_border_radius": 40.0,
+        "video_border_width": 4.0,
+        "video_margin_top": 53.0,
+        "video_margin_bottom": 79.0,
+        "video_margin_left": 4.0,
+        "video_margin_right": 0.0,
+        "video_aria_label": "Limited offer."
+      },
+      "blocks": {
+        "video": {
+          "type": "video",
+          "settings": {
+            "video_src_desktop": {
+              "filename": "8843ae24f658a82ed263e48ef701608ff1b7bd6d.mp4",
+              "alt": "",
+              "aspect_ratio": 0.5625,
+              "id": "gid://shopify/Video/46088832745789",
+              "preview_image": {
+                "id": "gid://shopify/ImageSource/46143142297917",
+                "width": 720,
+                "height": 1280,
+                "url": "https://cdn.shopify.com/s/files/1/0000/0000/0000/files/preview_images/f1479def6e19481da800236e05d9695f.thumbnail.0000000000.jpg?v=1756466019"
+              },
+              "sources": [
+                {
+                  "url": "https://cdn.shopify.com/videos/c/vp/f1479def6e19481da800236e05d9695f/f1479def6e19481da800236e05d9695f.HD-1080p-2.5Mbps-56428488.mp4",
+                  "width": 606,
+                  "height": 1080,
+                  "format": "mp4",
+                  "mimeType": "video/mp4"
+                },
+                {
+                  "url": "https://cdn.shopify.com/videos/c/vp/f1479def6e19481da800236e05d9695f/f1479def6e19481da800236e05d9695f.m3u8",
+                  "width": 606,
+                  "height": 1080,
+                  "format": "m3u8",
+                  "mimeType": "application/x-mpegURL"
+                },
+                {
+                  "url": "https://cdn.shopify.com/videos/c/vp/f1479def6e19481da800236e05d9695f/f1479def6e19481da800236e05d9695f.HD-720p-1.6Mbps-56428488.mp4",
+                  "width": 404,
+                  "height": 720,
+                  "format": "mp4",
+                  "mimeType": "video/mp4"
+                },
+                {
+                  "url": "https://cdn.shopify.com/videos/c/vp/f1479def6e19481da800236e05d9695f/f1479def6e19481da800236e05d9695f.SD-480p-0.9Mbps-56428488.mp4",
+                  "width": 270,
+                  "height": 480,
+                  "format": "mp4",
+                  "mimeType": "video/mp4"
+                }
+              ]
+            },
+            "video_src_mobile": {
+              "filename": "8843ae24f658a82ed263e48ef701608ff1b7bd6d.mp4",
+              "alt": "",
+              "aspect_ratio": 0.5625,
+              "id": "gid://shopify/Video/46088832745789",
+              "preview_image": {
+                "id": "gid://shopify/ImageSource/46143142297917",
+                "width": 720,
+                "height": 1280,
+                "url": "https://cdn.shopify.com/s/files/1/0000/0000/0000/files/preview_images/f1479def6e19481da800236e05d9695f.thumbnail.0000000000.jpg?v=1756466019"
+              },
+              "sources": [
+                {
+                  "url": "https://cdn.shopify.com/videos/c/vp/f1479def6e19481da800236e05d9695f/f1479def6e19481da800236e05d9695f.HD-1080p-2.5Mbps-56428488.mp4",
+                  "width": 606,
+                  "height": 1080,
+                  "format": "mp4",
+                  "mimeType": "video/mp4"
+                },
+                {
+                  "url": "https://cdn.shopify.com/videos/c/vp/f1479def6e19481da800236e05d9695f/f1479def6e19481da800236e05d9695f.m3u8",
+                  "width": 606,
+                  "height": 1080,
+                  "format": "m3u8",
+                  "mimeType": "application/x-mpegURL"
+                },
+                {
+                  "url": "https://cdn.shopify.com/videos/c/vp/f1479def6e19481da800236e05d9695f/f1479def6e19481da800236e05d9695f.HD-720p-1.6Mbps-56428488.mp4",
+                  "width": 404,
+                  "height": 720,
+                  "format": "mp4",
+                  "mimeType": "video/mp4"
+                },
+                {
+                  "url": "https://cdn.shopify.com/videos/c/vp/f1479def6e19481da800236e05d9695f/f1479def6e19481da800236e05d9695f.SD-480p-0.9Mbps-56428488.mp4",
+                  "width": 270,
+                  "height": 480,
+                  "format": "mp4",
+                  "mimeType": "video/mp4"
+                }
+              ]
+            },
+            "video_poster_desktop": {
+              "id": "gid://shopify/ImageSource/46143113888061",
+              "width": 499,
+              "height": 289,
+              "src": "https://cdn.shopify.com/s/files/1/0000/0000/0000/files/Rectangle_665_cb55481e-53a8-4647-8754-ce9e5e38b98b.png?v=1756465769"
+            },
+            "video_poster_mobile": {
+              "id": "gid://shopify/ImageSource/46143131812157",
+              "width": 1080,
+              "height": 1080,
+              "src": "https://cdn.shopify.com/s/files/1/0000/0000/0000/files/a4f2054dc0ec13caa5e801ee9ad4d210_deb4ad28-643b-4523-8368-59a535a6e145.jpg?v=1756465909"
+            },
+            "video_aspect_ratio_mobile": "Sale now on!",
+            "video_aspect_ratio_desktop": "Best prices.",
+            "video_autoplay": false,
+            "video_show_controls": true,
+            "video_default_mute": true,
+            "video_default_loop": true,
+            "video_default_click": false,
+            "video_border_style": "solid",
+            "video_border_color": "#2d2d2d",
+            "video_border_radius": 7.0,
+            "video_border_width": 5.0,
+            "video_margin_top": 0.0,
+            "video_margin_bottom": 84.0,
+            "video_margin_left": 24.0,
+            "video_margin_right": 90.0,
+            "video_aria_label": "Sale now on!"
+          }
+        }
+      },
+      "block_order": [
+        "video"
+      ]
+    },
+    "main-12": {
+      "type": "section_with_blocks_test",
+      "settings": {
+        "outer_container_background_color": "#2d2d2d",
+        "outer_container_max_width_mobile": "Shop today!",
+        "outer_container_max_width_desktop": "Limited offer.",
+        "outer_container_full_width_layout": false,
+        "heading_text_content": "<p>Stay updated with our newsletter for the latest trends.</p>",
+        "heading_font_family_font_weight": "Georgia|700",
+        "heading_font_size_mobile": 28.0,
+        "heading_font_size_desktop": 24.0,
+        "heading_text_transform": "uppercase",
+        "heading_color": "#F1C40F",
+        "heading_font_style": "normal",
+        "heading_letter_spacing": "Sale now on!",
+        "heading_line_height": "Best prices.",
+        "heading_text_align_mobile": "justify",
+        "heading_text_align_desktop": "justify",
+        "heading_heading_level": "div"
+      },
+      "blocks": {
+        "block": {
+          "type": "block",
+          "settings": {
+            "text_text_content": "<p>Explore our new arrivals and find your favorites.</p>",
+            "text_font_family_font_weight": "Roboto|700",
+            "text_font_size_mobile": 25.0,
+            "text_font_size_desktop": 29.0,
+            "text_text_transform": "lowercase",
+            "text_color": "#E74C3C",
+            "text_font_style": "oblique",
+            "text_letter_spacing": "Best prices.",
+            "text_line_height": "Limited offer.",
+            "text_text_align_mobile": "left",
+            "text_text_align_desktop": "justify",
+            "text_heading_level": "h3",
+            "button_text_content": "<p>Explore our new arrivals and find your favorites.</p>",
+            "button_href": "https://www.linkedin.com/company/example/",
+            "button_text_decoration": "NA",
+            "button_color": "#33FF57",
+            "button_font_family_font_weight": "Roboto|400",
+            "button_text_transform": "capitalize",
+            "button_font_size_mobile": 28.0,
+            "button_font_size_desktop": 18.0,
+            "button_font_style": "oblique",
+            "button_line_height": "Limited offer.",
+            "button_letter_spacing": "Limited offer.",
+            "button_background_color": "#98D8C8",
+            "button_border_radius": 52.0,
+            "button_border_color": "#FD79A8",
+            "button_border_style": "dotted",
+            "button_border_width": 0.0,
+            "button_min_width_mobile": "Shop today!",
+            "button_min_width_desktop": "Shop today!",
+            "button_padding_top_mobile": 36.0,
+            "button_padding_top_desktop": 1.0,
+            "button_padding_bottom_mobile": 12.0,
+            "button_padding_bottom_desktop": 13.0,
+            "button_padding_right_mobile": 38.0,
+            "button_padding_right_desktop": 36.0,
+            "button_padding_left_mobile": 35.0,
+            "button_padding_left_desktop": 63.0,
+            "button_margin_top_mobile": 15.0,
+            "button_margin_top_desktop": 38.0,
+            "button_margin_bottom_mobile": 61.0,
+            "button_margin_bottom_desktop": 73.0,
+            "button_background_color_hover": "#33FF57",
+            "button_color_hover": "#33FF57",
+            "button_border_color_hover": "#181818",
+            "button_aria_label": "Best prices."
+          }
+        }
+      },
+      "block_order": [
+        "block"
+      ]
+    },
+    "main-13": {
+      "type": "core_input_test",
+      "settings": {
+        "input_name": "Top quality.",
+        "input_placeholder": "Top quality.",
+        "input_aria_label": "Best prices.",
+        "input_is_required": false,
+        "input_type": "email",
+        "input_minlength": 59.0,
+        "input_num_rows": 13.0,
+        "input_layout_span": "full",
+        "input_placeholder_color": "#E74C3C",
+        "input_color": "#1ABC9C",
+        "input_font_size_mobile": 41.0,
+        "input_font_size_desktop": 75.0,
+        "input_font_family_font_weight": "Roboto|700",
+        "input_background_color": "#45B7D1",
+        "input_border_color": "#FF6B6B",
+        "input_border_color_focus": "#2d2d2d",
+        "input_border_width": 7.0,
+        "input_border_radius": 54.0,
+        "input_padding_top_mobile": 76.0,
+        "input_padding_top_desktop": 64.0,
+        "input_padding_right_mobile": 61.0,
+        "input_padding_right_desktop": 49.0,
+        "input_padding_bottom_mobile": 28.0,
+        "input_padding_bottom_desktop": 2.0,
+        "input_padding_left_mobile": 6.0,
+        "input_padding_left_desktop": 53.0
+      },
+      "blocks": {
+        "input": {
+          "type": "input",
+          "settings": {
+            "input_block_name": "Sale now on!",
+            "input_block_placeholder": "Top quality.",
+            "input_block_aria_label": "Sale now on!",
+            "input_block_is_required": true,
+            "input_block_type": "search",
+            "input_block_minlength": 74.0,
+            "input_block_num_rows": 14.0,
+            "input_block_layout_span": "half",
+            "input_block_placeholder_color": "#5733FF",
+            "input_block_color": "#FF6B6B",
+            "input_block_font_size_mobile": 57.0,
+            "input_block_font_size_desktop": 37.0,
+            "input_block_font_family_font_weight": "Roboto|400",
+            "input_block_background_color": "#E74C3C",
+            "input_block_border_color": "#FF6B6B",
+            "input_block_border_color_focus": "#98D8C8",
+            "input_block_border_width": 8.0,
+            "input_block_border_radius": 11.0,
+            "input_block_padding_top_mobile": 38.0,
+            "input_block_padding_top_desktop": 92.0,
+            "input_block_padding_right_mobile": 28.0,
+            "input_block_padding_right_desktop": 36.0,
+            "input_block_padding_bottom_mobile": 73.0,
+            "input_block_padding_bottom_desktop": 93.0,
+            "input_block_padding_left_mobile": 14.0,
+            "input_block_padding_left_desktop": 93.0
+          }
+        }
+      },
+      "block_order": [
+        "input"
+      ]
+    },
+    "main-14": {
+      "type": "core_checkbox_test",
+      "settings": {
+        "checkbox_name": "Best prices.",
+        "checkbox_is_required": true,
+        "checkbox_aria_label": "Shop today!",
+        "checkbox_layout_span": "full",
+        "checkbox_label_text": "<p>Thank you for visiting! We value your feedback.</p>",
+        "checkbox_font_family_font_weight": "Roboto|400",
+        "checkbox_font_size_mobile": 39.0,
+        "checkbox_font_size_desktop": 11.0,
+        "checkbox_line_height": "Top quality.",
+        "checkbox_letter_spacing": "Shop today!",
+        "checkbox_text_align": "center",
+        "checkbox_color": "#FDCB6E",
+        "checkbox_border_color": "#FFA07A",
+        "checkbox_background_color": "#181818",
+        "checkbox_background_color_checked": "#FFA07A",
+        "checkbox_width": 30.0,
+        "checkbox_height": 11.0,
+        "checkbox_border_width": 3.0,
+        "checkbox_border_radius": 15.0
+      },
+      "blocks": {
+        "checkbox": {
+          "type": "checkbox",
+          "settings": {
+            "checkbox_block_name": "Best prices.",
+            "checkbox_block_is_required": true,
+            "checkbox_block_aria_label": "Limited offer.",
+            "checkbox_block_layout_span": "full",
+            "checkbox_block_label_text": "<p>Explore our new arrivals and find your favorites.</p>",
+            "checkbox_block_font_family_font_weight": "Roboto|700",
+            "checkbox_block_font_size_mobile": 37.0,
+            "checkbox_block_font_size_desktop": 25.0,
+            "checkbox_block_line_height": "Limited offer.",
+            "checkbox_block_letter_spacing": "Top quality.",
+            "checkbox_block_text_align": "center",
+            "checkbox_block_color": "#6C5CE7",
+            "checkbox_block_border_color": "#1ABC9C",
+            "checkbox_block_background_color": "#98D8C8",
+            "checkbox_block_background_color_checked": "#45B7D1",
+            "checkbox_block_width": 13.0,
+            "checkbox_block_height": 38.0,
+            "checkbox_block_border_width": 1.0,
+            "checkbox_block_border_radius": 16.0
+          }
+        }
+      },
+      "block_order": [
+        "checkbox"
+      ]
+    },
+    "main-15": {
+      "type": "core_dropdown_test",
+      "settings": {
+        "dropdown_name": "Limited offer.",
+        "dropdown_aria_label": "Best prices.",
+        "dropdown_placeholder": "Sale now on!",
+        "dropdown_is_required": true,
+        "dropdown_options": "Top quality.",
+        "dropdown_layout_span": "half",
+        "dropdown_font_family_font_weight": "Georgia|400",
+        "dropdown_color": "#45B7D1",
+        "dropdown_font_size_mobile": 11.0,
+        "dropdown_font_size_desktop": 12.0,
+        "dropdown_line_height": "Limited offer.",
+        "dropdown_letter_spacing": "Sale now on!",
+        "dropdown_background_color": "#1ABC9C",
+        "dropdown_border_color": "#2d2d2d",
+        "dropdown_border_width": 10.0,
+        "dropdown_border_radius": 9.0,
+        "dropdown_padding_top_mobile": 10.0,
+        "dropdown_padding_top_desktop": 5.0,
+        "dropdown_padding_right_mobile": 68.0,
+        "dropdown_padding_right_desktop": 69.0,
+        "dropdown_padding_bottom_mobile": 43.0,
+        "dropdown_padding_bottom_desktop": 43.0,
+        "dropdown_padding_left_mobile": 67.0,
+        "dropdown_padding_left_desktop": 32.0
+      },
+      "blocks": {
+        "dropdown": {
+          "type": "dropdown",
+          "settings": {
+            "dropdown_block_name": "Best prices.",
+            "dropdown_block_aria_label": "Top quality.",
+            "dropdown_block_placeholder": "Sale now on!",
+            "dropdown_block_is_required": true,
+            "dropdown_block_options": "Limited offer.",
+            "dropdown_block_layout_span": "half",
+            "dropdown_block_font_family_font_weight": "Georgia|700",
+            "dropdown_block_color": "#FF6B6B",
+            "dropdown_block_font_size_mobile": 53.0,
+            "dropdown_block_font_size_desktop": 41.0,
+            "dropdown_block_line_height": "Shop today!",
+            "dropdown_block_letter_spacing": "Sale now on!",
+            "dropdown_block_background_color": "#FF5733",
+            "dropdown_block_border_color": "#E74C3C",
+            "dropdown_block_border_width": 2.0,
+            "dropdown_block_border_radius": 21.0,
+            "dropdown_block_padding_top_mobile": 51.0,
+            "dropdown_block_padding_top_desktop": 74.0,
+            "dropdown_block_padding_right_mobile": -1.0,
+            "dropdown_block_padding_right_desktop": 25.0,
+            "dropdown_block_padding_bottom_mobile": 76.0,
+            "dropdown_block_padding_bottom_desktop": 77.0,
+            "dropdown_block_padding_left_mobile": 3.0,
+            "dropdown_block_padding_left_desktop": 53.0
+          }
+        }
+      },
+      "block_order": [
+        "dropdown"
+      ]
+    },
+    "main-16": {
+      "type": "core_html_test",
+      "settings": {
+        "html_link": "",
+        "html_aria_label": "Shop today!"
+      },
+      "blocks": {
+        "html": {
+          "type": "html",
+          "settings": {
+            "html_block_link": "",
+            "html_block_aria_label": "Shop today!"
+          }
+        }
+      },
+      "block_order": [
+        "html"
+      ]
+    },
+    "main-17": {
+      "type": "core_form_test",
+      "settings": {
+        "form_type": "lead_capture"
+      },
+      "blocks": {
+        "form": {
+          "type": "form",
+          "settings": {
+            "form_block_type": "service_request"
+          }
+        }
+      },
+      "block_order": [
+        "form"
+      ]
+    }
+  },
+  "order": [
+    "main",
+    "main-1",
+    "main-2",
+    "main-3",
+    "main-4",
+    "main-5",
+    "main-6",
+    "main-7",
+    "main-8",
+    "main-9",
+    "main-10",
+    "main-11",
+    "main-12",
+    "main-13",
+    "main-14",
+    "main-15",
+    "main-16",
+    "main-17"
+  ]
+}

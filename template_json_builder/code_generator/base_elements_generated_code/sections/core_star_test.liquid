@@ -1,0 +1,300 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+
+{% style %}
+  {% render 'core_star_test_css', section: section %}
+{% endstyle %}
+
+<div class="wwai-isolated-section">
+<section class="section-{{ section.id }}">
+{% assign id_var = 'star' | append: '-' | append: section.id %}
+{% assign id_aria_var = section.settings.star_rating | append: ' out of 5 stars.' %}
+{%- render 'main_star',
+   star_rating: section.settings.star_rating,
+   star_id: id_var,
+   star_class: 'star_section_class',
+   star_color: section.settings.star_fill,
+   star_stroke: section.settings.star_stroke,
+   star_stop_color: section.settings.star_stop_fill,
+   star_width: section.settings.star_width_desktop,
+   star_height: section.settings.star_height_desktop,
+   custom_svg: section.settings.star_custom_svg,
+   custom_half_svg: section.settings.star_custom_half_svg,
+   custom_empty_svg: section.settings.star_custom_empty_svg,
+   custom_svg_url: section.settings.star_custom_svg_url,
+   custom_half_svg_url: section.settings.star_custom_half_svg_url,
+   custom_empty_svg_url: section.settings.star_custom_empty_svg_url,
+   aria_label: id_aria_var,
+   element_id: 'star',
+   block_type: 'wwai_base_settings',
+   block_index: -1
+-%}
+
+{%- for block in section.blocks -%}
+  {%- case block.type -%}
+    {%- when 'star' -%}
+      <div class="star-{{ block.id }}" {{ block.shopify_attributes }}>
+        {% assign id_var = 'star_block' | append: '-' | append: block.id %}
+        {% assign id_aria_var = block.settings.star_block_rating | append: ' out of 5 stars.' %}
+        {%- render 'main_star',
+           star_rating: block.settings.star_block_rating,
+           star_id: id_var,
+           star_class: 'star_block_star_block_class',
+           star_color: block.settings.star_block_fill,
+           star_stroke: block.settings.star_block_stroke,
+           star_stop_color: block.settings.star_block_stop_fill,
+           star_width: block.settings.star_block_width_desktop,
+           star_height: block.settings.star_block_height_desktop,
+           custom_svg: block.settings.star_block_custom_svg,
+           custom_half_svg: block.settings.star_block_custom_half_svg,
+           custom_empty_svg: block.settings.star_block_custom_empty_svg,
+           custom_svg_url: block.settings.star_block_custom_svg_url,
+           custom_half_svg_url: block.settings.star_block_custom_half_svg_url,
+           custom_empty_svg_url: block.settings.star_block_custom_empty_svg_url,
+           aria_label: id_aria_var,
+           element_id: 'star_block',
+           block_type: 'star',
+           block_index: forloop.index0
+        -%}
+      </div>
+  {%- endcase -%}
+{%- endfor -%}
+</section>
+</div>
+{% schema %}
+{
+    "name": "core_star_test",
+    "settings": [
+        {
+            "type": "header",
+            "content": "Star"
+        },
+        {
+            "type": "header",
+            "content": "Icon Content (Star)"
+        },
+        {
+            "id": "star_custom_svg",
+            "type": "html",
+            "label": "Custom Svg"
+        },
+        {
+            "id": "star_custom_svg_url",
+            "type": "text",
+            "label": "Custom Svg Url"
+        },
+        {
+            "id": "star_custom_half_svg",
+            "type": "html",
+            "label": "Custom Half Svg"
+        },
+        {
+            "id": "star_custom_half_svg_url",
+            "type": "text",
+            "label": "Custom Half Svg Url"
+        },
+        {
+            "id": "star_custom_empty_svg",
+            "type": "html",
+            "label": "Custom Empty Svg"
+        },
+        {
+            "id": "star_custom_empty_svg_url",
+            "type": "text",
+            "label": "Custom Empty Svg Url"
+        },
+        {
+            "type": "header",
+            "content": "Star Content (Star)"
+        },
+        {
+            "id": "star_rating",
+            "type": "range",
+            "label": "Rating",
+            "default": 5.0,
+            "min": 0.0,
+            "max": 5.0,
+            "step": 0.1
+        },
+        {
+            "type": "header",
+            "content": "Star Styles (Star)"
+        },
+        {
+            "id": "star_fill",
+            "type": "color",
+            "label": "Fill",
+            "default": "transparent"
+        },
+        {
+            "id": "star_stroke",
+            "type": "color",
+            "label": "Stroke",
+            "default": "transparent"
+        },
+        {
+            "id": "star_width_mobile",
+            "type": "range",
+            "label": "Width (Mobile)",
+            "default": 24.0,
+            "min": 5.0,
+            "max": 48.0,
+            "step": 1.0
+        },
+        {
+            "id": "star_width_desktop",
+            "type": "range",
+            "label": "Width (Desktop)",
+            "default": 24.0,
+            "min": 5.0,
+            "max": 48.0,
+            "step": 1.0
+        },
+        {
+            "id": "star_height_mobile",
+            "type": "range",
+            "label": "Height (Mobile)",
+            "default": 24.0,
+            "min": 8.0,
+            "max": 48.0,
+            "step": 1.0
+        },
+        {
+            "id": "star_height_desktop",
+            "type": "range",
+            "label": "Height (Desktop)",
+            "default": 24.0,
+            "min": 8.0,
+            "max": 48.0,
+            "step": 1.0
+        },
+        {
+            "id": "star_stop_fill",
+            "type": "color",
+            "label": "Stop Fill",
+            "default": "transparent"
+        }
+    ],
+    "blocks": [
+        {
+            "type": "star",
+            "name": "Star",
+            "settings": [
+                {
+                    "type": "header",
+                    "content": "Star Block"
+                },
+                {
+                    "type": "header",
+                    "content": "Icon Content (Star Block)"
+                },
+                {
+                    "id": "star_block_custom_svg",
+                    "type": "html",
+                    "label": "Custom Svg"
+                },
+                {
+                    "id": "star_block_custom_svg_url",
+                    "type": "text",
+                    "label": "Custom Svg Url"
+                },
+                {
+                    "id": "star_block_custom_half_svg",
+                    "type": "html",
+                    "label": "Custom Half Svg"
+                },
+                {
+                    "id": "star_block_custom_half_svg_url",
+                    "type": "text",
+                    "label": "Custom Half Svg Url"
+                },
+                {
+                    "id": "star_block_custom_empty_svg",
+                    "type": "html",
+                    "label": "Custom Empty Svg"
+                },
+                {
+                    "id": "star_block_custom_empty_svg_url",
+                    "type": "text",
+                    "label": "Custom Empty Svg Url"
+                },
+                {
+                    "type": "header",
+                    "content": "Star Content (Star Block)"
+                },
+                {
+                    "id": "star_block_rating",
+                    "type": "range",
+                    "label": "Rating",
+                    "default": 5.0,
+                    "min": 0.0,
+                    "max": 5.0,
+                    "step": 0.1
+                },
+                {
+                    "type": "header",
+                    "content": "Star Styles (Star Block)"
+                },
+                {
+                    "id": "star_block_fill",
+                    "type": "color",
+                    "label": "Fill",
+                    "default": "transparent"
+                },
+                {
+                    "id": "star_block_stroke",
+                    "type": "color",
+                    "label": "Stroke",
+                    "default": "transparent"
+                },
+                {
+                    "id": "star_block_width_mobile",
+                    "type": "range",
+                    "label": "Width (Mobile)",
+                    "default": 24.0,
+                    "min": 5.0,
+                    "max": 48.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "star_block_width_desktop",
+                    "type": "range",
+                    "label": "Width (Desktop)",
+                    "default": 24.0,
+                    "min": 5.0,
+                    "max": 48.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "star_block_height_mobile",
+                    "type": "range",
+                    "label": "Height (Mobile)",
+                    "default": 24.0,
+                    "min": 8.0,
+                    "max": 48.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "star_block_height_desktop",
+                    "type": "range",
+                    "label": "Height (Desktop)",
+                    "default": 24.0,
+                    "min": 8.0,
+                    "max": 48.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "star_block_stop_fill",
+                    "type": "color",
+                    "label": "Stop Fill",
+                    "default": "transparent"
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "core_star_test"
+        }
+    ]
+}
+{% endschema %}

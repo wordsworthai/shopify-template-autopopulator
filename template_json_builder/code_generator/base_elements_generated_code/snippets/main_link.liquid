@@ -1,0 +1,77 @@
+{% doc %}
+  Link with Underline Component
+  File: snippets/custom-link.liquid
+  
+  Renders a customizable link with various underline styling options.
+  Supports different underline styles, colors, and behaviors.
+  
+  Parameters:
+  @param {string} text - Link text content (required)
+  @param {string} url - Link destination URL (required)
+  @param {string|boolean} underline - Underline behavior: true, false, 'hover' (default: false)
+  @param {string} link_class - Additional CSS classes (optional)
+  @param {string} target - Link target: '_blank', '_self', etc. (optional)
+  @param {string} rel - Link relationship attributes (default: 'noopener' for external links)
+  @param {string} aria_label - Accessibility label (optional)
+  @param {boolean} external - Auto-detect external links (default: true)
+  @param {string} element_id - Unique ID for tracking this specific element (used in data attributes)
+  @param {string} block_type - Type of block (or use 'wwai_base_settings' for section settings)
+  @param {string or number} block_index - Index of block (use -1 for section settings)
+
+  @example
+  Basic link with underline:
+  {% render 'custom-link',
+    text: 'Click here',
+    url: '/collections/all',
+    underline: true %}
+
+  @example
+  Basic external link with underline:
+  {% render 'custom-link',
+    text: 'Click here',
+    url: 'https://xyz.com',
+    underline: true %}
+{% enddoc %}
+
+{% assign underline = underline | default: false %}
+{% assign external = external | default: true %}
+
+{% assign is_external = false %}
+{% if external and url contains 'http' and url contains '://' %}
+  {% unless url contains request.host %}
+    {% assign is_external = true %}
+  {% endunless %}
+{% endif %}
+
+{% if is_external and rel == blank %}
+  {% assign rel = 'noopener noreferrer' %}
+{% endif %}
+
+{% if is_external and target == blank %}
+  {% assign target = '_blank' %}
+{% endif %}
+
+<a href="{{ url }}" 
+   class="{% if underline == 'true' %}
+           wwai-underline-always
+          {% elsif underline == 'hover' %}
+           wwai-underline-hover
+          {% else %}
+           wwai-underline-none
+          {% endif %}
+          {% if is_external %}external-link{% endif %}
+          {{ link_class }}"
+   {% if target %}target="{{ target }}"{% endif %}
+   {% if rel %}rel="{{ rel }}"{% endif %}
+   {% if aria_label %}aria-label="{{ aria_label }}"{% endif %}
+   {% if element_id != blank %}
+    data-wwai-element-id="{{ element_id }}"
+   {% endif %}
+   {% if block_type != blank %}
+    data-wwai-block-type="{{ block_type }}"
+   {% endif %}
+   {% if block_index != blank %}
+    data-wwai-block-index="{{ block_index }}"
+   {% endif %}>
+  {{ text }}
+</a>

@@ -1,0 +1,240 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+
+{% style %}
+  {% render 'core_icon_test_css', section: section %}
+{% endstyle %}
+
+<div class="wwai-isolated-section">
+<section class="section-{{ section.id }}">
+{%- render 'main_icon',
+   icon_svg_text: section.settings.icon_svg_text,
+   icon_url: section.settings.icon_url,
+   icon_width: section.settings.icon_width_mobile,
+   icon_height: section.settings.icon_height_mobile,
+   icon_class: 'icon_section_class',
+   aria_label: section.settings.icon_alt,
+   loading: 'lazy',
+   element_id: 'icon',
+   block_type: 'wwai_base_settings',
+   block_index: -1
+-%}
+
+{%- for block in section.blocks -%}
+  {%- case block.type -%}
+    {%- when 'icon' -%}
+      <div class="icon-{{ block.id }}" {{ block.shopify_attributes }}>
+        {%- render 'main_icon',
+           icon_svg_text: block.settings.icon_block_svg_text,
+           icon_url: block.settings.icon_block_url,
+           icon_width: block.settings.icon_block_width_mobile,
+           icon_height: block.settings.icon_block_height_mobile,
+           icon_class: 'icon_block_icon_block_class',
+           aria_label: block.settings.icon_block_alt,
+           loading: 'lazy',
+           element_id: 'icon_block',
+           block_type: 'icon',
+           block_index: forloop.index0
+        -%}
+      </div>
+  {%- endcase -%}
+{%- endfor -%}
+</section>
+</div>
+{% schema %}
+{
+    "name": "core_icon_test",
+    "settings": [
+        {
+            "type": "header",
+            "content": "Icon"
+        },
+        {
+            "type": "header",
+            "content": "Icon Content (Icon)"
+        },
+        {
+            "id": "icon_svg_text",
+            "type": "html",
+            "label": "Svg Text"
+        },
+        {
+            "id": "icon_url",
+            "type": "text",
+            "label": "Url"
+        },
+        {
+            "type": "header",
+            "content": "Icon Styles (Icon)"
+        },
+        {
+            "id": "icon_fill",
+            "type": "color",
+            "label": "Fill",
+            "default": "transparent"
+        },
+        {
+            "id": "icon_stroke",
+            "type": "color",
+            "label": "Stroke",
+            "default": "transparent"
+        },
+        {
+            "id": "icon_stroke_width",
+            "type": "range",
+            "label": "Stroke Width",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 10.0,
+            "step": 0.5
+        },
+        {
+            "id": "icon_width_mobile",
+            "type": "range",
+            "label": "Width (Mobile)",
+            "default": 24.0,
+            "min": 5.0,
+            "max": 100.0,
+            "step": 1.0
+        },
+        {
+            "id": "icon_width_desktop",
+            "type": "range",
+            "label": "Width (Desktop)",
+            "default": 24.0,
+            "min": 5.0,
+            "max": 100.0,
+            "step": 1.0
+        },
+        {
+            "id": "icon_height_mobile",
+            "type": "range",
+            "label": "Height (Mobile)",
+            "default": 24.0,
+            "min": 5.0,
+            "max": 100.0,
+            "step": 1.0
+        },
+        {
+            "id": "icon_height_desktop",
+            "type": "range",
+            "label": "Height (Desktop)",
+            "default": 24.0,
+            "min": 5.0,
+            "max": 100.0,
+            "step": 1.0
+        },
+        {
+            "type": "header",
+            "content": "Ada (Icon)"
+        },
+        {
+            "id": "icon_alt",
+            "type": "text",
+            "label": "Alt",
+            "default": "icon"
+        }
+    ],
+    "blocks": [
+        {
+            "type": "icon",
+            "name": "Icon",
+            "settings": [
+                {
+                    "type": "header",
+                    "content": "Icon Block"
+                },
+                {
+                    "type": "header",
+                    "content": "Icon Content (Icon Block)"
+                },
+                {
+                    "id": "icon_block_svg_text",
+                    "type": "html",
+                    "label": "Svg Text"
+                },
+                {
+                    "id": "icon_block_url",
+                    "type": "text",
+                    "label": "Url"
+                },
+                {
+                    "type": "header",
+                    "content": "Icon Styles (Icon Block)"
+                },
+                {
+                    "id": "icon_block_fill",
+                    "type": "color",
+                    "label": "Fill",
+                    "default": "transparent"
+                },
+                {
+                    "id": "icon_block_stroke",
+                    "type": "color",
+                    "label": "Stroke",
+                    "default": "transparent"
+                },
+                {
+                    "id": "icon_block_stroke_width",
+                    "type": "range",
+                    "label": "Stroke Width",
+                    "default": 0.0,
+                    "min": 0.0,
+                    "max": 10.0,
+                    "step": 0.5
+                },
+                {
+                    "id": "icon_block_width_mobile",
+                    "type": "range",
+                    "label": "Width (Mobile)",
+                    "default": 24.0,
+                    "min": 5.0,
+                    "max": 100.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "icon_block_width_desktop",
+                    "type": "range",
+                    "label": "Width (Desktop)",
+                    "default": 24.0,
+                    "min": 5.0,
+                    "max": 100.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "icon_block_height_mobile",
+                    "type": "range",
+                    "label": "Height (Mobile)",
+                    "default": 24.0,
+                    "min": 5.0,
+                    "max": 100.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "icon_block_height_desktop",
+                    "type": "range",
+                    "label": "Height (Desktop)",
+                    "default": 24.0,
+                    "min": 5.0,
+                    "max": 100.0,
+                    "step": 1.0
+                },
+                {
+                    "type": "header",
+                    "content": "Ada (Icon Block)"
+                },
+                {
+                    "id": "icon_block_alt",
+                    "type": "text",
+                    "label": "Alt",
+                    "default": "icon"
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "core_icon_test"
+        }
+    ]
+}
+{% endschema %}

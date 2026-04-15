@@ -1,0 +1,92 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+
+{% style %}
+  {% render 'core_html_test_css', section: section %}
+{% endstyle %}
+
+<div class="wwai-isolated-section">
+<section class="section-{{ section.id }}">
+{%- render 'main_html',
+   embed_html: section.settings.html_link,
+   class: 'html_section_class',
+   aria_label: section.settings.html_aria_label,
+   element_id: 'html',
+   block_type: 'wwai_base_settings',
+   block_index: -1
+-%}
+
+{%- for block in section.blocks -%}
+  {%- case block.type -%}
+    {%- when 'html' -%}
+      <div class="html-{{ block.id }}" {{ block.shopify_attributes }}>
+        {%- render 'main_html',
+           embed_html: block.settings.html_block_link,
+           class: 'html_block_html_block_class',
+           aria_label: block.settings.html_block_aria_label,
+           element_id: 'html_block',
+           block_type: 'html',
+           block_index: forloop.index0
+        -%}
+      </div>
+  {%- endcase -%}
+{%- endfor -%}
+</section>
+</div>
+{% schema %}
+{
+    "name": "core_html_test",
+    "settings": [
+        {
+            "type": "header",
+            "content": "Html"
+        },
+        {
+            "type": "header",
+            "content": "Html Content (Html)"
+        },
+        {
+            "id": "html_link",
+            "type": "html",
+            "label": "Link"
+        },
+        {
+            "id": "html_aria_label",
+            "type": "text",
+            "label": "Aria Label",
+            "default": "Select an option"
+        }
+    ],
+    "blocks": [
+        {
+            "type": "html",
+            "name": "Html",
+            "settings": [
+                {
+                    "type": "header",
+                    "content": "Html Block"
+                },
+                {
+                    "type": "header",
+                    "content": "Html Content (Html Block)"
+                },
+                {
+                    "id": "html_block_link",
+                    "type": "html",
+                    "label": "Link"
+                },
+                {
+                    "id": "html_block_aria_label",
+                    "type": "text",
+                    "label": "Aria Label",
+                    "default": "Select an option"
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "core_html_test"
+        }
+    ]
+}
+{% endschema %}

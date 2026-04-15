@@ -1,0 +1,118 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+
+{% style %}
+  {% render 'core_form_test_css', section: section %}
+{% endstyle %}
+
+<div class="wwai-isolated-section">
+<section class="section-{{ section.id }}">
+{% assign form_id = 'form' | append: '-' | append: section.id %}
+<contact-card-form class="form_section_class"
+  data-wwai-element-id="form"
+  data-wwai-block-type="wwai_base_settings"
+  data-wwai-block-index="-1">
+  <form
+    id="{{ form_id }}"
+    novalidate
+    data-wwai-form-type="{{ section.settings.form_type }}">
+  </form>
+</contact-card-form>
+
+{%- for block in section.blocks -%}
+  {%- case block.type -%}
+    {%- when 'form' -%}
+      <div class="form-{{ block.id }}" {{ block.shopify_attributes }}>
+        {% assign form_id = 'form_block' | append: '-' | append: block.id %}
+        <contact-card-form class="form_block_form_block_class"
+          data-wwai-element-id="form_block"
+          data-wwai-block-type="form"
+          data-wwai-block-index={{ forloop.index0 }}>
+          <form
+            id="{{ form_id }}"
+            novalidate
+            data-wwai-form-type="{{ block.settings.form_block_type }}">
+          </form>
+        </contact-card-form>
+      </div>
+  {%- endcase -%}
+{%- endfor -%}
+</section>
+</div>
+
+<script src="{{ 'contact-card-form.js' | asset_url }}" defer></script>
+{% schema %}
+{
+    "name": "core_form_test",
+    "settings": [
+        {
+            "type": "header",
+            "content": "Form"
+        },
+        {
+            "type": "header",
+            "content": "Form Semantics (Form)"
+        },
+        {
+            "id": "form_type",
+            "type": "select",
+            "label": "Type",
+            "default": "lead_capture",
+            "options": [
+                {
+                    "value": "lead_capture",
+                    "label": "Lead Capture"
+                },
+                {
+                    "value": "contact_form",
+                    "label": "Contact Form"
+                },
+                {
+                    "value": "service_request",
+                    "label": "Service Request"
+                }
+            ]
+        }
+    ],
+    "blocks": [
+        {
+            "type": "form",
+            "name": "Form",
+            "settings": [
+                {
+                    "type": "header",
+                    "content": "Form Block"
+                },
+                {
+                    "type": "header",
+                    "content": "Form Semantics (Form Block)"
+                },
+                {
+                    "id": "form_block_type",
+                    "type": "select",
+                    "label": "Type",
+                    "default": "lead_capture",
+                    "options": [
+                        {
+                            "value": "lead_capture",
+                            "label": "Lead Capture"
+                        },
+                        {
+                            "value": "contact_form",
+                            "label": "Contact Form"
+                        },
+                        {
+                            "value": "service_request",
+                            "label": "Service Request"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "core_form_test"
+        }
+    ]
+}
+{% endschema %}

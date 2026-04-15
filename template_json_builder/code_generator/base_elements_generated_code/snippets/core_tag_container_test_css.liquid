@@ -1,0 +1,42 @@
+.section-{{ section.id }} .tag_container_section_class {
+  background: {{ section.settings.tag_container_background_color }};
+  
+  {% if section.settings.tag_container_border_color != "transparent" %}
+    border-color: {{ section.settings.tag_container_border_color }};
+  {% endif %}
+  
+  {% if section.settings.tag_container_border_radius != 0.0 %}
+    border-radius: {{ section.settings.tag_container_border_radius }}px;
+  {% endif %}
+  
+  {% if section.settings.tag_container_border_width != -1.0 %}
+    border-width: {{ section.settings.tag_container_border_width }}px;
+  {% endif %}
+  
+  {% if section.settings.tag_container_border_style != "none" %}
+    border-style: {{ section.settings.tag_container_border_style }};
+  {% endif %}
+}
+{% for block in section.blocks %}
+  {% if block.type == 'tag_container' %}
+    .section-{{ section.id }} .tag_container-{{ block.id }} .tag_container_tag_container_block_class {
+      background: {{ block.settings.tag_container_background_color }};
+      
+      {% if block.settings.tag_container_border_color != "transparent" %}
+        border-color: {{ block.settings.tag_container_border_color }};
+      {% endif %}
+      
+      {% if block.settings.tag_container_border_radius != 0.0 %}
+        border-radius: {{ block.settings.tag_container_border_radius }}px;
+      {% endif %}
+      
+      {% if block.settings.tag_container_border_width != -1.0 %}
+        border-width: {{ block.settings.tag_container_border_width }}px;
+      {% endif %}
+      
+      {% if block.settings.tag_container_border_style != "none" %}
+        border-style: {{ block.settings.tag_container_border_style }};
+      {% endif %}
+    }
+  {% endif %}
+{% endfor %}

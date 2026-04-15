@@ -1,0 +1,530 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+
+{% style %}
+  {% render 'core_dropdown_test_css', section: section %}
+{% endstyle %}
+
+<div class="wwai-isolated-section">
+<section class="section-{{ section.id }}">
+{%- render 'main_select',
+   name: section.settings.dropdown_name,
+   class: 'dropdown_section_class',
+   layout_span: section.settings.dropdown_layout_span,
+   required: section.settings.dropdown_is_required,
+   color: section.settings.dropdown_color,
+   placeholder_label: section.settings.dropdown_placeholder,
+   placeholder_selected: true,
+   options_string: section.settings.dropdown_options,
+   aria_label: section.settings.dropdown_aria_label,
+   element_id: 'dropdown',
+   block_type: 'wwai_base_settings',
+   block_index: -1
+-%}
+
+{%- for block in section.blocks -%}
+  {%- case block.type -%}
+    {%- when 'dropdown' -%}
+      <div class="dropdown-{{ block.id }}" {{ block.shopify_attributes }}>
+        {%- render 'main_select',
+           name: block.settings.dropdown_block_name,
+           class: 'dropdown_block_dropdown_block_class',
+           layout_span: block.settings.dropdown_block_layout_span,
+           required: block.settings.dropdown_block_is_required,
+           color: block.settings.dropdown_block_color,
+           placeholder_label: block.settings.dropdown_block_placeholder,
+           placeholder_selected: true,
+           options_string: block.settings.dropdown_block_options,
+           aria_label: block.settings.dropdown_block_aria_label,
+           element_id: 'dropdown_block',
+           block_type: 'dropdown',
+           block_index: forloop.index0
+        -%}
+      </div>
+  {%- endcase -%}
+{%- endfor -%}
+</section>
+</div>
+{% schema %}
+{
+    "name": "core_dropdown_test",
+    "settings": [
+        {
+            "type": "header",
+            "content": "Dropdown"
+        },
+        {
+            "type": "header",
+            "content": "Dropdown Content (Dropdown)"
+        },
+        {
+            "id": "dropdown_name",
+            "type": "text",
+            "label": "Name",
+            "default": "dropdown"
+        },
+        {
+            "id": "dropdown_aria_label",
+            "type": "text",
+            "label": "Aria Label",
+            "default": "Select an option"
+        },
+        {
+            "id": "dropdown_placeholder",
+            "type": "text",
+            "label": "Placeholder",
+            "default": "Select an option"
+        },
+        {
+            "id": "dropdown_is_required",
+            "type": "checkbox",
+            "label": "Is Required",
+            "default": true
+        },
+        {
+            "id": "dropdown_options",
+            "type": "text",
+            "label": "Options",
+            "default": "General enquiry:general|Sales:sales|Support:support"
+        },
+        {
+            "type": "header",
+            "content": "Dropdown Layout (Dropdown)"
+        },
+        {
+            "id": "dropdown_layout_span",
+            "type": "select",
+            "label": "Layout Span",
+            "default": "half",
+            "options": [
+                {
+                    "value": "half",
+                    "label": "Half"
+                },
+                {
+                    "value": "full",
+                    "label": "Full"
+                }
+            ]
+        },
+        {
+            "type": "header",
+            "content": "Dropdown Text Styles (Dropdown)"
+        },
+        {
+            "id": "dropdown_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "Arial|400",
+            "options": [
+                {
+                    "value": "Roboto|400",
+                    "label": "Roboto 400"
+                },
+                {
+                    "value": "Roboto|700",
+                    "label": "Roboto 700"
+                },
+                {
+                    "value": "Arial|400",
+                    "label": "Arial 400"
+                },
+                {
+                    "value": "Georgia|400",
+                    "label": "Georgia 400"
+                },
+                {
+                    "value": "Georgia|700",
+                    "label": "Georgia 700"
+                }
+            ]
+        },
+        {
+            "id": "dropdown_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#111111"
+        },
+        {
+            "id": "dropdown_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+        },
+        {
+            "id": "dropdown_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+        },
+        {
+            "id": "dropdown_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "none"
+        },
+        {
+            "id": "dropdown_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "none"
+        },
+        {
+            "type": "header",
+            "content": "Dropdown Container Styles (Dropdown)"
+        },
+        {
+            "id": "dropdown_background_color",
+            "type": "color",
+            "label": "Background Color",
+            "default": "#ffffff"
+        },
+        {
+            "id": "dropdown_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "#d0d0d0"
+        },
+        {
+            "id": "dropdown_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": 1.0,
+            "min": 0.0,
+            "max": 20.0,
+            "step": 1.0
+        },
+        {
+            "id": "dropdown_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": 8.0,
+            "min": 0.0,
+            "max": 99.0,
+            "step": 1.0
+        },
+        {
+            "id": "dropdown_padding_top_mobile",
+            "type": "range",
+            "label": "Padding Top (Mobile)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "dropdown_padding_top_desktop",
+            "type": "range",
+            "label": "Padding Top (Desktop)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "dropdown_padding_right_mobile",
+            "type": "range",
+            "label": "Padding Right (Mobile)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "dropdown_padding_right_desktop",
+            "type": "range",
+            "label": "Padding Right (Desktop)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "dropdown_padding_bottom_mobile",
+            "type": "range",
+            "label": "Padding Bottom (Mobile)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "dropdown_padding_bottom_desktop",
+            "type": "range",
+            "label": "Padding Bottom (Desktop)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "dropdown_padding_left_mobile",
+            "type": "range",
+            "label": "Padding Left (Mobile)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "dropdown_padding_left_desktop",
+            "type": "range",
+            "label": "Padding Left (Desktop)",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        }
+    ],
+    "blocks": [
+        {
+            "type": "dropdown",
+            "name": "Dropdown",
+            "settings": [
+                {
+                    "type": "header",
+                    "content": "Dropdown Block"
+                },
+                {
+                    "type": "header",
+                    "content": "Dropdown Content (Dropdown Block)"
+                },
+                {
+                    "id": "dropdown_block_name",
+                    "type": "text",
+                    "label": "Name",
+                    "default": "dropdown"
+                },
+                {
+                    "id": "dropdown_block_aria_label",
+                    "type": "text",
+                    "label": "Aria Label",
+                    "default": "Select an option"
+                },
+                {
+                    "id": "dropdown_block_placeholder",
+                    "type": "text",
+                    "label": "Placeholder",
+                    "default": "Select an option"
+                },
+                {
+                    "id": "dropdown_block_is_required",
+                    "type": "checkbox",
+                    "label": "Is Required",
+                    "default": true
+                },
+                {
+                    "id": "dropdown_block_options",
+                    "type": "text",
+                    "label": "Options",
+                    "default": "General enquiry:general|Sales:sales|Support:support"
+                },
+                {
+                    "type": "header",
+                    "content": "Dropdown Layout (Dropdown Block)"
+                },
+                {
+                    "id": "dropdown_block_layout_span",
+                    "type": "select",
+                    "label": "Layout Span",
+                    "default": "half",
+                    "options": [
+                        {
+                            "value": "half",
+                            "label": "Half"
+                        },
+                        {
+                            "value": "full",
+                            "label": "Full"
+                        }
+                    ]
+                },
+                {
+                    "type": "header",
+                    "content": "Dropdown Text Styles (Dropdown Block)"
+                },
+                {
+                    "id": "dropdown_block_font_family_font_weight",
+                    "type": "select",
+                    "label": "Font Family|Font Weight",
+                    "default": "Arial|400",
+                    "options": [
+                        {
+                            "value": "Roboto|400",
+                            "label": "Roboto 400"
+                        },
+                        {
+                            "value": "Roboto|700",
+                            "label": "Roboto 700"
+                        },
+                        {
+                            "value": "Arial|400",
+                            "label": "Arial 400"
+                        },
+                        {
+                            "value": "Georgia|400",
+                            "label": "Georgia 400"
+                        },
+                        {
+                            "value": "Georgia|700",
+                            "label": "Georgia 700"
+                        }
+                    ]
+                },
+                {
+                    "id": "dropdown_block_color",
+                    "type": "color",
+                    "label": "Color",
+                    "default": "#111111"
+                },
+                {
+                    "id": "dropdown_block_font_size_mobile",
+                    "type": "range",
+                    "label": "Font Size (Mobile)",
+                    "default": 16.0,
+                    "min": 8.0,
+                    "max": 80.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "dropdown_block_font_size_desktop",
+                    "type": "range",
+                    "label": "Font Size (Desktop)",
+                    "default": 16.0,
+                    "min": 8.0,
+                    "max": 80.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "dropdown_block_line_height",
+                    "type": "text",
+                    "label": "Line Height",
+                    "default": "none"
+                },
+                {
+                    "id": "dropdown_block_letter_spacing",
+                    "type": "text",
+                    "label": "Letter Spacing",
+                    "default": "none"
+                },
+                {
+                    "type": "header",
+                    "content": "Dropdown Container Styles (Dropdown Block)"
+                },
+                {
+                    "id": "dropdown_block_background_color",
+                    "type": "color",
+                    "label": "Background Color",
+                    "default": "#ffffff"
+                },
+                {
+                    "id": "dropdown_block_border_color",
+                    "type": "color",
+                    "label": "Border Color",
+                    "default": "#d0d0d0"
+                },
+                {
+                    "id": "dropdown_block_border_width",
+                    "type": "range",
+                    "label": "Border Width",
+                    "default": 1.0,
+                    "min": 0.0,
+                    "max": 20.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "dropdown_block_border_radius",
+                    "type": "range",
+                    "label": "Border Radius",
+                    "default": 8.0,
+                    "min": 0.0,
+                    "max": 99.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "dropdown_block_padding_top_mobile",
+                    "type": "range",
+                    "label": "Padding Top (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "dropdown_block_padding_top_desktop",
+                    "type": "range",
+                    "label": "Padding Top (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "dropdown_block_padding_right_mobile",
+                    "type": "range",
+                    "label": "Padding Right (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "dropdown_block_padding_right_desktop",
+                    "type": "range",
+                    "label": "Padding Right (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "dropdown_block_padding_bottom_mobile",
+                    "type": "range",
+                    "label": "Padding Bottom (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "dropdown_block_padding_bottom_desktop",
+                    "type": "range",
+                    "label": "Padding Bottom (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "dropdown_block_padding_left_mobile",
+                    "type": "range",
+                    "label": "Padding Left (Mobile)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "dropdown_block_padding_left_desktop",
+                    "type": "range",
+                    "label": "Padding Left (Desktop)",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "core_dropdown_test"
+        }
+    ]
+}
+{% endschema %}

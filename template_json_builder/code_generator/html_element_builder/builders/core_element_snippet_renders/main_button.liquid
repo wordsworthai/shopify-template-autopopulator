@@ -1,0 +1,96 @@
+{% doc %}
+  Main Button Component
+
+  Renders an accessible button using an anchor tag with proper accessibility attributes.
+  Supports ARIA attributes and provides enhanced accessibility for screen readers.
+
+  @param {string} text - The button text content (required)
+  @param {string} link - The URL the button links to (required)
+  @param {string} class - CSS classes to apply to the button
+  @param {string} aria_label - Custom accessibility label. Used when button text alone isn't descriptive enough
+  @param {boolean} new_window - Whether link should open in a new window/tab. If true, adds target="_blank", rel="noopener" and screen reader text
+  @param {string} aria_expanded - For toggle buttons, indicates expanded state ('true' or 'false')
+  @param {string} aria_controls - ID of the element this button controls/toggles
+  @param {string} aria_attributes - Additional ARIA attributes in string format
+  @param {string} element_id - Unique identifier for this button element, used for tracking and annotation (adds data-wwai-element-id)
+  @param {string} block_type - The block type in which this button appears (adds data-wwai-block-type)
+  @param {number} block_index - The index of the block for repeatable structures (adds data-wwai-block-index)
+
+  @example
+  Standard button:
+  {%- render 'main_button',
+    text: 'Shop Now',
+    link: collection.url,
+    class: 'primary-button'
+  -%}
+  @example
+  Button that opens in new window:
+  {%- render 'main_button',
+    text: 'View Documentation',
+    link: 'https://docs.example.com',
+    class: 'secondary-button',
+    new_window: true
+  -%}
+  @example
+  Toggle button for dropdown:
+  {%- render 'main_button',
+    text: 'Product Options',
+    link: '#',
+    class: 'toggle-button',
+    aria_expanded: 'false',
+    aria_controls: 'options-dropdown'
+  -%}
+  @example
+  Button with enhanced context for screen readers:
+  {%- render 'main_button',
+    text: 'Add',
+    link: cart_add_url,
+    class: 'add-to-cart',
+    aria_label: 'Add ' | append: product.title | append: ' to your cart'
+  -%}
+{% enddoc %}
+
+{%- if link != blank and text != blank -%}
+  <a
+    href="{{- link -}}"
+    data-wwai-btn
+    class="{{ class }} wwai_main_button"
+    role="button"
+
+    {%- if element_id != blank -%}
+      data-wwai-element-id="{{ element_id }}"
+    {%- endif -%}
+
+    {%- if block_type != blank -%}
+      data-wwai-block-type="{{ block_type }}"
+    {%- endif -%}
+
+    {%- if block_index != blank -%}
+      data-wwai-block-index="{{ block_index }}"
+    {%- endif -%}
+
+    {% if aria_label != blank %}
+      aria-label="{{ aria_label }}"
+    {% endif %}
+    {% if new_window %}
+      target="_blank"
+      rel="noopener"
+      aria-label="{{ text }} (opens in a new window)"
+    {% endif %}
+    {% if aria_expanded != blank %}
+      aria-expanded="{{ aria_expanded }}"
+    {% endif %}
+    {% if aria_controls != blank %}
+      aria-controls="{{ aria_controls }}"
+    {% endif %}
+    {% if aria_attributes != blank %}
+      {{- aria_attributes -}}
+    {% endif %}
+  >
+    {{- text -}}
+
+    {% if new_window %}
+      <span class="visually-hidden"> (opens in a new window)</span>
+    {% endif %}
+  </a>
+{%- endif -%}

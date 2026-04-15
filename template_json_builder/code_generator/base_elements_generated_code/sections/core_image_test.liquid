@@ -1,0 +1,474 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+
+{% style %}
+  {% render 'core_image_test_css', section: section %}
+{% endstyle %}
+
+<div class="wwai-isolated-section">
+<section class="section-{{ section.id }}">
+{%- render 'main_image',
+   desktop_src: section.settings.image_src_desktop,
+   mobile_src: section.settings.image_src_mobile,
+   class: 'image_section_class',
+   alt: section.settings.image_alt,
+   loading: section.settings.image_lazy_loading,
+   fetchpriority: section.settings.image_fetch_priority,
+   desktopSize: '50vw',
+   mobileSize: '50vw',
+   decoding: 'async',
+   element_id: 'image',
+   block_type: 'wwai_base_settings',
+   block_index: -1
+-%}
+
+{%- for block in section.blocks -%}
+  {%- case block.type -%}
+    {%- when 'image' -%}
+      <div class="image-{{ block.id }}" {{ block.shopify_attributes }}>
+        {%- render 'main_image',
+           desktop_src: block.settings.image_src_desktop,
+           mobile_src: block.settings.image_src_mobile,
+           class: 'image_image_block_class',
+           alt: block.settings.image_alt,
+           loading: block.settings.image_lazy_loading,
+           fetchpriority: block.settings.image_fetch_priority,
+           desktopSize: '50vw',
+           mobileSize: '50vw',
+           decoding: 'async',
+           element_id: 'image',
+           block_type: 'image',
+           block_index: forloop.index0
+        -%}
+      </div>
+  {%- endcase -%}
+{%- endfor -%}
+</section>
+</div>
+{% schema %}
+{
+    "name": "core_image_test",
+    "settings": [
+        {
+            "type": "header",
+            "content": "Image"
+        },
+        {
+            "type": "header",
+            "content": "Image Content (Image)"
+        },
+        {
+            "id": "image_src_mobile",
+            "type": "image_picker",
+            "label": "Src (Mobile)"
+        },
+        {
+            "id": "image_src_desktop",
+            "type": "image_picker",
+            "label": "Src (Desktop)"
+        },
+        {
+            "id": "image_lazy_loading",
+            "type": "select",
+            "label": "Lazy Loading",
+            "default": "lazy",
+            "options": [
+                {
+                    "value": "lazy",
+                    "label": "Lazy"
+                },
+                {
+                    "value": "eager",
+                    "label": "Eager"
+                }
+            ]
+        },
+        {
+            "id": "image_fetch_priority",
+            "type": "select",
+            "label": "Fetch Priority",
+            "default": "auto",
+            "options": [
+                {
+                    "value": "auto",
+                    "label": "Auto"
+                },
+                {
+                    "value": "high",
+                    "label": "High"
+                },
+                {
+                    "value": "low",
+                    "label": "Low"
+                }
+            ]
+        },
+        {
+            "type": "header",
+            "content": "Image Size (Image)"
+        },
+        {
+            "id": "image_aspect_ratio_mobile",
+            "type": "text",
+            "label": "Aspect Ratio (Mobile)",
+            "default": "auto"
+        },
+        {
+            "id": "image_aspect_ratio_desktop",
+            "type": "text",
+            "label": "Aspect Ratio (Desktop)",
+            "default": "auto"
+        },
+        {
+            "id": "image_object_fit_mobile",
+            "type": "select",
+            "label": "Object Fit (Mobile)",
+            "default": "NA",
+            "options": [
+                {
+                    "value": "cover",
+                    "label": "Cover"
+                },
+                {
+                    "value": "contain",
+                    "label": "Contain"
+                },
+                {
+                    "value": "NA",
+                    "label": "Na"
+                }
+            ]
+        },
+        {
+            "id": "image_object_fit_desktop",
+            "type": "select",
+            "label": "Object Fit (Desktop)",
+            "default": "NA",
+            "options": [
+                {
+                    "value": "cover",
+                    "label": "Cover"
+                },
+                {
+                    "value": "contain",
+                    "label": "Contain"
+                },
+                {
+                    "value": "NA",
+                    "label": "Na"
+                }
+            ]
+        },
+        {
+            "type": "header",
+            "content": "Image Styles (Image)"
+        },
+        {
+            "id": "image_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "transparent"
+        },
+        {
+            "id": "image_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": 0.0,
+            "min": -1.0,
+            "max": 99.0,
+            "step": 1.0
+        },
+        {
+            "id": "image_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 10.0,
+            "step": 1.0
+        },
+        {
+            "id": "image_border_style",
+            "type": "select",
+            "label": "Border Style",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "solid",
+                    "label": "Solid"
+                }
+            ]
+        },
+        {
+            "type": "header",
+            "content": "Padding And Margin (Image)"
+        },
+        {
+            "id": "image_margin_top",
+            "type": "range",
+            "label": "Margin Top",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "image_margin_bottom",
+            "type": "range",
+            "label": "Margin Bottom",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "image_margin_left",
+            "type": "range",
+            "label": "Margin Left",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "image_margin_right",
+            "type": "range",
+            "label": "Margin Right",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "type": "header",
+            "content": "Ada (Image)"
+        },
+        {
+            "id": "image_alt",
+            "type": "text",
+            "label": "Alt",
+            "default": "brand image"
+        }
+    ],
+    "blocks": [
+        {
+            "type": "image",
+            "name": "Image",
+            "settings": [
+                {
+                    "type": "header",
+                    "content": "Image"
+                },
+                {
+                    "type": "header",
+                    "content": "Image Content (Image)"
+                },
+                {
+                    "id": "image_src_mobile",
+                    "type": "image_picker",
+                    "label": "Src (Mobile)"
+                },
+                {
+                    "id": "image_src_desktop",
+                    "type": "image_picker",
+                    "label": "Src (Desktop)"
+                },
+                {
+                    "id": "image_lazy_loading",
+                    "type": "select",
+                    "label": "Lazy Loading",
+                    "default": "lazy",
+                    "options": [
+                        {
+                            "value": "lazy",
+                            "label": "Lazy"
+                        },
+                        {
+                            "value": "eager",
+                            "label": "Eager"
+                        }
+                    ]
+                },
+                {
+                    "id": "image_fetch_priority",
+                    "type": "select",
+                    "label": "Fetch Priority",
+                    "default": "auto",
+                    "options": [
+                        {
+                            "value": "auto",
+                            "label": "Auto"
+                        },
+                        {
+                            "value": "high",
+                            "label": "High"
+                        },
+                        {
+                            "value": "low",
+                            "label": "Low"
+                        }
+                    ]
+                },
+                {
+                    "type": "header",
+                    "content": "Image Size (Image)"
+                },
+                {
+                    "id": "image_aspect_ratio_mobile",
+                    "type": "text",
+                    "label": "Aspect Ratio (Mobile)",
+                    "default": "auto"
+                },
+                {
+                    "id": "image_aspect_ratio_desktop",
+                    "type": "text",
+                    "label": "Aspect Ratio (Desktop)",
+                    "default": "auto"
+                },
+                {
+                    "id": "image_object_fit_mobile",
+                    "type": "select",
+                    "label": "Object Fit (Mobile)",
+                    "default": "NA",
+                    "options": [
+                        {
+                            "value": "cover",
+                            "label": "Cover"
+                        },
+                        {
+                            "value": "contain",
+                            "label": "Contain"
+                        },
+                        {
+                            "value": "NA",
+                            "label": "Na"
+                        }
+                    ]
+                },
+                {
+                    "id": "image_object_fit_desktop",
+                    "type": "select",
+                    "label": "Object Fit (Desktop)",
+                    "default": "NA",
+                    "options": [
+                        {
+                            "value": "cover",
+                            "label": "Cover"
+                        },
+                        {
+                            "value": "contain",
+                            "label": "Contain"
+                        },
+                        {
+                            "value": "NA",
+                            "label": "Na"
+                        }
+                    ]
+                },
+                {
+                    "type": "header",
+                    "content": "Image Styles (Image)"
+                },
+                {
+                    "id": "image_border_color",
+                    "type": "color",
+                    "label": "Border Color",
+                    "default": "transparent"
+                },
+                {
+                    "id": "image_border_radius",
+                    "type": "range",
+                    "label": "Border Radius",
+                    "default": 0.0,
+                    "min": -1.0,
+                    "max": 99.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "image_border_width",
+                    "type": "range",
+                    "label": "Border Width",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 10.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "image_border_style",
+                    "type": "select",
+                    "label": "Border Style",
+                    "default": "none",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "solid",
+                            "label": "Solid"
+                        }
+                    ]
+                },
+                {
+                    "type": "header",
+                    "content": "Padding And Margin (Image)"
+                },
+                {
+                    "id": "image_margin_top",
+                    "type": "range",
+                    "label": "Margin Top",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "image_margin_bottom",
+                    "type": "range",
+                    "label": "Margin Bottom",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "image_margin_left",
+                    "type": "range",
+                    "label": "Margin Left",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "image_margin_right",
+                    "type": "range",
+                    "label": "Margin Right",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "type": "header",
+                    "content": "Ada (Image)"
+                },
+                {
+                    "id": "image_alt",
+                    "type": "text",
+                    "label": "Alt",
+                    "default": "brand image"
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "core_image_test"
+        }
+    ]
+}
+{% endschema %}

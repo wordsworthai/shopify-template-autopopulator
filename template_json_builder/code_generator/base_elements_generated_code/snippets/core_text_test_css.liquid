@@ -1,0 +1,72 @@
+{%- assign font_variable = section.settings.text_font_family_font_weight | split: '|' | first -%}
+{%- render 'main_local-font', font_name: font_variable -%}
+.section-{{ section.id }} .text_section_class {
+  text-align: {{ section.settings.text_text_align_mobile }};
+}
+.section-{{ section.id }} .text_section_class,
+.section-{{ section.id }} .text_section_class > * {
+  font-family: {{ section.settings.text_font_family_font_weight | split: '|' | first }};
+  font-weight: {{ section.settings.text_font_family_font_weight | split: '|' | last }};
+  font-size: {{ section.settings.text_font_size_mobile }}px;
+  color: {{ section.settings.text_color }};
+  line-height: {{ section.settings.text_line_height }};
+  
+  {% if section.settings.text_text_transform != "none" %}
+    text-transform: {{ section.settings.text_text_transform }};
+  {% endif %}
+  
+  {% if section.settings.text_font_style != "none" %}
+    font-style: {{ section.settings.text_font_style }};
+  {% endif %}
+  
+  {% if section.settings.text_letter_spacing != "none" %}
+    letter-spacing: {{ section.settings.text_letter_spacing }};
+  {% endif %}
+}
+@media (min-width: 769px) {
+  .section-{{ section.id }} .text_section_class {
+    text-align: {{ section.settings.text_text_align_desktop }};
+  }
+  .section-{{ section.id }} .text_section_class,
+  .section-{{ section.id }} .text_section_class > *  {
+    font-size: {{ section.settings.text_font_size_desktop }}px;
+  }
+}
+{% for block in section.blocks %}
+  {% if block.type == 'text' %}
+    {%- assign font_variable = block.settings.text_font_family_font_weight | split: '|' | first -%}
+    {%- render 'main_local-font', font_name: font_variable -%}
+    .section-{{ section.id }} .text-{{ block.id }} .text_text_block_class {
+      text-align: {{ block.settings.text_text_align_mobile }};
+    }
+    .section-{{ section.id }} .text-{{ block.id }} .text_text_block_class,
+    .section-{{ section.id }} .text-{{ block.id }} .text_text_block_class > * {
+      font-family: {{ block.settings.text_font_family_font_weight | split: '|' | first }};
+      font-weight: {{ block.settings.text_font_family_font_weight | split: '|' | last }};
+      font-size: {{ block.settings.text_font_size_mobile }}px;
+      color: {{ block.settings.text_color }};
+      line-height: {{ block.settings.text_line_height }};
+      
+      {% if block.settings.text_text_transform != "none" %}
+        text-transform: {{ block.settings.text_text_transform }};
+      {% endif %}
+      
+      {% if block.settings.text_font_style != "none" %}
+        font-style: {{ block.settings.text_font_style }};
+      {% endif %}
+      
+      {% if block.settings.text_letter_spacing != "none" %}
+        letter-spacing: {{ block.settings.text_letter_spacing }};
+      {% endif %}
+    }
+    @media (min-width: 769px) {
+      .section-{{ section.id }} .text-{{ block.id }} .text_text_block_class {
+        text-align: {{ block.settings.text_text_align_desktop }};
+      }
+      .section-{{ section.id }} .text-{{ block.id }} .text_text_block_class,
+      .section-{{ section.id }} .text-{{ block.id }} .text_text_block_class > *  {
+        font-size: {{ block.settings.text_font_size_desktop }}px;
+      }
+    }
+  {% endif %}
+{% endfor %}

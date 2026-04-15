@@ -1,0 +1,184 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+
+{% style %}
+  {% render 'core_tag_container_test_css', section: section %}
+{% endstyle %}
+{% style %}
+/* Base styles for tag_container_section_class (Mobile first) */
+.section-{{ section.id }} .tag_container_section_class {
+    /* Add custom mobile styles here */
+}
+
+/* Responsive styles for larger screens (Desktop) */
+@media (min-width: 769px) {
+    .section-{{ section.id }} .tag_container_section_class {
+        /* Add custom desktop styles here */
+    }
+}
+
+{% for block in section.blocks %}
+  {% if block.type == 'tag_container' %}
+    /* Base styles for tag_container_tag_container_block_class (Mobile first) */
+    .section-{{ section.id }} .tag_container-{{ block.id }} .tag_container_tag_container_block_class {
+        /* Add custom mobile styles here */
+    }
+    
+    /* Responsive styles for larger screens (Desktop) */
+    @media (min-width: 769px) {
+        .section-{{ section.id }} .tag_container-{{ block.id }} .tag_container_tag_container_block_class {
+            /* Add custom desktop styles here */
+        }
+    }
+  {% endif %}
+{% endfor %}
+{% endstyle %}
+<div class="wwai-isolated-section">
+<section class="section-{{ section.id }}">
+<div class="tag_container_section_class"
+  data-wwai-element-id="tag_container"
+  data-wwai-block-type="wwai_base_settings"
+  data-wwai-block-index="-1">
+</div>
+
+{%- for block in section.blocks -%}
+  {%- case block.type -%}
+    {%- when 'tag_container' -%}
+      <div class="tag_container-{{ block.id }}" {{ block.shopify_attributes }}>
+        <div class="tag_container_tag_container_block_class"
+          data-wwai-element-id="tag_container"
+          data-wwai-block-type="tag_container"
+          data-wwai-block-index={{ forloop.index0 }}>
+        </div>
+      </div>
+  {%- endcase -%}
+{%- endfor -%}
+</section>
+</div>
+{% schema %}
+{
+    "name": "core_tag_container_test",
+    "settings": [
+        {
+            "type": "header",
+            "content": "Tag Container"
+        },
+        {
+            "type": "header",
+            "content": "Container Styles (Tag Container)"
+        },
+        {
+            "id": "tag_container_background_color",
+            "type": "color_background",
+            "label": "Background Color",
+            "default": "transparent"
+        },
+        {
+            "id": "tag_container_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "transparent"
+        },
+        {
+            "id": "tag_container_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": 0.0,
+            "min": -1.0,
+            "max": 99.0,
+            "step": 1.0
+        },
+        {
+            "id": "tag_container_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 10.0,
+            "step": 1.0
+        },
+        {
+            "id": "tag_container_border_style",
+            "type": "select",
+            "label": "Border Style",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "solid",
+                    "label": "Solid"
+                }
+            ]
+        }
+    ],
+    "blocks": [
+        {
+            "type": "tag_container",
+            "name": "Tag Container",
+            "settings": [
+                {
+                    "type": "header",
+                    "content": "Tag Container"
+                },
+                {
+                    "type": "header",
+                    "content": "Container Styles (Tag Container)"
+                },
+                {
+                    "id": "tag_container_background_color",
+                    "type": "color_background",
+                    "label": "Background Color",
+                    "default": "transparent"
+                },
+                {
+                    "id": "tag_container_border_color",
+                    "type": "color",
+                    "label": "Border Color",
+                    "default": "transparent"
+                },
+                {
+                    "id": "tag_container_border_radius",
+                    "type": "range",
+                    "label": "Border Radius",
+                    "default": 0.0,
+                    "min": -1.0,
+                    "max": 99.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "tag_container_border_width",
+                    "type": "range",
+                    "label": "Border Width",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 10.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "tag_container_border_style",
+                    "type": "select",
+                    "label": "Border Style",
+                    "default": "none",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "solid",
+                            "label": "Solid"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "core_tag_container_test"
+        }
+    ]
+}
+{% endschema %}

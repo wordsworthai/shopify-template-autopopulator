@@ -1,0 +1,686 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+
+{% style %}
+  {% render 'core_control_check_test_css', section: section %}
+{% endstyle %}
+{% style %}
+/* Base styles for show_element_container_section_class (Mobile first) */
+.section-{{ section.id }} .show_element_container_section_class {
+    /* Add custom mobile styles here */
+}
+
+/* Responsive styles for larger screens (Desktop) */
+@media (min-width: 769px) {
+    .section-{{ section.id }} .show_element_container_section_class {
+        /* Add custom desktop styles here */
+    }
+}
+
+
+
+{% for block in section.blocks %}
+  {% if block.type == 'control' %}
+    /* Base styles for show_element_container_block_control_block_class (Mobile first) */
+    .section-{{ section.id }} .control-{{ block.id }} .show_element_container_block_control_block_class {
+        /* Add custom mobile styles here */
+    }
+    
+    /* Responsive styles for larger screens (Desktop) */
+    @media (min-width: 769px) {
+        .section-{{ section.id }} .control-{{ block.id }} .show_element_container_block_control_block_class {
+            /* Add custom desktop styles here */
+        }
+    }
+  {% endif %}
+{% endfor %}
+{% endstyle %}
+<div class="wwai-isolated-section">
+<section class="section-{{ section.id }}">
+{% if section.settings.show_element_check %}
+  <div class="show_element_container_section_class"
+    data-wwai-element-id="show_element_container"
+    data-wwai-block-type="wwai_base_settings"
+    data-wwai-block-index="-1">
+  </div>
+  {%- render 'main_text',
+     text: section.settings.show_element_text_text_content,
+     text_class: 'show_element_text_section_class',
+     heading_level: section.settings.show_element_text_heading_level,
+     element_id: 'show_element_text',
+     block_type: 'wwai_base_settings',
+     block_index: -1
+  -%}
+{% endif %}
+
+{%- for block in section.blocks -%}
+  {%- case block.type -%}
+    {%- when 'control' -%}
+      <div class="control-{{ block.id }}" {{ block.shopify_attributes }}>
+        {% if block.settings.show_element_check_block %}
+          <div class="show_element_container_block_control_block_class"
+            data-wwai-element-id="show_element_container_block"
+            data-wwai-block-type="control"
+            data-wwai-block-index={{ forloop.index0 }}>
+          </div>
+          {%- render 'main_text',
+             text: block.settings.show_element_text_block_text_content,
+             text_class: 'show_element_text_block_control_block_class',
+             heading_level: block.settings.show_element_text_block_heading_level,
+             element_id: 'show_element_text_block',
+             block_type: 'control',
+             block_index: forloop.index0
+          -%}
+        {% endif %}
+      </div>
+  {%- endcase -%}
+{%- endfor -%}
+</section>
+</div>
+{% schema %}
+{
+    "name": "core_control_check_test",
+    "settings": [
+        {
+            "type": "header",
+            "content": "Show Element Check"
+        },
+        {
+            "type": "checkbox",
+            "id": "show_element_check",
+            "label": "show_hide_element",
+            "default": false
+        },
+        {
+            "type": "header",
+            "content": "Show Element Container"
+        },
+        {
+            "type": "header",
+            "content": "Container Styles (Show Element Container)"
+        },
+        {
+            "id": "show_element_container_background_color",
+            "type": "color_background",
+            "label": "Background Color",
+            "default": "transparent"
+        },
+        {
+            "id": "show_element_container_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "transparent"
+        },
+        {
+            "id": "show_element_container_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": 0.0,
+            "min": -1.0,
+            "max": 99.0,
+            "step": 1.0
+        },
+        {
+            "id": "show_element_container_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 10.0,
+            "step": 1.0
+        },
+        {
+            "id": "show_element_container_border_style",
+            "type": "select",
+            "label": "Border Style",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "solid",
+                    "label": "Solid"
+                }
+            ]
+        },
+        {
+            "type": "header",
+            "content": "Show Element Text"
+        },
+        {
+            "type": "header",
+            "content": "Text Content (Show Element Text)"
+        },
+        {
+            "id": "show_element_text_text_content",
+            "type": "richtext",
+            "label": "Text Content",
+            "default": "<p></p>"
+        },
+        {
+            "type": "header",
+            "content": "Text Content Styles (Show Element Text)"
+        },
+        {
+            "id": "show_element_text_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "Arial|400",
+            "options": [
+                {
+                    "value": "Roboto|400",
+                    "label": "Roboto 400"
+                },
+                {
+                    "value": "Roboto|700",
+                    "label": "Roboto 700"
+                },
+                {
+                    "value": "Arial|400",
+                    "label": "Arial 400"
+                },
+                {
+                    "value": "Georgia|400",
+                    "label": "Georgia 400"
+                },
+                {
+                    "value": "Georgia|700",
+                    "label": "Georgia 700"
+                }
+            ]
+        },
+        {
+            "id": "show_element_text_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+        },
+        {
+            "id": "show_element_text_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 16.0,
+            "min": 8.0,
+            "max": 80.0,
+            "step": 1.0
+        },
+        {
+            "type": "header",
+            "content": "Text Styles (Show Element Text)"
+        },
+        {
+            "id": "show_element_text_text_transform",
+            "type": "select",
+            "label": "Text Transform",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "uppercase",
+                    "label": "Uppercase"
+                },
+                {
+                    "value": "lowercase",
+                    "label": "Lowercase"
+                },
+                {
+                    "value": "capitalize",
+                    "label": "Capitalize"
+                }
+            ]
+        },
+        {
+            "id": "show_element_text_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#000000"
+        },
+        {
+            "id": "show_element_text_font_style",
+            "type": "select",
+            "label": "Font Style",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "normal",
+                    "label": "Normal"
+                },
+                {
+                    "value": "italic",
+                    "label": "Italic"
+                },
+                {
+                    "value": "oblique",
+                    "label": "Oblique"
+                }
+            ]
+        },
+        {
+            "id": "show_element_text_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "none"
+        },
+        {
+            "id": "show_element_text_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "normal"
+        },
+        {
+            "id": "show_element_text_text_align_mobile",
+            "type": "select",
+            "label": "Text Align (Mobile)",
+            "default": "left",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "right",
+                    "label": "Right"
+                },
+                {
+                    "value": "justify",
+                    "label": "Justify"
+                }
+            ]
+        },
+        {
+            "id": "show_element_text_text_align_desktop",
+            "type": "select",
+            "label": "Text Align (Desktop)",
+            "default": "left",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "right",
+                    "label": "Right"
+                },
+                {
+                    "value": "justify",
+                    "label": "Justify"
+                }
+            ]
+        },
+        {
+            "type": "header",
+            "content": "Ada (Show Element Text)"
+        },
+        {
+            "id": "show_element_text_heading_level",
+            "type": "select",
+            "label": "Heading Level",
+            "default": "div",
+            "options": [
+                {
+                    "value": "div",
+                    "label": "Div"
+                },
+                {
+                    "value": "h1",
+                    "label": "H1"
+                },
+                {
+                    "value": "h2",
+                    "label": "H2"
+                },
+                {
+                    "value": "h3",
+                    "label": "H3"
+                },
+                {
+                    "value": "h4",
+                    "label": "H4"
+                },
+                {
+                    "value": "h5",
+                    "label": "H5"
+                },
+                {
+                    "value": "h6",
+                    "label": "H6"
+                },
+                {
+                    "value": "p",
+                    "label": "P"
+                },
+                {
+                    "value": "span",
+                    "label": "Span"
+                }
+            ]
+        }
+    ],
+    "blocks": [
+        {
+            "type": "control",
+            "name": "Control",
+            "settings": [
+                {
+                    "type": "header",
+                    "content": "Show Element Check Block"
+                },
+                {
+                    "type": "checkbox",
+                    "id": "show_element_check_block",
+                    "label": "show_hide_element",
+                    "default": false
+                },
+                {
+                    "type": "header",
+                    "content": "Show Element Container Block"
+                },
+                {
+                    "type": "header",
+                    "content": "Container Styles (Show Element Container Block)"
+                },
+                {
+                    "id": "show_element_container_block_background_color",
+                    "type": "color_background",
+                    "label": "Background Color",
+                    "default": "transparent"
+                },
+                {
+                    "id": "show_element_container_block_border_color",
+                    "type": "color",
+                    "label": "Border Color",
+                    "default": "transparent"
+                },
+                {
+                    "id": "show_element_container_block_border_radius",
+                    "type": "range",
+                    "label": "Border Radius",
+                    "default": 0.0,
+                    "min": -1.0,
+                    "max": 99.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "show_element_container_block_border_width",
+                    "type": "range",
+                    "label": "Border Width",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 10.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "show_element_container_block_border_style",
+                    "type": "select",
+                    "label": "Border Style",
+                    "default": "none",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "solid",
+                            "label": "Solid"
+                        }
+                    ]
+                },
+                {
+                    "type": "header",
+                    "content": "Show Element Text Block"
+                },
+                {
+                    "type": "header",
+                    "content": "Text Content (Show Element Text Block)"
+                },
+                {
+                    "id": "show_element_text_block_text_content",
+                    "type": "richtext",
+                    "label": "Text Content",
+                    "default": "<p></p>"
+                },
+                {
+                    "type": "header",
+                    "content": "Text Content Styles (Show Element Text Block)"
+                },
+                {
+                    "id": "show_element_text_block_font_family_font_weight",
+                    "type": "select",
+                    "label": "Font Family|Font Weight",
+                    "default": "Arial|400",
+                    "options": [
+                        {
+                            "value": "Roboto|400",
+                            "label": "Roboto 400"
+                        },
+                        {
+                            "value": "Roboto|700",
+                            "label": "Roboto 700"
+                        },
+                        {
+                            "value": "Arial|400",
+                            "label": "Arial 400"
+                        },
+                        {
+                            "value": "Georgia|400",
+                            "label": "Georgia 400"
+                        },
+                        {
+                            "value": "Georgia|700",
+                            "label": "Georgia 700"
+                        }
+                    ]
+                },
+                {
+                    "id": "show_element_text_block_font_size_mobile",
+                    "type": "range",
+                    "label": "Font Size (Mobile)",
+                    "default": 16.0,
+                    "min": 8.0,
+                    "max": 80.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "show_element_text_block_font_size_desktop",
+                    "type": "range",
+                    "label": "Font Size (Desktop)",
+                    "default": 16.0,
+                    "min": 8.0,
+                    "max": 80.0,
+                    "step": 1.0
+                },
+                {
+                    "type": "header",
+                    "content": "Text Styles (Show Element Text Block)"
+                },
+                {
+                    "id": "show_element_text_block_text_transform",
+                    "type": "select",
+                    "label": "Text Transform",
+                    "default": "none",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "uppercase",
+                            "label": "Uppercase"
+                        },
+                        {
+                            "value": "lowercase",
+                            "label": "Lowercase"
+                        },
+                        {
+                            "value": "capitalize",
+                            "label": "Capitalize"
+                        }
+                    ]
+                },
+                {
+                    "id": "show_element_text_block_color",
+                    "type": "color",
+                    "label": "Color",
+                    "default": "#000000"
+                },
+                {
+                    "id": "show_element_text_block_font_style",
+                    "type": "select",
+                    "label": "Font Style",
+                    "default": "none",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "normal",
+                            "label": "Normal"
+                        },
+                        {
+                            "value": "italic",
+                            "label": "Italic"
+                        },
+                        {
+                            "value": "oblique",
+                            "label": "Oblique"
+                        }
+                    ]
+                },
+                {
+                    "id": "show_element_text_block_letter_spacing",
+                    "type": "text",
+                    "label": "Letter Spacing",
+                    "default": "none"
+                },
+                {
+                    "id": "show_element_text_block_line_height",
+                    "type": "text",
+                    "label": "Line Height",
+                    "default": "normal"
+                },
+                {
+                    "id": "show_element_text_block_text_align_mobile",
+                    "type": "select",
+                    "label": "Text Align (Mobile)",
+                    "default": "left",
+                    "options": [
+                        {
+                            "value": "left",
+                            "label": "Left"
+                        },
+                        {
+                            "value": "center",
+                            "label": "Center"
+                        },
+                        {
+                            "value": "right",
+                            "label": "Right"
+                        },
+                        {
+                            "value": "justify",
+                            "label": "Justify"
+                        }
+                    ]
+                },
+                {
+                    "id": "show_element_text_block_text_align_desktop",
+                    "type": "select",
+                    "label": "Text Align (Desktop)",
+                    "default": "left",
+                    "options": [
+                        {
+                            "value": "left",
+                            "label": "Left"
+                        },
+                        {
+                            "value": "center",
+                            "label": "Center"
+                        },
+                        {
+                            "value": "right",
+                            "label": "Right"
+                        },
+                        {
+                            "value": "justify",
+                            "label": "Justify"
+                        }
+                    ]
+                },
+                {
+                    "type": "header",
+                    "content": "Ada (Show Element Text Block)"
+                },
+                {
+                    "id": "show_element_text_block_heading_level",
+                    "type": "select",
+                    "label": "Heading Level",
+                    "default": "div",
+                    "options": [
+                        {
+                            "value": "div",
+                            "label": "Div"
+                        },
+                        {
+                            "value": "h1",
+                            "label": "H1"
+                        },
+                        {
+                            "value": "h2",
+                            "label": "H2"
+                        },
+                        {
+                            "value": "h3",
+                            "label": "H3"
+                        },
+                        {
+                            "value": "h4",
+                            "label": "H4"
+                        },
+                        {
+                            "value": "h5",
+                            "label": "H5"
+                        },
+                        {
+                            "value": "h6",
+                            "label": "H6"
+                        },
+                        {
+                            "value": "p",
+                            "label": "P"
+                        },
+                        {
+                            "value": "span",
+                            "label": "Span"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "core_control_check_test"
+        }
+    ]
+}
+{% endschema %}

@@ -1,0 +1,2 @@
+def get_parents_metadata_map_for_mongo(parents_info_sheet_data):
+    return parents_info_sheet_data

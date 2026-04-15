@@ -1,0 +1,56 @@
+{%- comment -%}
+  Snippet: main_checkbox
+
+  Compatible with render call:
+
+  {%- render 'main_checkbox',
+    name: block.settings.checkbox_name,
+    label_text: block.settings.checkbox_label,
+    class: 'checkbox_section_class',
+    layout_span: block.settings.checkbox_layout_span,
+    required: block.settings.checkbox_is_required,
+    aria_label: block.settings.checkbox_aria_label,
+    wwai_field: block.settings.wwai_field,
+    element_id: 'checkbox',
+    block_type: 'wwai_base_settings',
+    block_index: -1
+  -%}
+
+  Params:
+    - name                   input name attribute
+    - label_text             visible label text
+    - class                  additional CSS class(es) for wrapper
+    - layout_span            'half' (default) | 'full'
+    - required               (boolean) marks field as required
+    - aria_label             accessible label override
+    - wwai_field             data-wwai-field attribute value
+    - element_id             data-wwai-element-id attribute value
+    - block_type             data-wwai-block-type attribute value
+    - block_index            data-wwai-block-index attribute value
+{%- endcomment -%}
+
+
+{%- assign _layout_span = layout_span | default: 'half' -%}
+{%- assign _width_class = 'wwai-col-half' -%}
+{%- if _layout_span == 'full' -%}
+  {%- assign _width_class = 'wwai-col-full' -%}
+{%- endif -%}
+
+<div class="wwai-form-field {{ _width_class }} {{ class }}">
+  <label class="wwai_checkbox__label">
+    <input
+      type="checkbox"
+      name="{{ name }}"
+      class="checkbox__control"
+      {% if required %}required aria-required="true"{% endif %}
+      {% if wwai_field %}data-wwai-field="{{ wwai_field }}"{% endif %}
+      {% if aria_label != blank %}aria-label="{{ aria_label | escape }}"{% endif %}
+      {% if element_id != blank %}data-wwai-element-id="{{ element_id }}"{% endif %}
+      {% if block_type != blank %}data-wwai-block-type="{{ block_type }}"{% endif %}
+      {% if block_index != blank %}data-wwai-block-index="{{ block_index }}"{% endif %}
+    >
+    {% if label_text %}
+      <span class="checkbox__label">{{ label_text }}</span>
+    {% endif %}
+  </label>
+</div>

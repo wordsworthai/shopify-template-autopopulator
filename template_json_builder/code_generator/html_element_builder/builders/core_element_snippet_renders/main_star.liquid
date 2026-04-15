@@ -1,0 +1,219 @@
+{% doc %}
+  Star Rating Component
+
+  Renders an accessible star rating display with support for partial stars.
+  Uses SVG graphics with proper accessibility attributes for screen readers.
+
+  @param {number} star_rating - The rating value (0-5, can include decimals for partial stars)
+  @param {string} star_id - Unique identifier for gradient IDs
+  @param {string} star_class - CSS classes to apply to each star SVG
+  @param {string} star_color - Color for filled stars (hex, rgb, etc.)
+  @param {string} star_stop_color - Color for unfilled portions of stars
+  @param {string} custom_svg - Custom SVG for the star
+  @param {string} custom_half_svg - Custom SVG for the half star
+  @param {string} custom_svg_url - Custom SVG URL for the star
+  @param {string} custom_half_svg_url - Custom SVG URL for the half star
+  @param {string} custom_empty_svg_url - Custom SVG URL for the empty star
+  @param {string} svg_size - Size of the SVG in pixels
+  @param {string} star_width - Width of the SVG in pixels
+  @param {string} star_height - Height of the SVG in pixels
+  @param {string} aria_label - Custom accessibility label for the star rating. If not provided, defaults to "[rating] out of 5 stars"
+  @param {string} element_id - Unique ID for tracking this specific element (used in data attributes)
+  @param {string} block_type - Type of block (or use 'wwai_base_settings' for section settings)
+  @param {string or number} block_index - Index of block (use -1 for section settings)
+
+  @example
+  Basic product rating:
+  {%- render 'main_star',
+    star_rating: product.metafields.reviews.rating | default: 0,
+    star_id: 'product-' | append: product.id,
+    star_class: 'product-rating-star',
+    star_color: '#FFD700',
+    star_stop_color: '#E0E0E0',
+    custom_svg: custom_svg_html,
+    custom_half_svg: custom_half_svg_html,
+    star_width: 24,
+    star_height: 24,
+    star_rating: 2.5,
+    aria_label: 'Customer rated this product ' | append: product.metafields.reviews.rating | append: ' out of 5'
+  -%}
+
+  @example
+  Review rating with custom label:
+  {%- render 'main_star',
+    star_rating: review.rating,
+    star_id: 'review-' | append: review.id,
+    star_class: 'review-star',
+    star_color: theme.settings.accent_color,
+    star_stop_color: theme.settings.background_light,
+    aria_label: 'Customer rated this product ' | append: review.rating | append: ' out of 5'
+  -%}
+
+  @example
+  Testimonial rating:
+  {%- render 'main_star',
+    star_rating: testimonial.rating,
+    star_id: 'testimonial-' | append: forloop.index,
+    star_class: 'testimonial-star',
+    star_color: '#FF9900',
+    star_stop_color: '#CCCCCC'
+  -%}
+
+  Accessibility Notes:
+  - Uses role="img" on container to indicate visual rating representation
+  - Provides aria-label with rating information for screen readers
+  - Makes individual SVG stars aria-hidden="true" to avoid redundant announcements
+  - Includes visually-hidden text description for additional screen reader support
+{% enddoc %}
+{% assign unique_class = star_id | append: '--' | append: section.id | append: '--' | append: star_color | remove: '#' %}
+<div
+  id="main_star-{{ section.id }}"
+  class="{{ unique_class }} {{ star_class }} flex"
+  role="img"
+  aria-label="{% if aria_label != blank %}{{ aria_label }}{% else %}{{ star_rating }} out of 5 stars{% endif %}"
+  {% if element_id != blank %}
+    data-wwai-element-id="{{ element_id }}"
+  {% endif %}
+  {% if block_type != blank %}
+    data-wwai-block-type="{{ block_type }}"
+  {% endif %}
+  {% if block_index != blank %}
+    data-wwai-block-index="{{ block_index }}"
+  {% endif %}
+>
+  {% if custom_half_svg != blank and custom_svg != blank and custom_empty_svg != blank %}
+    {% comment %} Case to handle both full and half custom SVGs are provided {% endcomment %}
+    {% assign custom_style = '' %}
+    {% for i in (1..5) %}
+      {% assign next_i = i | minus: 1 %}
+      {% if i <= star_rating %}
+        {{ custom_svg }}
+        {% capture new_style %}
+          .{{unique_class}} svg:nth-child({{ i }}) path {
+            fill: {{ star_color }};
+          }
+        {% endcapture %}
+        {% assign custom_style = custom_style | append: new_style %}
+      {% elsif next_i < star_rating %}
+        {{ custom_half_svg }}
+      {% else %}
+        {{ custom_empty_svg }}
+      {% endif %}
+    {% endfor %}
+    {% if custom_style != blank %}
+      <style>{{ custom_style }}</style>
+    {% endif %}
+  {% elsif custom_half_svg_url != blank and custom_svg_url != blank and custom_empty_svg_url != blank %}
+    {% comment %} Case to handle custom SVGs from URL from assets for rating stars {% endcomment %}
+    {% for i in (1..5) %}
+      {% assign next_i = i | minus: 1 %}
+      {% if i <= star_rating %}
+        <img data-src="{{ custom_svg_url }}" src="{{ custom_svg_url | file_url }}" loading="lazy" alt="Fully filled rating Star" width="{{ star_width }}" height="{{ star_height }}">
+      {% elsif next_i < star_rating %}
+        <img data-src="{{ custom_svg_url }}" src="{{ custom_half_svg_url | file_url }}" loading="lazy" alt="Half filled rating Star" width="{{ star_width }}" height="{{ star_height }}">
+      {% else %}
+        <img data-src="{{ custom_svg_url }}" src="{{ custom_empty_svg_url | file_url }}" loading="lazy" alt="Empty rating Star" width="{{ star_width }}" height="{{ star_height }}">
+      {% endif %}
+    {% endfor %}
+  {% elsif custom_svg != blank %}
+    {% comment %} Case to handle only custom full SVG provided with partial fill logic {% endcomment %}
+    {% assign custom_style = '' %}
+    {% for i in (1..5) %}
+      {% assign next_i = i | minus: 1 %}
+      {% if i <= star_rating %}
+        {{ custom_svg }}
+        {% capture new_style %}
+          .{{unique_class}} svg:nth-child({{ i }}) path, 
+          .{{unique_class}} svg:nth-child({{ i }}) g {
+            fill: {{ star_color }};
+            {% if star_stroke != 'transparent' %}
+              stroke: {{ star_stroke }};
+            {% endif %}
+          }
+        {% endcapture %}
+        {% assign custom_style = custom_style | append: new_style %}
+      {% elsif next_i < star_rating %}
+        {% comment %} Inject gradient fill for partial star {% endcomment %}
+        {% capture linear_gradient %}
+          <linearGradient id="wwai-gradient-{{ unique_class }}-{{ i }}" x1="0" x2="100%" y1="0" y2="0">
+            <stop offset="0%" stop-color="{{ star_color }}"></stop>
+            <stop offset="{{ star_rating | minus: next_i | times: 100 | round }}%" stop-color="{{ star_color }}"></stop>
+            <stop offset="{{ star_rating | minus: next_i | times: 100 | plus: 1 | round }}%" stop-color="{{ star_stop_color }}"></stop>
+            <stop offset="100%" stop-color="{{ star_stop_color }}"></stop>
+          </linearGradient>
+        {% endcapture %}
+
+        {% assign parts = custom_svg | split: '>' %}
+        {% assign svg_opening_tag = parts[0] | append: '>' %}
+        {% assign svg_body_rest = parts[1] %}
+        {% assign svg_body_rest = svg_body_rest | remove: 'fill="inherit"' %}
+        {% assign path_split = svg_body_rest | split: '<path ' %}
+        {% assign path_attributes = path_split[1] %}
+
+        {% comment %} Reconstruct SVG with gradient fill {% endcomment %}
+        {% capture reconstructed_path %}
+          <path fill="url(#wwai-gradient-{{ unique_class }}-{{ i }})" style="fill: url(#wwai-gradient-{{ unique_class }}-{{ i }})!important;" {{ path_attributes }}></svg>
+        {% endcapture %}
+        {% capture final_html %}
+          {{ svg_opening_tag }}
+          {{ linear_gradient }}
+          {{ reconstructed_path }}
+        {% endcapture %}
+        {{ final_html }}
+        {% capture new_style %}
+          .{{unique_class}} svg:nth-child({{ i }}) path, .{{unique_class}} svg:nth-child({{ i }}) g {
+            {% if star_stroke != 'transparent' %}
+              stroke: {{ star_stroke }};
+            {% endif %}
+          }
+        {% endcapture %}
+        {% assign custom_style = custom_style | append: new_style %}
+      {% else %}
+        {{ custom_svg }}
+        {% capture new_style %}
+          .{{unique_class}} svg:nth-child({{ i }}) path, .{{unique_class}} svg:nth-child({{ i }}) g {
+            fill: {{ star_stop_color }};
+            {% if star_stroke != 'transparent' %}
+              stroke: {{ star_stroke }};
+            {% endif %}
+          }
+        {% endcapture %}
+        {% assign custom_style = custom_style | append: new_style %}
+      {% endif %}
+    {% endfor %}
+    {% if custom_style != blank %}
+      <style>
+        {{ custom_style }}
+      </style>
+    {% endif %}
+  
+  {% else %}
+    {% comment %} Fallback: Render default SVG logic for no custom SVG provided {% endcomment %}
+    {% for i in (1..5) %}
+      {% assign next_i = i | minus: 1 %}
+      {% if i <= star_rating %}
+        {% comment %} Full filled star {% endcomment %}
+        <svg class="ww-plane-star" xmlns="http://www.w3.org/2000/svg" width="{{ star_width }}" height="{{ star_height }}" viewBox="0 0 50 50" fill="none" aria-hidden="true">
+          <path fill="{{star_color}}" d="M26.285,2.486l5.407,10.956c0.376,0.762,1.103,1.29,1.944,1.412l12.091,1.757 c2.118,0.308,2.963,2.91,1.431,4.403l-8.749,8.528c-0.608,0.593-0.886,1.448-0.742,2.285l2.065,12.042 c0.362,2.109-1.852,3.717-3.746,2.722l-10.814-5.685c-0.752-0.395-1.651-0.395-2.403,0l-10.814,5.685 c-1.894,0.996-4.108-0.613-3.746-2.722l2.065-12.042c0.144-0.837-0.134-1.692-0.742-2.285l-8.749-8.528 c-1.532-1.494-0.687-4.096,1.431-4.403l12.091-1.757c0.841-0.122,1.568-0.65,1.944-1.412l5.407-10.956 C22.602,0.567,25.338,0.567,26.285,2.486z"></path>
+        </svg>
+      {% elsif next_i < star_rating %}
+        {% comment %} Half filled star using linear gradient {% endcomment %}
+        <svg class="ww-plane-star" xmlns="http://www.w3.org/2000/svg" width="{{  star_width }}" height="{{ star_height }}" viewBox="0 0 50 50" fill="none" aria-hidden="true">
+          <linearGradient id="gradient-{{ unique_class }}-{{ i }}" x1="0" x2="100%" y1="0" y2="0">
+            <stop offset="0%" stop-color="{{ star_color }}"></stop>
+            <stop offset="{{ star_rating | minus: next_i | times: 100 | round }}%" stop-color="{{ star_color }}"></stop>
+            <stop offset="{{ star_rating | minus: next_i | times: 100 | plus: 1 | round }}%" stop-color="{{ star_stop_color }}"></stop>
+            <stop offset="100%" stop-color="{{ star_stop_color }}"></stop>
+          </linearGradient>
+          <path fill="url(#gradient-{{ unique_class }}-{{ i }})" d="M26.285,2.486l5.407,10.956c0.376,0.762,1.103,1.29,1.944,1.412l12.091,1.757 c2.118,0.308,2.963,2.91,1.431,4.403l-8.749,8.528c-0.608,0.593-0.886,1.448-0.742,2.285l2.065,12.042 c0.362,2.109-1.852,3.717-3.746,2.722l-10.814-5.685c-0.752-0.395-1.651-0.395-2.403,0l-10.814,5.685 c-1.894,0.996-4.108-0.613-3.746-2.722l2.065-12.042c0.144-0.837-0.134-1.692-0.742-2.285l-8.749-8.528 c-1.532-1.494-0.687-4.096,1.431-4.403l12.091-1.757c0.841-0.122,1.568-0.65,1.944-1.412l5.407-10.956 C22.602,0.567,25.338,0.567,26.285,2.486z"></path>
+        </svg>
+      {% else %}
+        {% comment %} Empty star {% endcomment %}
+        <svg class="ww-plane-star" xmlns="http://www.w3.org/2000/svg" width="{{ star_width }}" height="{{ star_height }}" viewBox="0 0 50 50" fill="none" aria-hidden="true">
+          <path fill="{{star_stop_color}}" d="M26.285,2.486l5.407,10.956c0.376,0.762,1.103,1.29,1.944,1.412l12.091,1.757 c2.118,0.308,2.963,2.91,1.431,4.403l-8.749,8.528c-0.608,0.593-0.886,1.448-0.742,2.285l2.065,12.042 c0.362,2.109-1.852,3.717-3.746,2.722l-10.814-5.685c-0.752-0.395-1.651-0.395-2.403,0l-10.814,5.685 c-1.894,0.996-4.108-0.613-3.746-2.722l2.065-12.042c0.144-0.837-0.134-1.692-0.742-2.285l-8.749-8.528 c-1.532-1.494-0.687-4.096,1.431-4.403l12.091-1.757c0.841-0.122,1.568-0.65,1.944-1.412l5.407-10.956 C22.602,0.567,25.338,0.567,26.285,2.486z"></path>
+        </svg>
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+  <span style="display: none;" class="visually-hidden">Rating: {{ star_rating }} out of 5 stars</span>
+</div>

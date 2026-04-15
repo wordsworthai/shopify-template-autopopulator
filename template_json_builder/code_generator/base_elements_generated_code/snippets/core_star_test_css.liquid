@@ -1,0 +1,54 @@
+.section-{{ section.id }} .star_section_class img {
+  display: inline-flex;
+}
+
+.section-{{ section.id }} .star_section_class svg path {
+  {% if section.settings.star_stroke != "transparent" %}
+    stroke-width: 2px;
+  {% endif %}
+}
+.section-{{ section.id }} .star_section_class svg {
+  width: {{ section.settings.star_width_mobile }}px;
+  height: {{ section.settings.star_height_mobile }}px;
+}
+
+.section-{{ section.id }} .star_section_class svg path {
+  {% if section.settings.star_stroke != "transparent" %}
+  stroke: {{ section.settings.star_stroke }};
+  {% endif %}
+}
+@media (min-width: 769px) {
+  .section-{{ section.id }} .star_section_class svg {
+    width: {{ section.settings.star_width_desktop }}px;
+    height: {{ section.settings.star_height_desktop }}px;
+  }
+}
+{% for block in section.blocks %}
+  {% if block.type == 'star' %}
+    .section-{{ section.id }} .star-{{ block.id }} .star_block_star_block_class img {
+      display: inline-flex;
+    }
+    
+    .section-{{ section.id }} .star-{{ block.id }} .star_block_star_block_class svg path {
+      {% if section.settings.star_stroke != "transparent" %}
+        stroke-width: 2px;
+      {% endif %}
+    }
+    .section-{{ section.id }} .star-{{ block.id }} .star_block_star_block_class svg {
+      width: {{ block.settings.star_block_width_mobile }}px;
+      height: {{ block.settings.star_block_height_mobile }}px;
+    }
+    
+    .section-{{ section.id }} .star-{{ block.id }} .star_block_star_block_class svg path {
+      {% if block.settings.star_block_stroke != "transparent" %}
+      stroke: {{ block.settings.star_block_stroke }};
+      {% endif %}
+    }
+    @media (min-width: 769px) {
+      .section-{{ section.id }} .star-{{ block.id }} .star_block_star_block_class svg {
+        width: {{ block.settings.star_block_width_desktop }}px;
+        height: {{ block.settings.star_block_height_desktop }}px;
+      }
+    }
+  {% endif %}
+{% endfor %}

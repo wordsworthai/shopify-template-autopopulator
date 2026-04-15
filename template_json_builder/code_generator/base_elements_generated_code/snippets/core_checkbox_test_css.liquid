@@ -1,0 +1,106 @@
+{%- assign font_variable = section.settings.checkbox_font_family_font_weight | split: '|' | first -%}
+{%- render 'main_local-font', font_name: font_variable -%}
+.section-{{ section.id }} .checkbox_section_class .checkbox__control {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-block;
+  box-sizing: border-box;
+  vertical-align: middle;
+  cursor: pointer;
+  border-color: {{ section.settings.checkbox_border_color }};
+  background: {{ section.settings.checkbox_background_color }};
+  width: {{ section.settings.checkbox_width }}px;
+  height: {{ section.settings.checkbox_height }}px;
+  border-width: {{ section.settings.checkbox_border_width }}px;
+  {% if section.settings.checkbox_border_radius != -1.0 %}
+    border-radius: {{ section.settings.checkbox_border_radius }}px;
+  {% endif %}
+  border-style: solid;
+}
+
+.section-{{ section.id }} .checkbox_section_class .checkbox__label {
+  font-family: {{ section.settings.checkbox_font_family_font_weight | split: '|' | first }};
+  font-weight: {{ section.settings.checkbox_font_family_font_weight | split: '|' | last }};
+  font-size: {{ section.settings.checkbox_font_size_mobile }}px;
+  {% if section.settings.checkbox_line_height != "none" %}
+    line-height: {{ section.settings.checkbox_line_height }};
+  {% endif %}
+  {% if section.settings.checkbox_letter_spacing != "none" %}
+    letter-spacing: {{ section.settings.checkbox_letter_spacing }}em;
+  {% endif %}
+  {% if section.settings.checkbox_text_align != "none" %}
+    text-align: {{ section.settings.checkbox_text_align }};
+  {% endif %}
+  color: {{ section.settings.checkbox_color }};
+}
+
+.section-{{ section.id }} .checkbox_section_class .checkbox__control:checked {
+  background-color: {{ section.settings.checkbox_background_color_checked }};
+}
+
+@media (min-width: 769px) {
+  .section-{{ section.id }} .checkbox_section_class .checkbox__label {
+    font-size: {{ section.settings.checkbox_font_size_desktop }}px;
+  }
+}
+
+.section-{{ section.id }} .checkbox_section_class .checkbox__control:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+{% for block in section.blocks %}
+  {% if block.type == 'checkbox' %}
+    {%- assign font_variable = block.settings.checkbox_block_font_family_font_weight | split: '|' | first -%}
+    {%- render 'main_local-font', font_name: font_variable -%}
+    .section-{{ section.id }} .checkbox-{{ block.id }} .checkbox_block_checkbox_block_class .checkbox__control {
+      appearance: none;
+      -webkit-appearance: none;
+      display: inline-block;
+      box-sizing: border-box;
+      vertical-align: middle;
+      cursor: pointer;
+      border-color: {{ block.settings.checkbox_block_border_color }};
+      background: {{ block.settings.checkbox_block_background_color }};
+      width: {{ block.settings.checkbox_block_width }}px;
+      height: {{ block.settings.checkbox_block_height }}px;
+      border-width: {{ block.settings.checkbox_block_border_width }}px;
+      {% if block.settings.checkbox_block_border_radius != -1.0 %}
+        border-radius: {{ block.settings.checkbox_block_border_radius }}px;
+      {% endif %}
+      border-style: solid;
+    }
+    
+    .section-{{ section.id }} .checkbox-{{ block.id }} .checkbox_block_checkbox_block_class .checkbox__label {
+      font-family: {{ block.settings.checkbox_block_font_family_font_weight | split: '|' | first }};
+      font-weight: {{ block.settings.checkbox_block_font_family_font_weight | split: '|' | last }};
+      font-size: {{ block.settings.checkbox_block_font_size_mobile }}px;
+      {% if block.settings.checkbox_block_line_height != "none" %}
+        line-height: {{ block.settings.checkbox_block_line_height }};
+      {% endif %}
+      {% if block.settings.checkbox_block_letter_spacing != "none" %}
+        letter-spacing: {{ block.settings.checkbox_block_letter_spacing }}em;
+      {% endif %}
+      {% if block.settings.checkbox_block_text_align != "none" %}
+        text-align: {{ block.settings.checkbox_block_text_align }};
+      {% endif %}
+      color: {{ block.settings.checkbox_block_color }};
+    }
+    
+    .section-{{ section.id }} .checkbox-{{ block.id }} .checkbox_block_checkbox_block_class .checkbox__control:checked {
+      background-color: {{ block.settings.checkbox_block_background_color_checked }};
+    }
+    
+    @media (min-width: 769px) {
+      .section-{{ section.id }} .checkbox-{{ block.id }} .checkbox_block_checkbox_block_class .checkbox__label {
+        font-size: {{ block.settings.checkbox_block_font_size_desktop }}px;
+      }
+    }
+    
+    .section-{{ section.id }} .checkbox-{{ block.id }} .checkbox_block_checkbox_block_class .checkbox__control:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+
+  {% endif %}
+{% endfor %}

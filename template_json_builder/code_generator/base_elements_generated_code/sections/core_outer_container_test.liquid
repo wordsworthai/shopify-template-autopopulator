@@ -1,0 +1,70 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+
+{% style %}
+  {% render 'core_outer_container_test_css', section: section %}
+{% endstyle %}
+{% style %}
+/* Base styles for outer_container_section_class (Mobile first) */
+.section-{{ section.id }} .outer_container_section_class {
+    /* Add custom mobile styles here */
+}
+
+/* Responsive styles for larger screens (Desktop) */
+@media (min-width: 769px) {
+    .section-{{ section.id }} .outer_container_section_class {
+        /* Add custom desktop styles here */
+    }
+}
+{% endstyle %}
+<div class="wwai-isolated-section">
+<section class="section-{{ section.id }}">
+<div class="outer_container_section_class {% if section.settings.outer_container_full_width_layout %} wwai-w-full{% else %} wwai-page-width{% endif %} wwai-mx-auto">
+ 
+</div>
+</section>
+</div>
+{% schema %}
+{
+    "name": "core_outer_container_test",
+    "settings": [
+        {
+            "type": "header",
+            "content": "Outer Container"
+        },
+        {
+            "type": "header",
+            "content": "Outer Container Styles (Outer Container)"
+        },
+        {
+            "id": "outer_container_background_color",
+            "type": "color_background",
+            "label": "Background Color",
+            "default": "transparent"
+        },
+        {
+            "id": "outer_container_max_width_mobile",
+            "type": "text",
+            "label": "Max Width (Mobile)",
+            "default": "NA"
+        },
+        {
+            "id": "outer_container_max_width_desktop",
+            "type": "text",
+            "label": "Max Width (Desktop)",
+            "default": "NA"
+        },
+        {
+            "id": "outer_container_full_width_layout",
+            "type": "checkbox",
+            "label": "Full Width Layout",
+            "default": true
+        }
+    ],
+    "blocks": [],
+    "presets": [
+        {
+            "name": "core_outer_container_test"
+        }
+    ]
+}
+{% endschema %}

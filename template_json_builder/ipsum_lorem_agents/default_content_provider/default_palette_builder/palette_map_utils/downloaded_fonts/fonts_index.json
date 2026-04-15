@@ -1,0 +1,103 @@
+{
+  "all_google_css_urls": [
+    "https://fonts.googleapis.com/css2?family=Limelight:wght@400&display=swap",
+    "https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@400&display=swap",
+    "https://fonts.googleapis.com/css2?family=Oswald:wght@400&display=swap",
+    "https://fonts.googleapis.com/css2?family=Oswald:wght@500&display=swap",
+    "https://fonts.googleapis.com/css2?family=Oswald:wght@600&display=swap",
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400&display=swap",
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@500&display=swap",
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@600&display=swap"
+  ],
+  "download_dir": "downloaded_fonts",
+  "fonts_by_lookup_key": {
+    "Limelight|400|normal": {
+      "cdn_path": "https://your-bucket-name.s3.us-east-1.amazonaws.com/fonts/google_fonts/Limelight-400-normal.woff2",
+      "filename": "Limelight-400-normal.woff2",
+      "font_family": "Limelight",
+      "font_style": "normal",
+      "font_weight": "400",
+      "format": "woff2",
+      "google_css_url": "https://fonts.googleapis.com/css2?family=Limelight:wght@400&display=swap",
+      "local_path": "downloaded_fonts/Limelight-400-normal.woff2",
+      "source_url": "https://fonts.gstatic.com/s/limelight/v21/XLYkIZL7aopJVbZJHDuoNOlHnnY.woff2"
+    },
+    "Londrina Solid|400|normal": {
+      "cdn_path": "https://your-bucket-name.s3.us-east-1.amazonaws.com/fonts/google_fonts/LondrinaSolid-400-normal.woff2",
+      "filename": "LondrinaSolid-400-normal.woff2",
+      "font_family": "Londrina Solid",
+      "font_style": "normal",
+      "font_weight": "400",
+      "format": "woff2",
+      "google_css_url": "https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@400&display=swap",
+      "local_path": "downloaded_fonts/LondrinaSolid-400-normal.woff2",
+      "source_url": "https://fonts.gstatic.com/s/londrinasolid/v19/flUhRq6sw40kQEJxWNgkLuudGfNeKBM.woff2"
+    },
+    "Oswald|400|normal": {
+      "cdn_path": "https://your-bucket-name.s3.us-east-1.amazonaws.com/fonts/google_fonts/Oswald-400-normal.woff2",
+      "filename": "Oswald-400-normal.woff2",
+      "font_family": "Oswald",
+      "font_style": "normal",
+      "font_weight": "400",
+      "format": "woff2",
+      "google_css_url": "https://fonts.googleapis.com/css2?family=Oswald:wght@400&display=swap",
+      "local_path": "downloaded_fonts/Oswald-400-normal.woff2",
+      "source_url": "https://fonts.gstatic.com/s/oswald/v57/TK3_WkUHHAIjg75cFRf3bXL8LICs1_FvsUtiZTaR.woff2"
+    },
+    "Oswald|500|normal": {
+      "cdn_path": "https://your-bucket-name.s3.us-east-1.amazonaws.com/fonts/google_fonts/Oswald-500-normal.woff2",
+      "filename": "Oswald-500-normal.woff2",
+      "font_family": "Oswald",
+      "font_style": "normal",
+      "font_weight": "500",
+      "format": "woff2",
+      "google_css_url": "https://fonts.googleapis.com/css2?family=Oswald:wght@500&display=swap",
+      "local_path": "downloaded_fonts/Oswald-500-normal.woff2",
+      "source_url": "https://fonts.gstatic.com/s/oswald/v57/TK3_WkUHHAIjg75cFRf3bXL8LICs18NvsUtiZTaR.woff2"
+    },
+    "Oswald|600|normal": {
+      "cdn_path": "https://your-bucket-name.s3.us-east-1.amazonaws.com/fonts/google_fonts/Oswald-600-normal.woff2",
+      "filename": "Oswald-600-normal.woff2",
+      "font_family": "Oswald",
+      "font_style": "normal",
+      "font_weight": "600",
+      "format": "woff2",
+      "google_css_url": "https://fonts.googleapis.com/css2?family=Oswald:wght@600&display=swap",
+      "local_path": "downloaded_fonts/Oswald-600-normal.woff2",
+      "source_url": "https://fonts.gstatic.com/s/oswald/v57/TK3_WkUHHAIjg75cFRf3bXL8LICs1y9osUtiZTaR.woff2"
+    },
+    "Public Sans|400|normal": {
+      "cdn_path": "https://your-bucket-name.s3.us-east-1.amazonaws.com/fonts/google_fonts/PublicSans-400-normal.woff2",
+      "filename": "PublicSans-400-normal.woff2",
+      "font_family": "Public Sans",
+      "font_style": "normal",
+      "font_weight": "400",
+      "format": "woff2",
+      "google_css_url": "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400&display=swap",
+      "local_path": "downloaded_fonts/PublicSans-400-normal.woff2",
+      "source_url": "https://fonts.gstatic.com/s/publicsans/v21/ijwGs572Xtc6ZYQws9YVwllKVG8qX1oyOymuFpmJywcob18.woff2"
+    },
+    "Public Sans|500|normal": {
+      "cdn_path": "https://your-bucket-name.s3.us-east-1.amazonaws.com/fonts/google_fonts/PublicSans-500-normal.woff2",
+      "filename": "PublicSans-500-normal.woff2",
+      "font_family": "Public Sans",
+      "font_style": "normal",
+      "font_weight": "500",
+      "format": "woff2",
+      "google_css_url": "https://fonts.googleapis.com/css2?family=Public+Sans:wght@500&display=swap",
+      "local_path": "downloaded_fonts/PublicSans-500-normal.woff2",
+      "source_url": "https://fonts.gstatic.com/s/publicsans/v21/ijwGs572Xtc6ZYQws9YVwllKVG8qX1oyOymuJJmJywcob18.woff2"
+    },
+    "Public Sans|600|normal": {
+      "cdn_path": "https://your-bucket-name.s3.us-east-1.amazonaws.com/fonts/google_fonts/PublicSans-600-normal.woff2",
+      "filename": "PublicSans-600-normal.woff2",
+      "font_family": "Public Sans",
+      "font_style": "normal",
+      "font_weight": "600",
+      "format": "woff2",
+      "google_css_url": "https://fonts.googleapis.com/css2?family=Public+Sans:wght@600&display=swap",
+      "local_path": "downloaded_fonts/PublicSans-600-normal.woff2",
+      "source_url": "https://fonts.gstatic.com/s/publicsans/v21/ijwGs572Xtc6ZYQws9YVwllKVG8qX1oyOymuyJ6Jywcob18.woff2"
+    }
+  }
+}

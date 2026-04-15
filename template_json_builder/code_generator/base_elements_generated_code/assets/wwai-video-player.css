@@ -1,0 +1,61 @@
+wwai-video-player {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+wwai-video-player video, wwai-video-player button svg {
+  width: 100%;
+  height: auto;
+}
+wwai-video-player video img {
+  width: 100%;
+  height: auto;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+wwai-video-player button:not(.custom_play_icon) {
+  position: absolute;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: .2s all ease-in-out;
+  border: none;
+  background: #0000;
+  cursor: pointer;
+  padding: 0;
+}
+wwai-video-player .play-btn:not(.custom_play_icon) {
+  top: 50%;
+  left: 50%;
+  border: 2px solid #000;
+  background: #0000004f;
+  transform: translate(-50%, -50%);
+}
+wwai-video-player .play-btn:not(.custom_play_icon) svg {
+  padding: 10px;
+}
+wwai-video-player .mute-btn {
+  bottom: 20px;
+  left: 20px;
+}
+wwai-video-player .mute-btn .sound-active {
+  opacity: 1;
+  transition: .2s all ease-in-out;
+}
+wwai-video-player .mute-btn .mute-active {
+  opacity: 0;
+  transition: .2s all ease-in-out;
+}
+wwai-video-player .mute-btn.active .sound-active {
+  opacity: 0;
+}
+wwai-video-player .mute-btn.active .mute-active {
+  opacity: 1;
+}
+wwai-video-player.played .play-btn {
+  opacity: 0;
+}

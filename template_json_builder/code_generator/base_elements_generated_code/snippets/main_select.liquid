@@ -1,0 +1,77 @@
+{%- comment -%}
+  Snippet: main_select
+
+  Compatible with render call:
+
+  {%- render 'main_select',
+    name: block.settings.select_name,
+    id: block.settings.select_id,
+    class: 'select_section_class',
+    layout_span: block.settings.select_layout_span,
+    required: block.settings.select_is_required,
+    aria_label: block.settings.select_aria_label,
+    wwai_field: block.settings.wwai_field,
+    placeholder_label: block.settings.select_placeholder,
+    placeholder_value: '',
+    placeholder_selected: true,
+    options_string: block.settings.select_options,
+    element_id: 'select',
+    block_type: 'wwai_base_settings',
+    block_index: -1
+  -%}
+
+  Params:
+    - name                   select name attribute
+    - id                     select id attribute
+    - class                  CSS class(es) for <select>
+    - layout_span            'half' (default) | 'full'
+    - required               (boolean) marks field as required
+    - aria_label             accessible label
+    - wwai_field             data-wwai-field attribute value
+    - placeholder_label      text for disabled placeholder option
+    - placeholder_value      value for placeholder option (default: '')
+    - placeholder_selected   (boolean) marks placeholder as selected
+    - options_string         pipe-delimited options, format: "Label:value|Label:value"
+    - element_id             data-wwai-element-id attribute value
+    - block_type             data-wwai-block-type attribute value
+    - block_index            data-wwai-block-index attribute value
+{%- endcomment -%}
+
+{%- assign _layout_span = layout_span | default: 'half' -%}
+{%- assign _width_class = 'wwai-col-half' -%}
+{%- if _layout_span == 'full' -%}
+  {%- assign _width_class = 'wwai-col-full' -%}
+{%- endif -%}
+
+
+<div class="wwai-form-field {{ _width_class }}">
+  <select
+    name="{{ name }}"
+    id="{{ id }}"
+    class="{{ class }}"
+    aria-label="{{ aria_label }}"
+    {% if required %}required{% endif %}
+    {% if wwai_field %}data-wwai-field="{{ wwai_field }}"{% endif %}
+    {% if element_id != '' %}data-wwai-element-id="{{ element_id }}"{% endif %}
+    {% if block_type != '' %}data-wwai-block-type="{{ block_type }}"{% endif %}
+    {% if block_index != blank %}data-wwai-block-index="{{ block_index }}"{% endif %}
+  >
+    {% if placeholder_label %}
+      <option value="{{ placeholder_value | default: '' }}" disabled {% if placeholder_selected %}selected{% endif %}>
+        {{ placeholder_label }}
+      </option>
+    {% endif %}
+
+    {% if options_string %}
+      {% assign option_pairs = options_string | split: '|' %}
+      {% for pair in option_pairs %}
+        {% assign parts = pair | split: ':' %}
+        {% assign opt_label = parts[0] | strip %}
+        {% assign opt_value = parts[1] | default: parts[0] | strip %}
+        {% if opt_label != '' %}
+          <option value="{{ opt_value }}">{{ opt_label }}</option>
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  </select>
+</div>

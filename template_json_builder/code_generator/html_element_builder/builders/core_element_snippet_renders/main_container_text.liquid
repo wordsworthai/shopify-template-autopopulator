@@ -1,0 +1,66 @@
+{% doc %}
+  Container Component
+
+  A flexible container wrapper for content with support for nested divs and classes.
+  Useful for creating consistent layout structures throughout the theme.
+
+  @param {string} text - The content to be displayed within the container (required)
+  @param {string} container_class - CSS classes for the outer container element
+  @param {string} class - CSS classes for the inner container element
+  @param {string} id - Optional unique identifier for the container
+  @param {string} aria_role - ARIA role attribute for the container (for accessibility)
+  @param {string} aria_label - Accessible label for the container
+  @param {string} aria_attributes - Additional ARIA attributes in string format
+  @param {string} data_attributes - Custom data attributes in string format
+
+  @example
+  Basic content container:
+  {%- render 'container',
+    text: section.settings.content,
+    container_class: 'outer-wrapper',
+    class: 'content-wrapper'
+  -%}
+
+  @example
+  Accessible container with ARIA attributes:
+  {%- render 'container',
+    text: section.settings.alert_message,
+    container_class: 'alert-container',
+    class: 'alert-message',
+    aria_role: 'alert',
+    aria_label: 'Important notification'
+  -%}
+
+  @example
+  Container with data attributes for JavaScript:
+  {%- render 'container',
+    text: product.description,
+    container_class: 'product-info-container',
+    class: 'product-description',
+    id: 'product-details-' | append: product.id,
+    data_attributes: 'data-product-id="' | append: product.id | append: '" data-category="' | append: product.type | append: '"'
+  -%}
+{% enddoc %}
+
+{%- if text != blank -%}
+  <div
+    class="{{ container_class }}"
+    {% if id != blank %}
+      id="{{ id }}"
+    {% endif %}
+    {% if aria_role != blank %}
+      role="{{ aria_role }}"
+    {% endif %}
+    {% if aria_label != blank %}
+      aria-label="{{ aria_label }}"
+    {% endif %}
+    {% if aria_attributes != blank %}
+      {{- aria_attributes -}}
+    {% endif %}
+    {% if data_attributes != blank %}
+      {{- data_attributes -}}
+    {% endif %}
+  >
+    <div class="{{ class }}">{{- text -}}</div>
+  </div>
+{%- endif -%}

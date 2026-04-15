@@ -1,0 +1,132 @@
+{%- assign font_variable = section.settings.dropdown_font_family_font_weight | split: '|' | first -%}
+{%- render 'main_local-font', font_name: font_variable -%}
+.section-{{ section.id }} .dropdown_section_class {
+  box-sizing: border-box;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  vertical-align: middle;
+  font-family: {{ section.settings.dropdown_font_family_font_weight | split: '|' | first }};
+  font-weight: {{ section.settings.dropdown_font_family_font_weight | split: '|' | last }};
+  color: {{ section.settings.dropdown_color }};
+  font-size: {{ section.settings.dropdown_font_size_mobile }}px;
+  {% if section.settings.dropdown_line_height != "none" %}
+    line-height: {{ section.settings.dropdown_line_height }};
+  {% endif %}
+  {% if section.settings.dropdown_letter_spacing != "none" %}
+    letter-spacing: {{ section.settings.dropdown_letter_spacing }}em;
+  {% endif %}
+  background: {{ section.settings.dropdown_background_color }};
+  border-color: {{ section.settings.dropdown_border_color }};
+  border-width: {{ section.settings.dropdown_border_width }}px;
+  border-radius: {{ section.settings.dropdown_border_radius }}px;
+  {% if section.settings.dropdown_padding_top_mobile != -1.0 %}
+    padding-top: {{ section.settings.dropdown_padding_top_mobile }}px;
+  {% endif %}
+  {% if section.settings.dropdown_padding_right_mobile != -1.0 %}
+    padding-right: {{ section.settings.dropdown_padding_right_mobile }}px;
+  {% endif %}
+  {% if section.settings.dropdown_padding_bottom_mobile != -1.0 %}
+    padding-bottom: {{ section.settings.dropdown_padding_bottom_mobile }}px;
+  {% endif %}
+  {% if section.settings.dropdown_padding_left_mobile != -1.0 %}
+    padding-left: {{ section.settings.dropdown_padding_left_mobile }}px;
+  {% endif %}
+  border-style: solid;
+}
+
+@media (min-width: 769px) {
+  .section-{{ section.id }} .dropdown_section_class {
+    font-size: {{ section.settings.dropdown_font_size_desktop }}px;
+    {% if section.settings.dropdown_padding_top_desktop != -1.0 %}
+      padding-top: {{ section.settings.dropdown_padding_top_desktop }}px;
+    {% endif %}
+    {% if section.settings.dropdown_padding_right_desktop != -1.0 %}
+      padding-right: {{ section.settings.dropdown_padding_right_desktop }}px;
+    {% endif %}
+    {% if section.settings.dropdown_padding_bottom_desktop != -1.0 %}
+      padding-bottom: {{ section.settings.dropdown_padding_bottom_desktop }}px;
+    {% endif %}
+    {% if section.settings.dropdown_padding_left_desktop != -1.0 %}
+      padding-left: {{ section.settings.dropdown_padding_left_desktop }}px;
+    {% endif %}
+  }
+}
+
+.section-{{ section.id }} .dropdown_section_class:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.section-{{ section.id }} .dropdown_section_class:focus:not(:focus-visible) {
+  outline: none;
+}
+
+{% for block in section.blocks %}
+  {% if block.type == 'dropdown' %}
+    {%- assign font_variable = block.settings.dropdown_block_font_family_font_weight | split: '|' | first -%}
+    {%- render 'main_local-font', font_name: font_variable -%}
+    .section-{{ section.id }} .dropdown-{{ block.id }} .dropdown_block_dropdown_block_class {
+      box-sizing: border-box;
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      vertical-align: middle;
+      font-family: {{ block.settings.dropdown_block_font_family_font_weight | split: '|' | first }};
+      font-weight: {{ block.settings.dropdown_block_font_family_font_weight | split: '|' | last }};
+      color: {{ block.settings.dropdown_block_color }};
+      font-size: {{ block.settings.dropdown_block_font_size_mobile }}px;
+      {% if block.settings.dropdown_block_line_height != "none" %}
+        line-height: {{ block.settings.dropdown_block_line_height }};
+      {% endif %}
+      {% if block.settings.dropdown_block_letter_spacing != "none" %}
+        letter-spacing: {{ block.settings.dropdown_block_letter_spacing }}em;
+      {% endif %}
+      background: {{ block.settings.dropdown_block_background_color }};
+      border-color: {{ block.settings.dropdown_block_border_color }};
+      border-width: {{ block.settings.dropdown_block_border_width }}px;
+      border-radius: {{ block.settings.dropdown_block_border_radius }}px;
+      {% if block.settings.dropdown_block_padding_top_mobile != -1.0 %}
+        padding-top: {{ block.settings.dropdown_block_padding_top_mobile }}px;
+      {% endif %}
+      {% if block.settings.dropdown_block_padding_right_mobile != -1.0 %}
+        padding-right: {{ block.settings.dropdown_block_padding_right_mobile }}px;
+      {% endif %}
+      {% if block.settings.dropdown_block_padding_bottom_mobile != -1.0 %}
+        padding-bottom: {{ block.settings.dropdown_block_padding_bottom_mobile }}px;
+      {% endif %}
+      {% if block.settings.dropdown_block_padding_left_mobile != -1.0 %}
+        padding-left: {{ block.settings.dropdown_block_padding_left_mobile }}px;
+      {% endif %}
+      border-style: solid;
+    }
+    
+    @media (min-width: 769px) {
+      .section-{{ section.id }} .dropdown-{{ block.id }} .dropdown_block_dropdown_block_class {
+        font-size: {{ block.settings.dropdown_block_font_size_desktop }}px;
+        {% if block.settings.dropdown_block_padding_top_desktop != -1.0 %}
+          padding-top: {{ block.settings.dropdown_block_padding_top_desktop }}px;
+        {% endif %}
+        {% if block.settings.dropdown_block_padding_right_desktop != -1.0 %}
+          padding-right: {{ block.settings.dropdown_block_padding_right_desktop }}px;
+        {% endif %}
+        {% if block.settings.dropdown_block_padding_bottom_desktop != -1.0 %}
+          padding-bottom: {{ block.settings.dropdown_block_padding_bottom_desktop }}px;
+        {% endif %}
+        {% if block.settings.dropdown_block_padding_left_desktop != -1.0 %}
+          padding-left: {{ block.settings.dropdown_block_padding_left_desktop }}px;
+        {% endif %}
+      }
+    }
+    
+    .section-{{ section.id }} .dropdown-{{ block.id }} .dropdown_block_dropdown_block_class:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+    
+    .section-{{ section.id }} .dropdown-{{ block.id }} .dropdown_block_dropdown_block_class:focus:not(:focus-visible) {
+      outline: none;
+    }
+
+  {% endif %}
+{% endfor %}

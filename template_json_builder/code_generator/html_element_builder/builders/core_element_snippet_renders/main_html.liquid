@@ -1,0 +1,64 @@
+{% comment %}
+  Custom HTML Embed Component
+
+  Renders a HTML iframe embed provided by merchant (Google Maps, YouTube, Vimeo, etc).
+
+  Parameters:
+    @param {string} embed_html - FULL HTML iframe embed code
+    @param {string} [class] - Extra Tailwind / custom CSS classes
+    @param {string} [aria_label] - aria-label for accessibility
+    @param {string} [element_id] - Unique ID
+    @param {string} [block_type] - Block type (or section identifier)
+    @param {string} [block_index] - Block index (-1 for section settings)
+
+  ------------------------------------------
+
+
+  @example
+  Map embed usage:
+    {% render 'main_html',
+      embed_html: '<iframe src="https://www.google.com/maps/embed?pb=..."></iframe>',
+      class: 'mx-auto max-w-[800px] h-[400px] md:h-[500px]',
+      aria_label: 'Office location',
+      element_id: 'map-01',
+      block_type: 'contact_section',
+      block_index: 2
+    %}
+
+  @example
+  YouTube embed usage:
+    {% render 'main_html',
+      embed_html: '<iframe width="560" height="315" src="https://www.youtube.com/embed/xyz"></iframe>',
+      class: 'w-full aspect-video rounded-lg',
+      aria_label: 'Embedded YouTube video'
+    %}
+  ------------------------------------------
+{% endcomment %}
+
+{% style %}
+    .ww-main-html-wrapper iframe {
+        height: 100%;
+        width: 100%;
+    }
+  {% endstyle %}
+  
+  {% if embed_html != blank %}
+    <div
+      class="ww-main-html-wrapper w-full h-full {% if class != blank %}{{ class }}{% endif %}"
+      {% if aria_label != blank %}
+        aria-label="{{ aria_label }}"
+      {% endif %}
+      {% if element_id != blank %}
+        data-wwai-element-id="{{ element_id }}"
+      {% endif %}
+      {% if block_type != blank %}
+        data-wwai-block-type="{{ block_type }}"
+      {% endif %}
+      {% if block_index != blank %}
+        data-wwai-block-index="{{ block_index }}"
+      {% endif %}
+      role="presentation"
+    >
+      {{ embed_html }}
+    </div>
+  {% endif %}  

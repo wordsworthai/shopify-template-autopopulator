@@ -1,0 +1,424 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+
+{% style %}
+  {% render 'core_video_test_css', section: section %}
+{% endstyle %}
+
+{{ 'wwai-video-player.css' | asset_url | stylesheet_tag }}
+
+<div class="wwai-isolated-section">
+<section class="section-{{ section.id }}">
+{% assign id_var = 'video' | append: '-' | append: section.id %}
+{%- render 'main_video',
+   video: section.settings.video_src_desktop,
+   mobile_video: section.settings.video_src_mobile,
+   poster: section.settings.video_poster_desktop,
+   mobile_poster: section.settings.video_poster_mobile,
+   click: section.settings.video_default_click,
+   autoplay: section.settings.video_autoplay,
+   loop: section.settings.video_default_loop,
+   mute: section.settings.video_default_mute,
+   controls: section.settings.video_show_controls,
+   vid_class: 'video_section_class',
+   aria_label: section.settings.video_aria_label,
+   preload: 'metadata',
+   id: id_var,
+   element_id: 'video',
+   block_type: 'wwai_base_settings',
+   block_index: -1
+-%}
+
+{%- for block in section.blocks -%}
+  {%- case block.type -%}
+    {%- when 'video' -%}
+      <div class="video-{{ block.id }}" {{ block.shopify_attributes }}>
+        {% assign id_var = 'video' | append: '-' | append: block.id %}
+        {%- render 'main_video',
+           video: block.settings.video_src_desktop,
+           mobile_video: block.settings.video_src_mobile,
+           poster: block.settings.video_poster_desktop,
+           mobile_poster: block.settings.video_poster_mobile,
+           click: block.settings.video_default_click,
+           autoplay: block.settings.video_autoplay,
+           loop: block.settings.video_default_loop,
+           mute: block.settings.video_default_mute,
+           controls: block.settings.video_show_controls,
+           vid_class: 'video_video_block_class',
+           aria_label: block.settings.video_aria_label,
+           preload: 'metadata',
+           id: id_var,
+           element_id: 'video',
+           block_type: 'video',
+           block_index: forloop.index0
+        -%}
+      </div>
+  {%- endcase -%}
+{%- endfor -%}
+</section>
+</div>
+
+<script src="{{ 'wwai-video-player.js' | asset_url }}" defer></script>
+{% schema %}
+{
+    "name": "core_video_test",
+    "settings": [
+        {
+            "type": "header",
+            "content": "Video"
+        },
+        {
+            "type": "header",
+            "content": "Video Content (Video)"
+        },
+        {
+            "id": "video_src_desktop",
+            "type": "video",
+            "label": "Src Desktop"
+        },
+        {
+            "id": "video_src_mobile",
+            "type": "video",
+            "label": "Src Mobile"
+        },
+        {
+            "id": "video_poster_desktop",
+            "type": "image_picker",
+            "label": "Poster Desktop"
+        },
+        {
+            "id": "video_poster_mobile",
+            "type": "image_picker",
+            "label": "Poster Mobile"
+        },
+        {
+            "type": "header",
+            "content": "Video Size (Video)"
+        },
+        {
+            "id": "video_aspect_ratio_mobile",
+            "type": "text",
+            "label": "Aspect Ratio (Mobile)",
+            "default": "auto"
+        },
+        {
+            "id": "video_aspect_ratio_desktop",
+            "type": "text",
+            "label": "Aspect Ratio (Desktop)",
+            "default": "auto"
+        },
+        {
+            "type": "header",
+            "content": "Video Controls (Video)"
+        },
+        {
+            "id": "video_autoplay",
+            "type": "checkbox",
+            "label": "Autoplay",
+            "default": true
+        },
+        {
+            "id": "video_show_controls",
+            "type": "checkbox",
+            "label": "Show Controls",
+            "default": true
+        },
+        {
+            "id": "video_default_mute",
+            "type": "checkbox",
+            "label": "Default Mute",
+            "default": true
+        },
+        {
+            "id": "video_default_loop",
+            "type": "checkbox",
+            "label": "Default Loop",
+            "default": true
+        },
+        {
+            "id": "video_default_click",
+            "type": "checkbox",
+            "label": "Default Click",
+            "default": true
+        },
+        {
+            "type": "header",
+            "content": "Video Styles (Video)"
+        },
+        {
+            "id": "video_border_style",
+            "type": "select",
+            "label": "Border Style",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "solid",
+                    "label": "Solid"
+                }
+            ]
+        },
+        {
+            "id": "video_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "transparent"
+        },
+        {
+            "id": "video_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": 0.0,
+            "min": -1.0,
+            "max": 99.0,
+            "step": 1.0
+        },
+        {
+            "id": "video_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 10.0,
+            "step": 1.0
+        },
+        {
+            "type": "header",
+            "content": "Padding And Margin (Video)"
+        },
+        {
+            "id": "video_margin_top",
+            "type": "range",
+            "label": "Margin Top",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "video_margin_bottom",
+            "type": "range",
+            "label": "Margin Bottom",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "video_margin_left",
+            "type": "range",
+            "label": "Margin Left",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "id": "video_margin_right",
+            "type": "range",
+            "label": "Margin Right",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 98.0,
+            "step": 1.0
+        },
+        {
+            "type": "header",
+            "content": "Ada (Video)"
+        },
+        {
+            "id": "video_aria_label",
+            "type": "text",
+            "label": "Aria Label",
+            "default": "video"
+        }
+    ],
+    "blocks": [
+        {
+            "type": "video",
+            "name": "Video",
+            "settings": [
+                {
+                    "type": "header",
+                    "content": "Video"
+                },
+                {
+                    "type": "header",
+                    "content": "Video Content (Video)"
+                },
+                {
+                    "id": "video_src_desktop",
+                    "type": "video",
+                    "label": "Src Desktop"
+                },
+                {
+                    "id": "video_src_mobile",
+                    "type": "video",
+                    "label": "Src Mobile"
+                },
+                {
+                    "id": "video_poster_desktop",
+                    "type": "image_picker",
+                    "label": "Poster Desktop"
+                },
+                {
+                    "id": "video_poster_mobile",
+                    "type": "image_picker",
+                    "label": "Poster Mobile"
+                },
+                {
+                    "type": "header",
+                    "content": "Video Size (Video)"
+                },
+                {
+                    "id": "video_aspect_ratio_mobile",
+                    "type": "text",
+                    "label": "Aspect Ratio (Mobile)",
+                    "default": "auto"
+                },
+                {
+                    "id": "video_aspect_ratio_desktop",
+                    "type": "text",
+                    "label": "Aspect Ratio (Desktop)",
+                    "default": "auto"
+                },
+                {
+                    "type": "header",
+                    "content": "Video Controls (Video)"
+                },
+                {
+                    "id": "video_autoplay",
+                    "type": "checkbox",
+                    "label": "Autoplay",
+                    "default": true
+                },
+                {
+                    "id": "video_show_controls",
+                    "type": "checkbox",
+                    "label": "Show Controls",
+                    "default": true
+                },
+                {
+                    "id": "video_default_mute",
+                    "type": "checkbox",
+                    "label": "Default Mute",
+                    "default": true
+                },
+                {
+                    "id": "video_default_loop",
+                    "type": "checkbox",
+                    "label": "Default Loop",
+                    "default": true
+                },
+                {
+                    "id": "video_default_click",
+                    "type": "checkbox",
+                    "label": "Default Click",
+                    "default": true
+                },
+                {
+                    "type": "header",
+                    "content": "Video Styles (Video)"
+                },
+                {
+                    "id": "video_border_style",
+                    "type": "select",
+                    "label": "Border Style",
+                    "default": "none",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "solid",
+                            "label": "Solid"
+                        }
+                    ]
+                },
+                {
+                    "id": "video_border_color",
+                    "type": "color",
+                    "label": "Border Color",
+                    "default": "transparent"
+                },
+                {
+                    "id": "video_border_radius",
+                    "type": "range",
+                    "label": "Border Radius",
+                    "default": 0.0,
+                    "min": -1.0,
+                    "max": 99.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "video_border_width",
+                    "type": "range",
+                    "label": "Border Width",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 10.0,
+                    "step": 1.0
+                },
+                {
+                    "type": "header",
+                    "content": "Padding And Margin (Video)"
+                },
+                {
+                    "id": "video_margin_top",
+                    "type": "range",
+                    "label": "Margin Top",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "video_margin_bottom",
+                    "type": "range",
+                    "label": "Margin Bottom",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "video_margin_left",
+                    "type": "range",
+                    "label": "Margin Left",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "video_margin_right",
+                    "type": "range",
+                    "label": "Margin Right",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 98.0,
+                    "step": 1.0
+                },
+                {
+                    "type": "header",
+                    "content": "Ada (Video)"
+                },
+                {
+                    "id": "video_aria_label",
+                    "type": "text",
+                    "label": "Aria Label",
+                    "default": "video"
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "core_video_test"
+        }
+    ]
+}
+{% endschema %}

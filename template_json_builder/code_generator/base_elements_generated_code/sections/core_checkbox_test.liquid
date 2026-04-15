@@ -1,0 +1,472 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+
+{% style %}
+  {% render 'core_checkbox_test_css', section: section %}
+{% endstyle %}
+
+<div class="wwai-isolated-section">
+<section class="section-{{ section.id }}">
+{%- render 'main_checkbox',
+   name: section.settings.checkbox_name,
+   class: 'checkbox_section_class',
+   layout_span: section.settings.checkbox_layout_span,
+   label_text: section.settings.checkbox_label_text,
+   required: section.settings.checkbox_is_required,
+   aria_label: section.settings.checkbox_aria_label,
+   element_id: 'checkbox',
+   block_type: 'wwai_base_settings',
+   block_index: -1
+-%}
+
+{%- for block in section.blocks -%}
+  {%- case block.type -%}
+    {%- when 'checkbox' -%}
+      <div class="checkbox-{{ block.id }}" {{ block.shopify_attributes }}>
+        {%- render 'main_checkbox',
+           name: block.settings.checkbox_block_name,
+           class: 'checkbox_block_checkbox_block_class',
+           layout_span: block.settings.checkbox_block_layout_span,
+           label_text: block.settings.checkbox_block_label_text,
+           required: block.settings.checkbox_block_is_required,
+           aria_label: block.settings.checkbox_block_aria_label,
+           element_id: 'checkbox_block',
+           block_type: 'checkbox',
+           block_index: forloop.index0
+        -%}
+      </div>
+  {%- endcase -%}
+{%- endfor -%}
+</section>
+</div>
+{% schema %}
+{
+    "name": "core_checkbox_test",
+    "settings": [
+        {
+            "type": "header",
+            "content": "Checkbox"
+        },
+        {
+            "type": "header",
+            "content": "Checkbox Content (Checkbox)"
+        },
+        {
+            "id": "checkbox_name",
+            "type": "text",
+            "label": "Name",
+            "default": "consent"
+        },
+        {
+            "id": "checkbox_is_required",
+            "type": "checkbox",
+            "label": "Is Required",
+            "default": true
+        },
+        {
+            "id": "checkbox_aria_label",
+            "type": "text",
+            "label": "Aria Label",
+            "default": "Consent checkbox"
+        },
+        {
+            "type": "header",
+            "content": "Checkbox Layout (Checkbox)"
+        },
+        {
+            "id": "checkbox_layout_span",
+            "type": "select",
+            "label": "Layout Span",
+            "default": "half",
+            "options": [
+                {
+                    "value": "half",
+                    "label": "Half"
+                },
+                {
+                    "value": "full",
+                    "label": "Full"
+                }
+            ]
+        },
+        {
+            "type": "header",
+            "content": "Checkbox Label Content (Checkbox)"
+        },
+        {
+            "id": "checkbox_label_text",
+            "type": "richtext",
+            "label": "Label Text",
+            "default": "<p>I agree to the terms</p>"
+        },
+        {
+            "type": "header",
+            "content": "Checkbox Label Styles (Checkbox)"
+        },
+        {
+            "id": "checkbox_font_family_font_weight",
+            "type": "select",
+            "label": "Font Family|Font Weight",
+            "default": "Arial|400",
+            "options": [
+                {
+                    "value": "Roboto|400",
+                    "label": "Roboto 400"
+                },
+                {
+                    "value": "Roboto|700",
+                    "label": "Roboto 700"
+                },
+                {
+                    "value": "Arial|400",
+                    "label": "Arial 400"
+                },
+                {
+                    "value": "Georgia|400",
+                    "label": "Georgia 400"
+                },
+                {
+                    "value": "Georgia|700",
+                    "label": "Georgia 700"
+                }
+            ]
+        },
+        {
+            "id": "checkbox_font_size_mobile",
+            "type": "range",
+            "label": "Font Size (Mobile)",
+            "default": 14.0,
+            "min": 8.0,
+            "max": 40.0,
+            "step": 1.0
+        },
+        {
+            "id": "checkbox_font_size_desktop",
+            "type": "range",
+            "label": "Font Size (Desktop)",
+            "default": 14.0,
+            "min": 8.0,
+            "max": 40.0,
+            "step": 1.0
+        },
+        {
+            "id": "checkbox_line_height",
+            "type": "text",
+            "label": "Line Height",
+            "default": "none"
+        },
+        {
+            "id": "checkbox_letter_spacing",
+            "type": "text",
+            "label": "Letter Spacing",
+            "default": "none"
+        },
+        {
+            "id": "checkbox_text_align",
+            "type": "select",
+            "label": "Text Align",
+            "default": "none",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "right",
+                    "label": "Right"
+                },
+                {
+                    "value": "none",
+                    "label": "None"
+                }
+            ]
+        },
+        {
+            "id": "checkbox_color",
+            "type": "color",
+            "label": "Color",
+            "default": "#111111"
+        },
+        {
+            "type": "header",
+            "content": "Checkbox Control Styles (Checkbox)"
+        },
+        {
+            "id": "checkbox_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "#999999"
+        },
+        {
+            "id": "checkbox_background_color",
+            "type": "color",
+            "label": "Background Color",
+            "default": "#ffffff"
+        },
+        {
+            "id": "checkbox_background_color_checked",
+            "type": "color",
+            "label": "Background Color:Checked",
+            "default": "#111111"
+        },
+        {
+            "id": "checkbox_width",
+            "type": "range",
+            "label": "Width",
+            "default": 18.0,
+            "min": 8.0,
+            "max": 48.0,
+            "step": 1.0
+        },
+        {
+            "id": "checkbox_height",
+            "type": "range",
+            "label": "Height",
+            "default": 18.0,
+            "min": 8.0,
+            "max": 48.0,
+            "step": 1.0
+        },
+        {
+            "id": "checkbox_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": 1.0,
+            "min": -1.0,
+            "max": 10.0,
+            "step": 1.0
+        },
+        {
+            "id": "checkbox_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 20.0,
+            "step": 1.0
+        }
+    ],
+    "blocks": [
+        {
+            "type": "checkbox",
+            "name": "Checkbox",
+            "settings": [
+                {
+                    "type": "header",
+                    "content": "Checkbox Block"
+                },
+                {
+                    "type": "header",
+                    "content": "Checkbox Content (Checkbox Block)"
+                },
+                {
+                    "id": "checkbox_block_name",
+                    "type": "text",
+                    "label": "Name",
+                    "default": "consent"
+                },
+                {
+                    "id": "checkbox_block_is_required",
+                    "type": "checkbox",
+                    "label": "Is Required",
+                    "default": true
+                },
+                {
+                    "id": "checkbox_block_aria_label",
+                    "type": "text",
+                    "label": "Aria Label",
+                    "default": "Consent checkbox"
+                },
+                {
+                    "type": "header",
+                    "content": "Checkbox Layout (Checkbox Block)"
+                },
+                {
+                    "id": "checkbox_block_layout_span",
+                    "type": "select",
+                    "label": "Layout Span",
+                    "default": "half",
+                    "options": [
+                        {
+                            "value": "half",
+                            "label": "Half"
+                        },
+                        {
+                            "value": "full",
+                            "label": "Full"
+                        }
+                    ]
+                },
+                {
+                    "type": "header",
+                    "content": "Checkbox Label Content (Checkbox Block)"
+                },
+                {
+                    "id": "checkbox_block_label_text",
+                    "type": "richtext",
+                    "label": "Label Text",
+                    "default": "<p>I agree to the terms</p>"
+                },
+                {
+                    "type": "header",
+                    "content": "Checkbox Label Styles (Checkbox Block)"
+                },
+                {
+                    "id": "checkbox_block_font_family_font_weight",
+                    "type": "select",
+                    "label": "Font Family|Font Weight",
+                    "default": "Arial|400",
+                    "options": [
+                        {
+                            "value": "Roboto|400",
+                            "label": "Roboto 400"
+                        },
+                        {
+                            "value": "Roboto|700",
+                            "label": "Roboto 700"
+                        },
+                        {
+                            "value": "Arial|400",
+                            "label": "Arial 400"
+                        },
+                        {
+                            "value": "Georgia|400",
+                            "label": "Georgia 400"
+                        },
+                        {
+                            "value": "Georgia|700",
+                            "label": "Georgia 700"
+                        }
+                    ]
+                },
+                {
+                    "id": "checkbox_block_font_size_mobile",
+                    "type": "range",
+                    "label": "Font Size (Mobile)",
+                    "default": 14.0,
+                    "min": 8.0,
+                    "max": 40.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "checkbox_block_font_size_desktop",
+                    "type": "range",
+                    "label": "Font Size (Desktop)",
+                    "default": 14.0,
+                    "min": 8.0,
+                    "max": 40.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "checkbox_block_line_height",
+                    "type": "text",
+                    "label": "Line Height",
+                    "default": "none"
+                },
+                {
+                    "id": "checkbox_block_letter_spacing",
+                    "type": "text",
+                    "label": "Letter Spacing",
+                    "default": "none"
+                },
+                {
+                    "id": "checkbox_block_text_align",
+                    "type": "select",
+                    "label": "Text Align",
+                    "default": "none",
+                    "options": [
+                        {
+                            "value": "left",
+                            "label": "Left"
+                        },
+                        {
+                            "value": "center",
+                            "label": "Center"
+                        },
+                        {
+                            "value": "right",
+                            "label": "Right"
+                        },
+                        {
+                            "value": "none",
+                            "label": "None"
+                        }
+                    ]
+                },
+                {
+                    "id": "checkbox_block_color",
+                    "type": "color",
+                    "label": "Color",
+                    "default": "#111111"
+                },
+                {
+                    "type": "header",
+                    "content": "Checkbox Control Styles (Checkbox Block)"
+                },
+                {
+                    "id": "checkbox_block_border_color",
+                    "type": "color",
+                    "label": "Border Color",
+                    "default": "#999999"
+                },
+                {
+                    "id": "checkbox_block_background_color",
+                    "type": "color",
+                    "label": "Background Color",
+                    "default": "#ffffff"
+                },
+                {
+                    "id": "checkbox_block_background_color_checked",
+                    "type": "color",
+                    "label": "Background Color:Checked",
+                    "default": "#111111"
+                },
+                {
+                    "id": "checkbox_block_width",
+                    "type": "range",
+                    "label": "Width",
+                    "default": 18.0,
+                    "min": 8.0,
+                    "max": 48.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "checkbox_block_height",
+                    "type": "range",
+                    "label": "Height",
+                    "default": 18.0,
+                    "min": 8.0,
+                    "max": 48.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "checkbox_block_border_width",
+                    "type": "range",
+                    "label": "Border Width",
+                    "default": 1.0,
+                    "min": -1.0,
+                    "max": 10.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "checkbox_block_border_radius",
+                    "type": "range",
+                    "label": "Border Radius",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 20.0,
+                    "step": 1.0
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "core_checkbox_test"
+        }
+    ]
+}
+{% endschema %}

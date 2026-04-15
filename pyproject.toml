@@ -1,0 +1,30 @@
+[tool.poetry]
+name = "template-json-builder"
+version = "0.1.0"
+description = "Template JSON builder and autopopulation toolkit for MongoDB section data"
+authors = ["Wordsworth AI <team@wordsworth.ai>"]
+readme = "README.md"
+license = "MIT"
+packages = [
+    { include = "template_json_builder" }
+]
+
+[tool.poetry.scripts]
+template-json-builder-dev = "template_json_builder.cli.template_version_builder_dev:main"
+section-repository-check = "template_json_builder.cli.section_repository_check:main"
+
+[tool.poetry.dependencies]
+python = "^3.11"
+pymongo = ">=4.7.0"
+pydantic = ">=2.11.0"
+boto3 = ">=1.35.0"
+motor = ">=3.4.0"
+python-dotenv = ">=1.1.0"
+gspread = ">=6.0.0"
+beautifulsoup4 = ">=4.12.0"
+requests = ">=2.31.0"
+selenium = ">=4.15.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

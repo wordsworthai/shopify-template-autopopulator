@@ -1,0 +1,250 @@
+{%- assign font_variable = section.settings.button_font_family_font_weight | split: '|' | first -%}
+{%- render 'main_local-font', font_name: font_variable -%}
+.section-{{ section.id }} .button_section_class {
+  display: inline-block;
+  cursor: pointer;
+}
+
+.section-{{ section.id }} .button_section_class {
+  background: {{ section.settings.button_background_color }};
+  border-radius: {{ section.settings.button_border_radius }}px;
+  min-width: {{ section.settings.button_min_width_mobile }};
+  
+  {% if section.settings.button_border_color != "transparent" %}
+    border-color: {{ section.settings.button_border_color }};
+  {% endif %}
+  
+  {% if section.settings.button_border_style != "none" %}
+    border-style: {{ section.settings.button_border_style }};
+  {% endif %}
+  
+  {% if section.settings.button_border_width != -1.0 %}
+    border-width: {{ section.settings.button_border_width }}px;
+  {% endif %}
+  
+  {% if section.settings.button_padding_top_mobile != -1.0 %}
+    padding-top: {{ section.settings.button_padding_top_mobile }}px;
+  {% endif %}
+  
+  {% if section.settings.button_padding_bottom_mobile != -1.0 %}
+    padding-bottom: {{ section.settings.button_padding_bottom_mobile }}px;
+  {% endif %}
+  
+  {% if section.settings.button_padding_right_mobile != -1.0 %}
+    padding-right: {{ section.settings.button_padding_right_mobile }}px;
+  {% endif %}
+  
+  {% if section.settings.button_padding_left_mobile != -1.0 %}
+    padding-left: {{ section.settings.button_padding_left_mobile }}px;
+  {% endif %}
+  
+  {% if section.settings.button_margin_top_mobile != -1.0 %}
+    margin-top: {{ section.settings.button_margin_top_mobile }}px;
+  {% endif %}
+  
+  {% if section.settings.button_margin_bottom_mobile != -1.0 %}
+    margin-bottom: {{ section.settings.button_margin_bottom_mobile }}px;
+  {% endif %}
+}
+.section-{{ section.id }} .button_section_class,
+.section-{{ section.id }} .button_section_class > * {
+  color: {{ section.settings.button_color }};
+  font-family: {{ section.settings.button_font_family_font_weight | split: '|' | first }};
+  font-weight: {{ section.settings.button_font_family_font_weight | split: '|' | last }};
+  font-size: {{ section.settings.button_font_size_mobile }}px;
+  
+  {% if section.settings.button_text_decoration != "NA" %}
+    text-decoration: {{ section.settings.button_text_decoration }};
+  {% endif %}
+  
+  {% if section.settings.button_text_transform != "none" %}
+    text-transform: {{ section.settings.button_text_transform }};
+  {% endif %}
+  
+  {% if section.settings.button_font_style != "none" %}
+    font-style: {{ section.settings.button_font_style }};
+  {% endif %}
+  
+  {% if section.settings.button_line_height != "none" %}
+    line-height: {{ section.settings.button_line_height }};
+  {% endif %}
+  
+  {% if section.settings.button_letter_spacing != "none" %}
+    letter-spacing: {{ section.settings.button_letter_spacing }};
+  {% endif %}
+}
+.section-{{ section.id }} .button_section_class:hover {
+  {% if section.settings.button_background_color_hover != "transparent" %}
+    background: {{ section.settings.button_background_color_hover }};
+  {% endif %}
+  
+  {% if section.settings.button_border_color_hover != "transparent" %}
+    border-color: {{ section.settings.button_border_color_hover }};
+  {% endif %}
+}
+.section-{{ section.id }} .button_section_class:hover,
+.section-{{ section.id }} .button_section_class:hover > *  {
+  {% if section.settings.button_color_hover != "transparent" %}
+    color: {{ section.settings.button_color_hover }};
+  {% endif %}
+}
+@media (min-width: 769px) {
+  .section-{{ section.id }} .button_section_class {
+    min-width: {{ section.settings.button_min_width_desktop }};
+    
+    {% if section.settings.button_padding_top_desktop != -1.0 %}
+      padding-top: {{ section.settings.button_padding_top_desktop }}px;
+    {% endif %}
+    
+    {% if section.settings.button_padding_bottom_desktop != -1.0 %}
+      padding-bottom: {{ section.settings.button_padding_bottom_desktop }}px;
+    {% endif %}
+    
+    {% if section.settings.button_padding_right_desktop != -1.0 %}
+      padding-right: {{ section.settings.button_padding_right_desktop }}px;
+    {% endif %}
+    
+    {% if section.settings.button_padding_left_desktop != -1.0 %}
+      padding-left: {{ section.settings.button_padding_left_desktop }}px;
+    {% endif %}
+    
+    {% if section.settings.button_margin_top_desktop != -1.0 %}
+      margin-top: {{ section.settings.button_margin_top_desktop }}px;
+    {% endif %}
+    
+    {% if section.settings.button_margin_bottom_desktop != -1.0 %}
+      margin-bottom: {{ section.settings.button_margin_bottom_desktop }}px;
+    {% endif %}
+  }
+  .section-{{ section.id }} .button_section_class,
+  .section-{{ section.id }} .button_section_class > *  {
+    font-size: {{ section.settings.button_font_size_desktop }}px;
+  }
+}
+{% for block in section.blocks %}
+  {% if block.type == 'button' %}
+    {%- assign font_variable = block.settings.button_block_font_family_font_weight | split: '|' | first -%}
+    {%- render 'main_local-font', font_name: font_variable -%}
+    .section-{{ section.id }} .button-{{ block.id }} .button_block_button_block_class {
+      display: inline-block;
+      cursor: pointer;
+    }
+    
+    .section-{{ section.id }} .button-{{ block.id }} .button_block_button_block_class {
+      background: {{ block.settings.button_block_background_color }};
+      border-radius: {{ block.settings.button_block_border_radius }}px;
+      min-width: {{ block.settings.button_block_min_width_mobile }};
+      
+      {% if block.settings.button_block_border_color != "transparent" %}
+        border-color: {{ block.settings.button_block_border_color }};
+      {% endif %}
+      
+      {% if block.settings.button_block_border_style != "none" %}
+        border-style: {{ block.settings.button_block_border_style }};
+      {% endif %}
+      
+      {% if block.settings.button_block_border_width != -1.0 %}
+        border-width: {{ block.settings.button_block_border_width }}px;
+      {% endif %}
+      
+      {% if block.settings.button_block_padding_top_mobile != -1.0 %}
+        padding-top: {{ block.settings.button_block_padding_top_mobile }}px;
+      {% endif %}
+      
+      {% if block.settings.button_block_padding_bottom_mobile != -1.0 %}
+        padding-bottom: {{ block.settings.button_block_padding_bottom_mobile }}px;
+      {% endif %}
+      
+      {% if block.settings.button_block_padding_right_mobile != -1.0 %}
+        padding-right: {{ block.settings.button_block_padding_right_mobile }}px;
+      {% endif %}
+      
+      {% if block.settings.button_block_padding_left_mobile != -1.0 %}
+        padding-left: {{ block.settings.button_block_padding_left_mobile }}px;
+      {% endif %}
+      
+      {% if block.settings.button_block_margin_top_mobile != -1.0 %}
+        margin-top: {{ block.settings.button_block_margin_top_mobile }}px;
+      {% endif %}
+      
+      {% if block.settings.button_block_margin_bottom_mobile != -1.0 %}
+        margin-bottom: {{ block.settings.button_block_margin_bottom_mobile }}px;
+      {% endif %}
+    }
+    .section-{{ section.id }} .button-{{ block.id }} .button_block_button_block_class,
+    .section-{{ section.id }} .button-{{ block.id }} .button_block_button_block_class > * {
+      color: {{ block.settings.button_block_color }};
+      font-family: {{ block.settings.button_block_font_family_font_weight | split: '|' | first }};
+      font-weight: {{ block.settings.button_block_font_family_font_weight | split: '|' | last }};
+      font-size: {{ block.settings.button_block_font_size_mobile }}px;
+      
+      {% if block.settings.button_block_text_decoration != "NA" %}
+        text-decoration: {{ block.settings.button_block_text_decoration }};
+      {% endif %}
+      
+      {% if block.settings.button_block_text_transform != "none" %}
+        text-transform: {{ block.settings.button_block_text_transform }};
+      {% endif %}
+      
+      {% if block.settings.button_block_font_style != "none" %}
+        font-style: {{ block.settings.button_block_font_style }};
+      {% endif %}
+      
+      {% if block.settings.button_block_line_height != "none" %}
+        line-height: {{ block.settings.button_block_line_height }};
+      {% endif %}
+      
+      {% if block.settings.button_block_letter_spacing != "none" %}
+        letter-spacing: {{ block.settings.button_block_letter_spacing }};
+      {% endif %}
+    }
+    .section-{{ section.id }} .button-{{ block.id }} .button_block_button_block_class:hover {
+      {% if block.settings.button_block_background_color_hover != "transparent" %}
+        background: {{ block.settings.button_block_background_color_hover }};
+      {% endif %}
+      
+      {% if block.settings.button_block_border_color_hover != "transparent" %}
+        border-color: {{ block.settings.button_block_border_color_hover }};
+      {% endif %}
+    }
+    .section-{{ section.id }} .button-{{ block.id }} .button_block_button_block_class:hover,
+    .section-{{ section.id }} .button-{{ block.id }} .button_block_button_block_class:hover > *  {
+      {% if block.settings.button_block_color_hover != "transparent" %}
+        color: {{ block.settings.button_block_color_hover }};
+      {% endif %}
+    }
+    @media (min-width: 769px) {
+      .section-{{ section.id }} .button-{{ block.id }} .button_block_button_block_class {
+        min-width: {{ block.settings.button_block_min_width_desktop }};
+        
+        {% if block.settings.button_block_padding_top_desktop != -1.0 %}
+          padding-top: {{ block.settings.button_block_padding_top_desktop }}px;
+        {% endif %}
+        
+        {% if block.settings.button_block_padding_bottom_desktop != -1.0 %}
+          padding-bottom: {{ block.settings.button_block_padding_bottom_desktop }}px;
+        {% endif %}
+        
+        {% if block.settings.button_block_padding_right_desktop != -1.0 %}
+          padding-right: {{ block.settings.button_block_padding_right_desktop }}px;
+        {% endif %}
+        
+        {% if block.settings.button_block_padding_left_desktop != -1.0 %}
+          padding-left: {{ block.settings.button_block_padding_left_desktop }}px;
+        {% endif %}
+        
+        {% if block.settings.button_block_margin_top_desktop != -1.0 %}
+          margin-top: {{ block.settings.button_block_margin_top_desktop }}px;
+        {% endif %}
+        
+        {% if block.settings.button_block_margin_bottom_desktop != -1.0 %}
+          margin-bottom: {{ block.settings.button_block_margin_bottom_desktop }}px;
+        {% endif %}
+      }
+      .section-{{ section.id }} .button-{{ block.id }} .button_block_button_block_class,
+      .section-{{ section.id }} .button-{{ block.id }} .button_block_button_block_class > *  {
+        font-size: {{ block.settings.button_block_font_size_desktop }}px;
+      }
+    }
+  {% endif %}
+{% endfor %}

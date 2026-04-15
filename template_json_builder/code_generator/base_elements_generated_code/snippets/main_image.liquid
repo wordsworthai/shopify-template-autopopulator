@@ -1,0 +1,116 @@
+{% doc %}
+  Responsive Image Component
+
+  Renders responsive `<picture>` element with support for mobile and desktop image sources.
+  Optimizes image delivery using `srcset`, `sizes`, lazy loading, and fetch priority hints.
+  Falls back gracefully to a single `<img>` element with alt text and optional performance enhancements.
+
+  @param {object} desktop_src - The main (desktop) Shopify image object. Required.
+  @param {object} mobile_src - The optional mobile-specific Shopify image object.
+  @param {string} class - CSS classes to apply to the <picture> element.
+  @param {string} alt - Descriptive alt text for the image. Falls back to desktop_src.alt if not provided.
+  @param {string} loading - Image loading strategy ('lazy', 'eager'). Default: 'lazy'.
+  @param {string} fetchpriority - Optional fetch priority ('high', 'low', 'auto').
+  @param {string} desktopSize - Optional sizes attribute for desktop image. Default: '100vw'.
+  @param {string} mobileSize - Optional sizes attribute for mobile image. Default: '100vw'.
+  @param {string} decoding - Image decoding method ('async', 'sync', 'auto'). Default: 'async'.
+  @param {boolean} is_decorative - If true, hides image from screen readers via `aria-hidden`.
+  @param {string} fallback_alt - Fallback alt text if `alt` and `desktop_src.alt` are missing.
+  @param {string} longdesc - Optional long description (rendered visually hidden).
+  @param {string} element_id - Optional ID for tracking this specific element (used in data attributes).
+  @param {string} block_type - Optional type of block (or use 'wwai_base_settings' for section settings).
+  @param {string or number} block_index - Optional index of block (use -1 for section settings).
+
+  @example
+  Basic usage:
+  {% render 'main_image',
+    desktop_src: section.settings.main_image,
+    mobile_src: section.settings.mobile_image,
+    alt: 'A scenic landscape photo',
+    class: 'tw-rounded-xl tw-shadow-lg'
+  %}
+
+  @example
+  With eager loading and fetchpriority:
+  {% render 'main_image',
+    desktop_src: section.settings.hero_image,
+    mobile_src: section.settings.hero_image_mobile,
+    alt: 'Hero image for summer sale',
+    loading: 'eager',
+    fetchpriority: 'high',
+    desktopSize: '100vw',
+    mobileSize: '100vw'
+  %}
+
+  @example
+  Without mobile override:
+  {% render 'main_image',
+    desktop_src: block.settings.image,
+    alt: 'Product display image',
+    class: 'product-image',
+    element_id: 'product-image',
+    block_type: 'product',
+    block_index: 0
+  %}
+{% enddoc %}
+
+{% if mobile_src != blank or desktop_src != blank %}
+  {% if desktop_src == blank and mobile_src != blank %} 
+     {% assign desktop_src = mobile_src %}
+  {% endif   %}
+  <picture>
+    {% if mobile_src %}
+      <source
+        media="(max-width: 767px)"
+        srcset="
+          {%- if mobile_src.width >= 375 -%}{{ mobile_src | image_url: width: 375 }} 375w,{%- endif -%}
+          {%- if mobile_src.width >= 550 -%}{{ mobile_src | image_url: width: 550 }} 550w,{%- endif -%}
+          {%- if mobile_src.width >= 750 -%}{{ mobile_src | image_url: width: 750 }} 750w,{%- endif -%}
+          {%- if mobile_src.width >= 1100 -%}{{ mobile_src | image_url: width: 1100 }} 1100w,{%- endif -%}
+          {%- if mobile_src.width >= 1500 -%}{{ mobile_src | image_url: width: 1500 }} 1500w,{%- endif -%}
+          {%- if mobile_src.width >= 1780 -%}{{ mobile_src | image_url: width: 1780 }} 1780w,{%- endif -%}
+          {%- if mobile_src.width >= 2000 -%}{{ mobile_src | image_url: width: 2000 }} 2000w,{%- endif -%}
+          {%- if mobile_src.width >= 3000 -%}{{ mobile_src | image_url: width: 3000 }} 3000w,{%- endif -%}
+          {%- if mobile_src.width >= 3840 -%}{{ mobile_src | image_url: width: 3840 }} 3840w,{%- endif -%}
+          {{ mobile_src | image_url }} {{ mobile_src.width }}w
+        "
+        sizes="{{ mobileSize | default: '100vw' }}"
+      >
+    {% endif %}
+
+    <source
+      {% if mobile_src %}
+        media="(min-width: 768px)"
+      {% endif %}
+      srcset="
+        {%- if desktop_src.width >= 375 -%}{{ desktop_src | image_url: width: 375 }} 375w,{%- endif -%}
+        {%- if desktop_src.width >= 550 -%}{{ desktop_src | image_url: width: 550 }} 550w,{%- endif -%}
+        {%- if desktop_src.width >= 750 -%}{{ desktop_src | image_url: width: 750 }} 750w,{%- endif -%}
+        {%- if desktop_src.width >= 1100 -%}{{ desktop_src | image_url: width: 1100 }} 1100w,{%- endif -%}
+        {%- if desktop_src.width >= 1500 -%}{{ desktop_src | image_url: width: 1500 }} 1500w,{%- endif -%}
+        {%- if desktop_src.width >= 1780 -%}{{ desktop_src | image_url: width: 1780 }} 1780w,{%- endif -%}
+        {%- if desktop_src.width >= 2000 -%}{{ desktop_src | image_url: width: 2000 }} 2000w,{%- endif -%}
+        {%- if desktop_src.width >= 3000 -%}{{ desktop_src | image_url: width: 3000 }} 3000w,{%- endif -%}
+        {%- if desktop_src.width >= 3840 -%}{{ desktop_src | image_url: width: 3840 }} 3840w,{%- endif -%}
+        {{ desktop_src | image_url }} {{ desktop_src.width }}w
+      "
+      sizes="{{ desktopSize | default: '100vw' }}"
+    >
+
+    <img
+      src="{{ desktop_src | image_url: width: 1500 }}"
+      width="{{ desktop_src.width }}"
+      height="{{ desktop_src.width | divided_by: desktop_src.aspect_ratio | round }}"
+      class="{{ class }}"
+      loading="{{ loading | default: 'lazy' }}"
+      decoding="{{ decoding | default: 'async' }}"
+      alt="{% if alt != blank %}{{ alt }}{% elsif desktop_src.alt != blank %}{{ desktop_src.alt }}{% else %}{{ fallback_alt | default: '' }}{% endif %}"
+      {% if fetchpriority %}fetchpriority="{{ fetchpriority }}"{% endif %}
+      {% if is_decorative %}aria-hidden="true"{% endif %}
+      {% if longdesc  %}aria-describedby="{{ longdesc }}"{% endif %}
+      {% if element_id %}data-wwai-element-id="{{ element_id }}"{% endif %}
+      {% if block_type %}data-wwai-block-type="{{ block_type }}"{% endif %}
+      {% if block_index != blank %}data-wwai-block-index="{{ block_index }}"{% endif %}
+    >
+  </picture>
+{% endif %}

@@ -1,0 +1,208 @@
+{{ 'wwai_base_style.css' | asset_url | stylesheet_tag: preload: true }}
+
+{% style %}
+  {% render 'core_container_test_css', section: section %}
+{% endstyle %}
+{% style %}
+/* Base styles for container_section_class (Mobile first) */
+.section-{{ section.id }} .container_section_class {
+    /* Add custom mobile styles here */
+}
+
+/* Responsive styles for larger screens (Desktop) */
+@media (min-width: 769px) {
+    .section-{{ section.id }} .container_section_class {
+        /* Add custom desktop styles here */
+    }
+}
+
+{% for block in section.blocks %}
+  {% if block.type == 'container' %}
+    /* Base styles for container_block_container_block_class (Mobile first) */
+    .section-{{ section.id }} .container-{{ block.id }} .container_block_container_block_class {
+        /* Add custom mobile styles here */
+    }
+    
+    /* Responsive styles for larger screens (Desktop) */
+    @media (min-width: 769px) {
+        .section-{{ section.id }} .container-{{ block.id }} .container_block_container_block_class {
+            /* Add custom desktop styles here */
+        }
+    }
+  {% endif %}
+{% endfor %}
+{% endstyle %}
+<div class="wwai-isolated-section">
+<section class="section-{{ section.id }}">
+<div class="container_section_class"
+  data-wwai-element-id="container"
+  data-wwai-block-type="wwai_base_settings"
+  data-wwai-block-index="-1">
+</div>
+
+{%- for block in section.blocks -%}
+  {%- case block.type -%}
+    {%- when 'container' -%}
+      <div class="container-{{ block.id }}" {{ block.shopify_attributes }}>
+        <div class="container_block_container_block_class"
+          data-wwai-element-id="container_block"
+          data-wwai-block-type="container"
+          data-wwai-block-index={{ forloop.index0 }}>
+        </div>
+      </div>
+  {%- endcase -%}
+{%- endfor -%}
+</section>
+</div>
+{% schema %}
+{
+    "name": "core_container_test",
+    "settings": [
+        {
+            "type": "header",
+            "content": "Container"
+        },
+        {
+            "type": "header",
+            "content": "Container Styles (Container)"
+        },
+        {
+            "id": "container_background_color",
+            "type": "color_background",
+            "label": "Background Color",
+            "default": "transparent"
+        },
+        {
+            "id": "container_border_width",
+            "type": "range",
+            "label": "Border Width",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 20.0,
+            "step": 1.0
+        },
+        {
+            "id": "container_border_style",
+            "type": "select",
+            "label": "Border Style",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None"
+                },
+                {
+                    "value": "solid",
+                    "label": "Solid"
+                },
+                {
+                    "value": "dashed",
+                    "label": "Dashed"
+                },
+                {
+                    "value": "dotted",
+                    "label": "Dotted"
+                },
+                {
+                    "value": "double",
+                    "label": "Double"
+                }
+            ]
+        },
+        {
+            "id": "container_border_color",
+            "type": "color",
+            "label": "Border Color",
+            "default": "transparent"
+        },
+        {
+            "id": "container_border_radius",
+            "type": "range",
+            "label": "Border Radius",
+            "default": -1.0,
+            "min": -1.0,
+            "max": 99.0,
+            "step": 1.0
+        }
+    ],
+    "blocks": [
+        {
+            "type": "container",
+            "name": "Container",
+            "settings": [
+                {
+                    "type": "header",
+                    "content": "Container Block"
+                },
+                {
+                    "type": "header",
+                    "content": "Container Styles (Container Block)"
+                },
+                {
+                    "id": "container_block_background_color",
+                    "type": "color_background",
+                    "label": "Background Color",
+                    "default": "transparent"
+                },
+                {
+                    "id": "container_block_border_width",
+                    "type": "range",
+                    "label": "Border Width",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 20.0,
+                    "step": 1.0
+                },
+                {
+                    "id": "container_block_border_style",
+                    "type": "select",
+                    "label": "Border Style",
+                    "default": "none",
+                    "options": [
+                        {
+                            "value": "none",
+                            "label": "None"
+                        },
+                        {
+                            "value": "solid",
+                            "label": "Solid"
+                        },
+                        {
+                            "value": "dashed",
+                            "label": "Dashed"
+                        },
+                        {
+                            "value": "dotted",
+                            "label": "Dotted"
+                        },
+                        {
+                            "value": "double",
+                            "label": "Double"
+                        }
+                    ]
+                },
+                {
+                    "id": "container_block_border_color",
+                    "type": "color",
+                    "label": "Border Color",
+                    "default": "transparent"
+                },
+                {
+                    "id": "container_block_border_radius",
+                    "type": "range",
+                    "label": "Border Radius",
+                    "default": -1.0,
+                    "min": -1.0,
+                    "max": 99.0,
+                    "step": 1.0
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "core_container_test"
+        }
+    ]
+}
+{% endschema %}
