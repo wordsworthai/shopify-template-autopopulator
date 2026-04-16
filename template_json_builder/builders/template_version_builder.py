@@ -250,7 +250,7 @@ def _build_per_section_data(
             "template_json_for_compiler": template_json,
             "css_js_assets_path": css_js_assets_path,
             "snippets_for_compiler": snippets,
-            "file_asset_base_url": "https://327b30.myshopify.com/cdn/shop/files/",
+            "file_asset_base_url": "https://your-store.myshopify.com/cdn/shop/files/",
             "parsed_file_asset_url_mapping": {},
         }
 

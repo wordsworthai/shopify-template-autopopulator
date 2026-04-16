@@ -7,7 +7,7 @@ from template_json_builder.models.autopop_dataclasses.prompt_spec.prompt_datacla
 )
 
 DEFAULT_MAP_EMBED = (
-    '<iframe width="100%" height="650px" frameborder="0" style="border:0" src="https://www.google.com/maps/embed/v1/place?key=AIzaSyB2NIWI3Tv9iDPrlnowr_0ZqZWoAQydKJU&q=Space%20Needle%2C%20Broad%20Street%2C%20Seattle%2C%20WA%2C%20USA&maptype=roadmap" allowfullscreen></iframe>'
+    '<iframe width="100%" height="650px" frameborder="0" style="border:0" src="https://www.google.com/maps/embed/v1/place?key=YOUR_GOOGLE_MAPS_API_KEY&q=Space%20Needle%2C%20Broad%20Street%2C%20Seattle%2C%20WA%2C%20USA&maptype=roadmap" allowfullscreen></iframe>'
 )
 
 
