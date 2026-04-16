@@ -1,10 +1,16 @@
 [tool.poetry]
-name = "template-json-builder"
+name = "shopify-template-autopopulator"
 version = "0.1.0"
-description = "Template JSON builder and autopopulation toolkit for MongoDB section data"
-authors = ["Wordsworth AI <team@wordsworth.ai>"]
+description = "Autopopulation pipeline for Shopify template JSON using LLM agents and MongoDB section data"
+authors = ["Wordsworth AI"]
 readme = "README.md"
 license = "MIT"
+classifiers = [
+    "Development Status :: 7 - Inactive",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+]
 packages = [
     { include = "template_json_builder" }
 ]
@@ -28,3 +34,8 @@ selenium = ">=4.15.0"
 [build-system]
 requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "pip-licenses (>=5.5.5,<6.0.0)"
+]
